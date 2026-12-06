@@ -18,6 +18,7 @@ import {
   BAR_LABELS,
   MOBILE_PINNED_HREFS,
   groupNavigation,
+  menuNavigation,
   navIcon,
   navLabel,
   type NavGroup,
@@ -259,7 +260,7 @@ export function App() {
   const [seasonHeard, setSeasonHeard] = useState(false);
   const [sessionReader] = useState(() => makeSessionReader(() => api.session(), s => {
     identify(s.user ? { person: s.impersonating?.real.id ?? s.user.id, viewedAs: s.impersonating?.as.id ?? null, role: s.user.role } : null);
-    setMe(s.user); setNav(s.nav ?? []); setImpersonating(s.impersonating); setBranding(s.branding); setHouseWords(s.branding);
+    setMe(s.user); setNav(menuNavigation(s.nav ?? [])); setImpersonating(s.impersonating); setBranding(s.branding); setHouseWords(s.branding);
     if (s.user) { setSeason(s.season ?? BASE_SEASON); setSeasonHeard(true); }
   }));
   const [screenGen, setScreenGen] = useState(0);

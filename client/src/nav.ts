@@ -22,6 +22,17 @@ export const KEEPER_HREF = '/admin';
 
 export type NavGroup = { id: string; title: string | null; items: NavItem[] };
 
+/**
+ * Links this house keeps out of the menu. The Gillott House has no floor plan, so the House Map
+ * link is hidden; its module still runs, so the header weather and the kitchen timers keep working.
+ */
+export const HIDDEN_NAV_HREFS: ReadonlySet<string> = new Set(['/map']);
+
+/** The menu without the hidden links. */
+export function menuNavigation<T extends { href: string }>(nav: readonly T[]): T[] {
+  return nav.filter((item) => !HIDDEN_NAV_HREFS.has(item.href));
+}
+
 export function groupNavigation(nav: readonly NavItem[]): { groups: NavGroup[]; keeper: NavItem | null } {
   const byHref = new Map(nav.map((item) => [item.href, item]));
   const placed = new Set<string>([KEEPER_HREF]);
