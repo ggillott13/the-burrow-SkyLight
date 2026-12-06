@@ -1,0 +1,132 @@
+/* ============================================================
+   THE GILLOTT HOUSE home board (BrightHome.tsx), on the fixed
+   1920 by 1080 stage. Every box has its place and size here and
+   budgets its rows (bright.ts), so the stage never scrolls.
+   Colours are tokens only (design/tokens.css, the bright layer);
+   no background-colour transitions (AGENTS.md, CSS traps).
+   ============================================================ */
+
+.bright-home {
+  position: absolute; inset: 0;
+  background: var(--bg);
+  color: var(--on-bg);
+  font-family: var(--wall-serif);
+  overflow: clip;
+}
+/* Under the memories viewer the board stays mounted but is not painted (as .wall-home is, wall-memories.css). */
+.bright-home[inert] { visibility: hidden; }
+.bright-home :where(button) { font-family: inherit; color: inherit; }
+.bright-home .b-box { position: absolute; }
+.bright-home .b-card {
+  background: var(--b-card); border-radius: 28px; box-shadow: var(--b-shadow); color: var(--ink);
+}
+
+/* person tints: data-tint="p1".."p6" or "all" sets --t and --t-soft */
+.bright-home [data-tint="p1"] { --t: var(--person-1); --t-soft: var(--person-1-soft); }
+.bright-home [data-tint="p2"] { --t: var(--person-2); --t-soft: var(--person-2-soft); }
+.bright-home [data-tint="p3"] { --t: var(--person-3); --t-soft: var(--person-3-soft); }
+.bright-home [data-tint="p4"] { --t: var(--person-4); --t-soft: var(--person-4-soft); }
+.bright-home [data-tint="p5"] { --t: var(--person-5); --t-soft: var(--person-5-soft); }
+.bright-home [data-tint="p6"] { --t: var(--person-6); --t-soft: var(--person-6-soft); }
+.bright-home [data-tint="all"] { --t: var(--person-all); --t-soft: var(--person-all-soft); }
+
+/* ---------- header ---------- */
+.b-header { left: 32px; top: 24px; width: 1856px; height: 112px; display: flex; align-items: center; gap: 32px; }
+.b-house { display: flex; flex-direction: column; gap: 2px; flex: none; }
+.b-house-name { font-size: 22px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--on-bg-3); }
+.b-date { font-size: 46px; font-weight: 800; line-height: 1.05; color: var(--on-bg); }
+.b-clock { font-size: 64px; font-weight: 800; letter-spacing: -.01em; line-height: 1; font-variant-numeric: tabular-nums; flex: none; }
+.b-clock small { font-size: 30px; margin-left: 6px; }
+.b-weather { height: 80px; flex: 0 1 auto; min-width: 0; background: var(--b-card); border-radius: 999px; box-shadow: var(--b-shadow); padding: 0 26px 0 16px; display: flex; align-items: center; }
+.b-weather:empty { display: none; }
+.b-weather .wall-wx { color: var(--ink); }
+.b-weather .wall-wx-temp { color: var(--ink); font-size: 36px; font-weight: 800; }
+.b-weather .wall-wx-words { color: var(--ink-2); font-size: 20px; }
+.b-lost { font-size: 20px; font-weight: 700; color: var(--on-bg-2); }
+.b-grow { flex: 1; }
+.b-mode {
+  height: 80px; min-width: 132px; padding: 0 20px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--b-card); box-shadow: var(--b-shadow); color: var(--ink);
+  display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 22px; font-weight: 800;
+}
+.b-mode svg, .b-door svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.b-mode svg .fill { fill: currentColor; }
+.b-people { display: flex; gap: 14px; flex: none; }
+.b-person {
+  width: 76px; height: 76px; border-radius: 50%; border: 4px solid var(--b-card); box-shadow: var(--b-shadow);
+  background: var(--t); color: var(--b-on-person); display: grid; place-items: center; font-size: 32px; font-weight: 900;
+}
+
+/* ---------- week calendar ---------- */
+.b-calendar { left: 32px; top: 160px; width: 1270px; height: 740px; padding: 24px 24px 20px; display: flex; flex-direction: column; }
+.b-cal-top { display: flex; align-items: center; justify-content: space-between; height: 64px; margin-bottom: 12px; flex: none; }
+.b-cal-top h2, .b-chores-head h2 { font-size: 34px; font-weight: 800; color: var(--ink); }
+.b-seg { display: flex; background: var(--b-chip); border-radius: 999px; padding: 4px; gap: 4px; }
+.b-seg button {
+  min-width: 112px; height: 64px; border: 0; border-radius: 999px; background: none;
+  font-size: 22px; font-weight: 800; color: var(--ink-2); cursor: pointer;
+}
+.b-seg button.on { background: var(--b-card); color: var(--ink); box-shadow: var(--b-shadow); }
+.b-week { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+.b-day {
+  display: flex; flex-direction: column; gap: 8px; min-height: 0; min-width: 0; overflow: clip;
+  padding: 8px 6px; border: 0; border-radius: 18px; background: none; text-align: left; cursor: pointer;
+}
+.b-day[data-today] { background: var(--b-chip); }
+.b-day-head { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 92px; flex: none; }
+.b-dow { font-size: 20px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.b-num { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-size: 28px; font-weight: 800; color: var(--ink); }
+.b-day[data-today] .b-num { background: var(--ink); color: var(--b-card); }
+.b-chip {
+  position: relative; flex: none; display: flex; flex-direction: column; overflow: clip;
+  border-radius: 14px; padding: 7px 10px 8px 16px; background: var(--t-soft); color: var(--ink); line-height: 1.2;
+}
+.b-chip::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--t); }
+.b-chip-time { font-size: 18px; font-weight: 700; color: var(--ink-2); }
+.b-chip-title {
+  font-size: 20px; font-weight: 800;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: clip; overflow-wrap: anywhere;
+}
+.b-more { font-size: 20px; font-weight: 800; color: var(--ink-3); padding-left: 6px; }
+.b-day-empty { font-size: 20px; color: var(--ink-3); text-align: center; padding-top: 8px; }
+
+/* ---------- chore chart ---------- */
+.b-chores { left: 1326px; top: 160px; width: 562px; height: 600px; padding: 18px 24px; overflow: clip; --b-kids: 2; }
+.b-chores-head, .b-chore {
+  display: grid; align-items: center; gap: 8px;
+  grid-template-columns: minmax(0, 1fr) repeat(var(--b-kids), 84px);
+}
+.b-chores-head { height: 104px; align-items: end; padding-bottom: 8px; }
+.b-chores-head h2 { align-self: center; }
+.b-kid { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.b-kid-mark { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--t); color: var(--b-on-person); font-size: 28px; font-weight: 900; }
+.b-bucks { font-size: 20px; font-weight: 900; padding: 0 10px; border-radius: 999px; background: var(--t-soft); color: var(--ink); }
+.b-kid-name { font-size: 18px; font-weight: 800; color: var(--ink-2); max-width: 84px; overflow: clip; text-overflow: ellipsis; white-space: nowrap; }
+.b-chore { height: 66px; border-top: 1px solid var(--line-soft); }
+.b-chore-name { font-size: 22px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: clip; text-overflow: ellipsis; }
+.b-check {
+  justify-self: center; width: 84px; height: 64px; border-radius: 16px; border: 3px solid var(--line);
+  background: var(--b-card); display: grid; place-items: center;
+  font-size: 30px; font-weight: 900; color: var(--b-on-person); cursor: pointer;
+}
+.b-check[data-cell="done"] { background: var(--t); border-color: var(--t); }
+.b-check[data-cell="off"] { border-style: dashed; color: var(--ink-3); font-size: 22px; cursor: default; }
+.b-none { font-size: 24px; font-weight: 800; color: var(--ink-2); text-align: center; padding-top: 120px; }
+.b-chore-more { font-size: 20px; font-weight: 700; color: var(--ink-3); padding-top: 8px; }
+
+/* ---------- dinner and countdown ---------- */
+.b-mini { top: 776px; width: 273px; height: 124px; padding: 16px 22px; display: flex; flex-direction: column; justify-content: center; gap: 4px; overflow: clip; }
+.b-dinner { left: 1326px; }
+.b-countdown { left: 1615px; }
+.b-mini-label { font-size: 18px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; overflow: clip; text-overflow: ellipsis; }
+.b-mini-big { font-size: 28px; font-weight: 800; line-height: 1.15; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: clip; }
+
+/* ---------- dock ---------- */
+.b-dock { left: 32px; top: 924px; width: 1856px; height: 132px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; }
+.b-door {
+  border: 0; border-radius: 28px; background: var(--b-card); box-shadow: var(--b-shadow); color: var(--ink); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 26px; font-weight: 800;
+}
+.b-door svg { width: 44px; height: 44px; }
+.b-door:active, .b-mode:active, .b-check:active, .b-seg button:active, .b-day:active { scale: var(--press-scale); }
+.b-door[data-door="add"] { background: var(--accent); color: var(--b-card); }

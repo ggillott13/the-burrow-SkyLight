@@ -484,6 +484,149 @@
 }
 
 /* ============================================================
+   THE GILLOTT HOUSE — "bright" look (Skylight-style), light and dark.
+
+   A layer OVER the season themes, not a replacement: <html data-look="bright">
+   (set by client/src/mode.ts) repaints every token the themes define, and
+   <html data-mode="dark"> picks the dark half. The original themes above are
+   untouched, so removing data-look brings The Burrow's jewel look back.
+
+   Same ink rule as every theme: --ink* on a card, --on-* on the ground. Here
+   the ground is light in light mode, so --on-* is dark there.
+   ============================================================ */
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url('/fonts/nunito-latin-ext.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url('/fonts/nunito-latin.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root[data-look="bright"] {
+  --display: 'Nunito', ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, sans-serif;
+  --body:    'Nunito', ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, sans-serif;
+  --wall-serif: 'Nunito', ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, sans-serif;
+  --radius: 14px;
+  --radius-sm: 10px;
+
+  /* ground */
+  --bg:         #f4f1ea;
+  --bg-2:       #ece7dc;
+  /* card surfaces */
+  --surface:    #ffffff;
+  --surface-2:  #f7f5f0;
+  --surface-3:  #eeeae1;
+  /* rules and keylines */
+  --line:       #ddd6c8;
+  --line-soft:  #e9e4da;
+  /* ink ON A CARD */
+  --ink:        #1f2430;
+  --ink-2:      #485062;
+  --ink-3:      #8a90a0;
+  /* ink ON THE GROUND (the ground is light here) */
+  --on-bg:      #1f2430;
+  --on-bg-2:    #485062;
+  --on-bg-3:    #6b7180;
+  --on-accent:  #1f2430;
+  --on-ok:      #1f7a4c;
+  /* accents */
+  --accent:     #1f2430;
+  --accent-ink: #1f2430;
+  --accent-2:   #2e9e68;
+  --gold:       #c99a1e;
+  --gold-ink:   #7d5f0c;
+  --disabled-bg: #eeeae1;
+  --disabled-ink: #5d6372;
+  --disabled-line: #b8b2a5;
+  /* calendar feeds */
+  --cal-family:    #6a4bcf;
+  --cal-work:      #2e66cc;
+  --cal-today:     #1f2430;
+  --on-cal-family: #6a4bcf;
+  --on-cal-work:   #2e66cc;
+  --on-cal-today:  #1f2430;
+
+  --glow:       rgba(31,36,48,.08);
+  --glow-2:     rgba(31,36,48,.06);
+  --backdrop:   rgba(31,36,48,.45);
+  --shadow:     0 2px 10px rgba(31,36,48,.08);
+  --shadow-sm:  0 1px 4px rgba(31,36,48,.08);
+
+  /* the bright home board */
+  --b-card:       #ffffff;
+  --b-chip:       #ebe6dc;
+  --b-on-person:  #ffffff;
+  --b-shadow:     0 2px 10px rgba(31,36,48,.06);
+  /* one colour per family member, in family order, and its soft tint for event chips */
+  --person-1: #3b7bea; --person-1-soft: #e4edfd;
+  --person-2: #dd5479; --person-2-soft: #fce7ed;
+  --person-3: #2e9e68; --person-3-soft: #e2f4ea;
+  --person-4: #e8930c; --person-4-soft: #fdf0d8;
+  --person-5: #0e9aa7; --person-5-soft: #ddf3f5;
+  --person-6: #c0467e; --person-6-soft: #f8e4ee;
+  --person-all: #7a5bdd; --person-all-soft: #eee9fb;
+}
+
+:root[data-look="bright"][data-mode="dark"] {
+  --bg:         #14171e;
+  --bg-2:       #101319;
+  --surface:    #1f232c;
+  --surface-2:  #262b35;
+  --surface-3:  #2e3440;
+  --line:       #3a4150;
+  --line-soft:  #303643;
+  --ink:        #f1efe9;
+  --ink-2:      #c4c8d2;
+  --ink-3:      #8e94a4;
+  --on-bg:      #f1efe9;
+  --on-bg-2:    #c4c8d2;
+  --on-bg-3:    #9ea4b3;
+  --on-accent:  #f1efe9;
+  --on-ok:      #5ccb93;
+  --accent:     #f1efe9;
+  --accent-ink: #f1efe9;
+  --accent-2:   #3db57c;
+  --gold:       #e0b23c;
+  --gold-ink:   #e0b23c;
+  --disabled-bg: #2e3440;
+  --disabled-ink: #a4aab8;
+  --disabled-line: #4a5162;
+  --cal-family:    #9a82ee;
+  --cal-work:      #6a9cf4;
+  --cal-today:     #f1efe9;
+  --on-cal-family: #9a82ee;
+  --on-cal-work:   #6a9cf4;
+  --on-cal-today:  #f1efe9;
+  --glow:       rgba(255,255,255,.06);
+  --glow-2:     rgba(255,255,255,.04);
+  --backdrop:   rgba(0,0,0,.6);
+  --shadow:     0 2px 10px rgba(0,0,0,.35);
+  --shadow-sm:  0 1px 4px rgba(0,0,0,.35);
+
+  --b-card:       #1f232c;
+  --b-chip:       #2a2f3a;
+  --b-on-person:  #ffffff;
+  --b-shadow:     0 2px 10px rgba(0,0,0,.3);
+  --person-1: #5a93f2; --person-1-soft: #1d2c47;
+  --person-2: #ec6e90; --person-2-soft: #43232e;
+  --person-3: #3db57c; --person-3-soft: #173a2a;
+  --person-4: #f2a333; --person-4-soft: #413118;
+  --person-5: #2bb8c4; --person-5-soft: #133a3e;
+  --person-6: #db6aa0; --person-6-soft: #42202f;
+  --person-all: #9378ea; --person-all-soft: #2d2650;
+}
+
+/* ============================================================
    CONTRACT FOR PHASE 1
 
    1. No component may hardcode a colour. Every colour is a token above.

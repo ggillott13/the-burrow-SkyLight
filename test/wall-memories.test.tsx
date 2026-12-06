@@ -504,7 +504,8 @@ describe('F3 · the wall\'s rules (ISC-14, ISC-15, ISC-16, ISC-19, ISC-33, ISC-3
 
   test('close returns: the view beneath stays mounted, inert and unpainted, so closing shows it as it was', () => {
     const shell = source('client/src/wall/WallPage.tsx');
-    expect(count(shell, 'under={memories !== null}')).toBe(2);
+    // The home board (The Burrow's, or the Gillott House's bright one) and the door both stay mounted beneath.
+    expect(count(shell, 'under={memories !== null}')).toBe(3);
     expect(shell).toContain('{memories && <WallMemories opened={memories.opened} slides={memories.slides} onClose={closeMemories} />}');
     // The viewer is a sibling of the view, never in its place: the view is still rendered while it is open.
     expect(shell.indexOf('<WallViewHost')).toBeLessThan(shell.indexOf('{memories && <WallMemories'));
@@ -516,6 +517,8 @@ describe('F3 · the wall\'s rules (ISC-14, ISC-15, ISC-16, ISC-19, ISC-33, ISC-3
     expect(door(false)).not.toContain('inert');
     expect(source('client/src/wall/home/HomeBoard.tsx')).toContain('<div className="wall-home" inert={under}>');
     expect(source('client/src/wall/wall-memories.css')).toContain('.wall-home[inert], .wall-view[inert] { visibility: hidden; }');
+    expect(source('client/src/wall/bright/BrightHome.tsx')).toContain('<div className="bright-home" inert={under}>');
+    expect(source('client/src/wall/bright/bright-home.css')).toContain('.bright-home[inert] { visibility: hidden; }');
   });
 
   test('mounted: at most three full-size photos and nine thumbnails on the day\'s set, and no timer anywhere in the viewer', () => {

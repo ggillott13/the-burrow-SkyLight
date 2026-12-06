@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
 import { documentRetired, onRetired, takeDown, watchDocument } from './kept.ts';
 import { personActed } from './kept.ts';
+import { startMode } from './mode.ts';
 import './app.css';
 import './map-batch.css';
 import './owlery-canvas.css';
@@ -12,6 +13,9 @@ import './burrow-dropdown.css';
 // The theme is the server's: `index.html` arrives with the house season stamped
 // on <html data-theme>, and the session or the wall payload repaints it
 // (christmas/season.tsx). Nothing a device stores decides it (Christmas ISC-51).
+// The Gillott House's bright look sits over it (data-look, data-mode; mode.ts):
+// light or dark is each device's own choice, Auto by default.
+startMode();
 
 const container = document.getElementById('root')!;
 const root = createRoot(container);
@@ -65,8 +69,19 @@ function neutralScreen(reload: () => void): HTMLElement {
   return screen;
 }
 
-root.render(
+// The bright look's one face (Nunito, bundled in client/public/fonts and declared in design/tokens.css) is loaded
+// before the first render, so every text the wall fits is measured in the face it is drawn in
+// (test/wall-pat.test.ts, review read 2). A browser that cannot load it renders after FONT_WAIT_MS in the
+// installed fallback, which is then the face for the whole visit.
+const FONT_WAIT_MS = 3000;
+function fontsReady(): Promise<unknown> {
+  if (typeof document === 'undefined' || !document.fonts?.load) return Promise.resolve();
+  const loaded = Promise.all(['400 20px Nunito', '800 20px Nunito'].map((face) => document.fonts.load(face)));
+  return Promise.race([loaded, new Promise((resolve) => setTimeout(resolve, FONT_WAIT_MS))]).catch(() => undefined);
+}
+
+void fontsReady().then(() => root.render(
   <StrictMode>
     <App />
   </StrictMode>,
-);
+));

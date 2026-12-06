@@ -44,8 +44,18 @@ export function wallDayMonth(paged: MonthCursor | null, now: number): MonthCurso
   return paged ?? thisMonthCursor(now);
 }
 
+/** The page the next opening of THE DAY starts on, set by the bright home board's buttons; read once. */
+let nextPage: WallDayPage | null = null;
+export function openDayPageNext(page: WallDayPage): void {
+  nextPage = page === 'week' && !WEEK_READY ? 'month' : page;
+}
+
 export function WallDayDoor({ panel, onHome, onMemories }: { panel: WallPanel; onHome: () => void; onMemories?: (src: string) => void }) {
-  const [page, setPage] = useState<WallDayPage>('month');
+  const [page, setPage] = useState<WallDayPage>(() => {
+    const first = nextPage ?? 'month';
+    nextPage = null;
+    return first;
+  });
   const [now, setNow] = useState(() => Date.now());
   // What is over today, and the turn of the house day the moment it comes (month.ts).
   useEffect(() => startMonthClock({

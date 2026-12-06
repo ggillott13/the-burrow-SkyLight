@@ -137,7 +137,9 @@ describe('another day', () => {
     expect(page).toContain('const panel = todaysPanel(board?.panel ?? null, now);');
     // Four consumers (run ISA wall-kit A-R2 added The Daily Burrow's mount, calendar H3 the
     // voice add's Undo card), each pinned below.
-    expect(page.match(/ panel=\{[^}]*\}/g)).toEqual([' panel={panel}', ' panel={panel}', ' panel={panel}', ' panel={panel}']);
+    // Five with the Gillott House's bright home board, which takes the same panel as The Burrow's.
+    expect(page.match(/ panel=\{[^}]*\}/g)).toEqual([' panel={panel}', ' panel={panel}', ' panel={panel}', ' panel={panel}', ' panel={panel}']);
+    expect(page).toContain('<BrightHome\n              panel={panel}');
     expect(page).toContain('<HomeBoard\n              panel={panel}');
     expect(page).toContain('<WallViewHost view={view} panel={panel}');
     expect(page).toContain('<FrontPage panel={panel} ');

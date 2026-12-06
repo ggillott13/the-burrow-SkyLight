@@ -13,6 +13,10 @@ function seasonFromDocument(): SeasonPayload {
 }
 import { WALL_H, WALL_W, type WallDoor, type WallPanel, type WallView, type WallViewHostProps } from './contract.ts';
 import { HomeBoard } from './home/HomeBoard.tsx';
+import { BrightHome } from './bright/BrightHome.tsx';
+
+/** The Gillott House home board (bright/BrightHome.tsx) in place of The Burrow's; false brings the original back. */
+export const BRIGHT_HOME: boolean = true;
 import { CLOCK_TICK_MS, houseDay, houseLostLine } from './home/header.ts';
 import { createPanelReader, todaysPanel } from './home/reader.ts';
 import { buildMark, createFreshWatch, documentBuildMark, FRESH_REQUEST_MS, type FreshReloaded } from './home/fresh.ts';
@@ -332,7 +336,20 @@ function WallStage() {
         data-season={season.name}
         style={{ transform: `translate(-50%, -50%) scale(${scale})` }}
       >
-        {view === 'home'
+        {view === 'home' && BRIGHT_HOME
+          ? (
+            <BrightHome
+              panel={panel}
+              now={now}
+              lost={lost}
+              onDoor={(door: WallDoor) => setView(door)}
+              onRing={(id) => setView('family', id)}
+              onNote={() => setView('note')}
+              under={memories !== null}
+              pat={<PatButton />}
+            />
+          )
+          : view === 'home'
           ? (
             <HomeBoard
               panel={panel}

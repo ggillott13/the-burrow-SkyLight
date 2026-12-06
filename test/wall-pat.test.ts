@@ -1520,8 +1520,8 @@ describe('review read 2: once the feed has ended a turn, nothing in its closing 
   });
 });
 
-describe('review read 2, disproved: her answer is fitted in the face it is drawn in, because the wall loads no font', () => {
-  test('fonts: no stylesheet, page or script of the client declares or adds a web font, so every face the wall draws in is installed and there from the first layout', () => {
+describe('review read 2, disproved: her answer is fitted in the face it is drawn in, because the wall\'s one font is there before the first layout', () => {
+  test('fonts: only the bright look\'s bundled face is declared, from the house\'s own server, and the client waits for it before its first render', () => {
     const client = sourcesUnder('client/src');
     expect(client.length).toBeGreaterThan(100);
     for (const { path, text } of client) {
@@ -1529,7 +1529,20 @@ describe('review read 2, disproved: her answer is fitted in the face it is drawn
       expect(text, path).not.toContain('new FontFace');
     }
     expect(source('client/index.html')).not.toContain('@font-face');
-    expect(source('design/tokens.css')).not.toContain('@font-face');
-    expect(source('design/tokens.css')).toContain("--wall-serif: 'Iowan Old Style', P052, 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;");
+    // The Gillott House's bright look: Nunito, bundled (no external fetch), declared once per subset in tokens.css.
+    const tokens = source('design/tokens.css');
+    const faces = tokens.match(/@font-face\s*\{[^}]*\}/g) ?? [];
+    expect(faces.length).toBe(2);
+    for (const face of faces) {
+      expect(face).toContain("font-family: 'Nunito';");
+      expect(face).toMatch(/src: url\('\/fonts\/nunito-latin(-ext)?\.woff2'\)/);
+    }
+    // main.tsx renders only once the face has loaded (or its wait ran out), so no fit is measured in a fallback that then swaps.
+    const main = source('client/src/main.tsx');
+    expect(main).toContain("document.fonts.load(face)");
+    expect(main).toContain('void fontsReady().then(() => root.render(');
+    expect(main.match(/root\.render\(/g)).toHaveLength(1);
+    // The season themes keep The Burrow's own stack; the bright layer is what swaps it.
+    expect(tokens).toContain("--wall-serif: 'Iowan Old Style', P052, 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;");
   });
 });
