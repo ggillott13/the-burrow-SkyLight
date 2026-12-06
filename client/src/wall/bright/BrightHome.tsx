@@ -148,7 +148,6 @@ export function BrightHome({
         <button type="button" className="b-door" onClick={() => onDoor('family')}>{ICON.chores}<span>Chores</span></button>
         <button type="button" className="b-door" onClick={() => onMeals?.()}>{ICON.cart}<span>Groceries</span></button>
         <button type="button" className="b-door" onClick={() => onNote?.()}>{ICON.note}<span>Notes</span></button>
-        <button type="button" className="b-door" onClick={() => onDoor('house')}>{ICON.house}<span>House</span></button>
         {/* Add event once the wall may add (the calendar block carries `adds` when a Google account is set up). */}
         {blocks?.calendar?.adds ? <button type="button" className="b-door" data-door="add" onClick={() => openDay('add')}>{ICON.add}<span>Add Event</span></button> : null}
       </nav>
@@ -197,7 +196,6 @@ const ICON = {
   chores: svg(<><rect x="9" y="7" width="30" height="35" rx="5" /><path d="M16 18l3 3 6-6M16 31l3 3 6-6M29 19h4M29 32h4" /></>),
   cart: svg(<><path d="M5 8h6l4 22h22l4-15H14" /><circle cx="18" cy="38" r="3" /><circle cx="34" cy="38" r="3" /></>),
   note: svg(<><path d="M10 8h22l7 7v25H10z" /><path d="M31 8v8h8M16 24h16M16 31h11" /></>),
-  house: svg(<><path d="M6 23L24 8l18 15M11 20v20h26V20M20 40V29h8v11" /></>),
   sun: svg(<><circle cx="24" cy="24" r="8" /><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4.2 4.2M33.3 33.3l4.2 4.2M10.5 37.5l4.2-4.2M33.3 14.7l4.2-4.2" /></>),
   moon: svg(<path d="M33 31.5A14 14 0 0 1 18.5 9a15 15 0 1 0 20.5 20.5 14 14 0 0 1-6 2z" />),
   add: svg(<path d="M24 10v28M10 24h28" />),
