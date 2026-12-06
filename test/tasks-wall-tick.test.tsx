@@ -281,7 +281,7 @@ describe('step completions, queued paying taps, shop->list refresh, and custom g
       await act(async () => { propsOf(stepBtn).onClick!({ currentTarget: stepBtn, clientX: 10, clientY: 10 }); });
       const firstDone = { ...first, done: true, state: 'done' as const, steps: [s1, { ...s2, done: true }] };
       await renderList(today([firstDone, second, third]));
-      expect(dom.container.textContent).toContain('+5Koin');
+      expect(dom.container.textContent).toContain('+5Burrow Koin');
       expect(dom.container.querySelector('.twl-flight')).not.toBeNull();
 
       // Now tap two paying tasks back-to-back before updates settle: both get +N badges.
@@ -298,8 +298,8 @@ describe('step completions, queued paying taps, shop->list refresh, and custom g
         { ...third, done: true, state: 'done' as const },
       ]));
       const earnTexts = dom.container.querySelectorAll('.twl-earnword').map((e) => e.textContent);
-      expect(earnTexts).toContain('+3Koin');
-      expect(earnTexts).toContain('+4Koin');
+      expect(earnTexts).toContain('+3Burrow Koin');
+      expect(earnTexts).toContain('+4Burrow Koin');
     } finally {
       await act(async () => { root.unmount(); });
       restore();

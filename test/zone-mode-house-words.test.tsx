@@ -33,21 +33,21 @@ const text = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
 
 describe('C20 a house part waiting on Home Assistant reads "…", never done', () => {
   test('the words: each pending part says "…", with music still off when none is chosen', () => {
-    expect(words(PENDING)).toEqual(['… Pat …', '… Lights …', '… Music …']);
-    expect(words({ ...PENDING, music: 'off' } as ZoneSession['house'])).toEqual(['… Pat …', '… Lights …', '– Music none chosen yet']);
+    expect(words(PENDING)).toEqual(['… Lilith …', '… Lights …', '… Music …']);
+    expect(words({ ...PENDING, music: 'off' } as ZoneSession['house'])).toEqual(['… Lilith …', '… Lights …', '– Music none chosen yet']);
     for (const part of zoneHouseParts(PENDING)) {
       expect(part.state).toBe('pending');
       expect(part.rest).not.toMatch(/announced|zone blue|playing/);
     }
     // The answered states keep their words.
-    expect(words({ lights: 'ok', voice: 'ok', music: 'off' })).toEqual(['✓ Pat announced it', '✓ Lights zone blue', '– Music none chosen yet']);
+    expect(words({ lights: 'ok', voice: 'ok', music: 'off' })).toEqual(['✓ Lilith announced it', '✓ Lights zone blue', '– Music none chosen yet']);
   });
 
   test('the home card shows "…" for each part and never says Pat told the house', () => {
     const v = view(PENDING);
     const html = renderToStaticMarkup(createElement(ZoneHomeCard, { me: SAM, view: v, skew: Date.parse(v.session!.now) - Date.now(), onView: NOOP }));
     const said = text(html);
-    expect(said).toContain('Pat …');
+    expect(said).toContain('Lilith …');
     expect(said).toContain('Lights …');
     expect(said).toContain('Music …');
     expect(said).not.toContain('announced it');
@@ -61,7 +61,7 @@ describe('C20 a house part waiting on Home Assistant reads "…", never done', (
     if (screen.kind === 'normal') throw new Error('expected the scoreboard');
     const foot: ZoneWallFoot = { parent: null, controls: [], busy: false, problem: '', onAct: NOOP, onParent: NOOP };
     const said = text(renderToStaticMarkup(createElement(ZoneWall, { screen, serverNow, onFace: NOOP, foot })));
-    expect(said).toContain('Pat …');
+    expect(said).toContain('Lilith …');
     expect(said).toContain('Lights …');
     expect(said).not.toContain('announced it');
     expect(said).not.toContain('zone blue');

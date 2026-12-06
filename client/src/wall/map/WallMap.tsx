@@ -184,19 +184,18 @@ const PRINT = 'M4.5 0.8c1.8 0 3 1.7 3 3.9 0 1.7-.9 2.8-1.6 3.4-.5.5-.9 1-.9 1.9h
 function KeyCandle({ state }: { state: 'on' | 'off' | 'na' }) {
   return (
     <svg className={`wall-map-key-candle is-${state}`} viewBox="-6 -24 58 82" width="38" height="46" aria-hidden="true">
-      {state === 'on' ? <><circle className="halo" cx="23" cy="2" r="24" /><path className="line" d="M23 -18v-5M8 -8l-5-4M38 -8l5-4" /></> : null}
-      <ellipse className="dish" cx="23" cy="50" rx="19" ry="5.5" />
-      <rect className="stick" x="14" y="16" width="18" height="34" rx="2.5" />
-      <path className="line" d="M23 16v-6" />
-      {state === 'on' ? <path className="flame" d="M23 -13C27 -6 32 -1 32 5a9 9 0 0 1-18 0C14 -1 19 -6 23 -13z" /> : null}
-      {state === 'off' ? <path className="line" d="M17 8l12 -6" /> : null}
+      {state === 'on' ? <><circle className="halo" cx="23" cy="20" r="24" /><path className="line" d="M23 -14v-6M6 -2l-5-4M40 -2l5-4" /></> : null}
+      {/* A light bulb, as on the map: glass, screw base and filament; lit glass is filled. */}
+      <path className={state === 'on' ? 'flame' : 'stick'} d="M23 4a16 16 0 0 1 9 29.2V40H14v-6.8A16 16 0 0 1 23 4z" />
+      <rect className="dish" x="15" y="40" width="16" height="11" rx="2.5" />
+      <path className="line" d="M18 33l2.5-10 2.5 5 2.5-5L28 33" />
     </svg>
   );
 }
 
 const KEY: { glyph: ReactNode; words: string }[] = [
-  { glyph: <KeyCandle state="on" />, words: 'a candle burns' },
-  { glyph: <KeyCandle state="off" />, words: 'a candle sleeps' },
+  { glyph: <KeyCandle state="on" />, words: 'a light is on' },
+  { glyph: <KeyCandle state="off" />, words: 'a light is off' },
   { glyph: <KeyCandle state="na" />, words: 'out of reach' },
   {
     glyph: (
@@ -249,9 +248,9 @@ function Spells({ spells, busy, leaving, onCast }: { spells: readonly MapSpell[]
   const shown = Math.min(page, pages - 1);
   const list = castable.slice(shown * per, shown * per + per);
   return (
-    <section className="wall-map-sec wall-map-spells" aria-label="Spells">
-      <h3 className="wall-map-late" style={at(1.45)}><span>SPELLS</span><em>tap to cast</em></h3>
-      {castable.length === 0 ? <p className="wall-map-none wall-map-late" style={at(1.6)}>No spells are on the wall today.</p> : null}
+    <section className="wall-map-sec wall-map-spells" aria-label="Scenes">
+      <h3 className="wall-map-late" style={at(1.45)}><span>SCENES</span><em>tap to run</em></h3>
+      {castable.length === 0 ? <p className="wall-map-none wall-map-late" style={at(1.6)}>No scenes are on the wall today.</p> : null}
       {list.map(({ spell, verb }, i) => {
         const casting = busy === spell.entity_id;
         return (
@@ -260,7 +259,7 @@ function Spells({ spells, busy, leaving, onCast }: { spells: readonly MapSpell[]
             type="button"
             className={`wall-map-spell wall-map-late${casting ? ' is-casting' : ''}`}
             style={at(1.55 + i * .1)}
-            aria-label={`Cast ${spell.display_name}`}
+            aria-label={`Run ${spell.display_name}`}
             aria-busy={casting}
             // once the ink wipes nothing casts (review, 2026-11-23); the shell refuses a late tap too
             disabled={busy !== null || leaving}
@@ -269,7 +268,7 @@ function Spells({ spells, busy, leaving, onCast }: { spells: readonly MapSpell[]
           >
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} /></svg>
             <span>{spell.display_name}</span>
-            <i>{casting ? 'casting…' : 'cast'}</i>
+            <i>{casting ? 'running…' : 'run'}</i>
           </button>
         );
       })}
@@ -532,7 +531,7 @@ export function WallMap(props: WallMapProps) {
               onClick={toggleFold}
             >
               <Chevron to="left" />
-              Fold the spells away
+              Hide the scenes
             </button>
           )}
         </section>
@@ -544,12 +543,12 @@ export function WallMap(props: WallMapProps) {
             className="wall-map-tab"
             aria-expanded={false}
             aria-controls={LEAF_ID}
-            aria-label="Spells: open the side panel"
+            aria-label="Scenes: open the side panel"
             data-wall-map-fold="open"
             onClick={toggleFold}
           >
             <Chevron to="right" />
-            <span>Spells</span>
+            <span>Scenes</span>
             <Chevron to="right" />
           </button>
         ) : null}
@@ -570,9 +569,9 @@ export function WallMap(props: WallMapProps) {
               <div className="wall-map-side-col" style={{ left: WALL_MAP_SIDE_COLUMN.left - sideLeft, width: WALL_MAP_SIDE_COLUMN.width }}>
                 {/* the count sits on its own line under the name, so it carries no separator; the heading's name says both */}
                 <h3 key={shownFloor} className="wall-map-side-head" data-wall-map-floor-head={shownFloor}
-                  aria-label={`${floorName(shownFloor)} · ${lit} ${lit === 1 ? 'candle' : 'candles'} lit`}>
+                  aria-label={`${floorName(shownFloor)} · ${lit} ${lit === 1 ? 'light' : 'lights'} on`}>
                   <span><Written text={floorName(shownFloor)} start={.05} step={.02} /></span>
-                  <em>{lit} {lit === 1 ? 'candle' : 'candles'} lit</em>
+                  <em>{lit} {lit === 1 ? 'light' : 'lights'} on</em>
                 </h3>
                 <FloorSwitch shown={shownFloor} onPick={pickFloor} />
                 <button type="button" className="wall-map-side-replay" data-wall-map-side-replay="" onClick={() => { fold.redraw(); onReplay(); }}>
@@ -605,7 +604,7 @@ export function WallMap(props: WallMapProps) {
               <div className="wall-map-crease" aria-hidden="true" />
               <h3 className="wall-map-fhead" data-wall-map-floor-head={floor}>
                 <span><Written text={floor === 1 ? WALL_MAP_WORDS.floor1 : WALL_MAP_WORDS.floor2} start={.9} step={.03} /></span>
-                <em className="wall-map-late" style={at(1.75)}> · {lit} {lit === 1 ? 'candle' : 'candles'} lit</em>
+                <em className="wall-map-late" style={at(1.75)}> · {lit} {lit === 1 ? 'light' : 'lights'} on</em>
               </h3>
               <div className="wall-map-floor-box" style={{ left: FLOOR_LEFT, top: FLOOR_TOP, width: WALL_MAP_FLOOR_BOX.width, height: WALL_MAP_FLOOR_BOX.height }}>
                 <WallMapFloor

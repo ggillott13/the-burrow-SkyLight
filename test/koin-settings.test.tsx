@@ -44,8 +44,8 @@ const render = (node: Parameters<typeof renderToStaticMarkup>[0]) => renderToSta
 
 describe('the words', () => {
   test('a balance, a debt said whole, what a task pays, and a step held to 0 to 500 (ISC-88)', () => {
-    expect([koinWords(16), koinWords(0), koinWords(-3)]).toEqual(['16 Koin', '0 Koin', 'owes 3']);
-    expect([payWords(FAMILY.tasks[0]!), payWords(FAMILY.tasks[1]!), payWords(FAMILY.tasks[2]!)]).toEqual(['Pays 2 Koin', 'Pays nothing', 'Not a whole number: set it again']);
+    expect([koinWords(16), koinWords(0), koinWords(-3)]).toEqual(['16 Burrow Koin', '0 Burrow Koin', 'owes 3']);
+    expect([payWords(FAMILY.tasks[0]!), payWords(FAMILY.tasks[1]!), payWords(FAMILY.tasks[2]!)]).toEqual(['Pays 2 Burrow Koin', 'Pays nothing', 'Not a whole number: set it again']);
     expect([stepPay(null, 1), stepPay(0, -1), stepPay(500, 1), stepPay(7, -1)]).toEqual([1, 0, 500, 6]);
     expect(tasksOf(FAMILY, 'u-dot').map((t) => t.id)).toEqual(['t2', 't3']);
   });
@@ -68,8 +68,8 @@ describe('the words', () => {
 describe('the pages', () => {
   test('what jobs pay: her switch in words, each of her tasks with Less and More, and no Save step', () => {
     const html = render(createElement(PayView, { family: FAMILY, picked: 'u-dot', saving: null, message: '', actions: { onPick: noop, onEarns: noop, onPay: noop } }));
-    expect(html).toContain('Dot earns Koin');
-    expect(html).toMatch(/aria-pressed="true"[^>]*><span>Dot earns Koin<\/span><b class="koin-switch-word">On<\/b>/);
+    expect(html).toContain('Dot earns Burrow Koin');
+    expect(html).toMatch(/aria-pressed="true"[^>]*><span>Dot earns Burrow Koin<\/span><b class="koin-switch-word">On<\/b>/);
     expect(html).toContain('data-koin-task="t2"');
     expect(html).toContain('data-koin-task="t3"');
     expect(html).not.toContain('data-koin-task="t1"');
@@ -95,7 +95,7 @@ describe('the pages', () => {
   test('give or take: her balance before and after, a one-tap send that names what it does, and her newest Koin', () => {
     const draft: GiveDraft = { girl: 'u-cora', give: true, amount: 5, reason: 'A made-up reason' };
     const html = render(createElement(GiveView, { family: FAMILY, draft, saving: false, message: '', actions: { onDraft: noop, onSend: noop } }));
-    expect(html).toContain('Cora: 16 Koin, then 21 Koin');
+    expect(html).toContain('Cora: 16 Burrow Koin, then 21 Burrow Koin');
     expect(html).toMatch(/<button type="button" class="btn koin-send">Give Cora 5<\/button>/);
     expect(html).toContain('+4 by hand: Helped a made-up neighbour');
     expect(html).toContain('owes 3');
@@ -153,11 +153,11 @@ describe('her own list says what a task pays (ISC-121)', () => {
     const { TaskRow } = await import('../client/src/screens/TaskList.tsx');
     const item = { id: 't1', name: 'Water the made-up fern', picture: 'fern', part: 'anytime', day: '2026-11-22', done: false, state: 'to_do', steps: [], note: null, habit: false, streak: null, your_turn: false, repeat: 'every day', pays: 3 } as never;
     const actions = { onMark: noop, onHear: noop };
-    expect(render(createElement(TaskRow, { item, readAloud: false, actions }))).toContain('Any time today · pays 3 Koin');
-    expect(render(createElement(TaskRow, { item: { ...(item as object), done: true, state: 'done' } as never, readAloud: false, actions }))).toContain('Any time today · earned 3 Koin');
+    expect(render(createElement(TaskRow, { item, readAloud: false, actions }))).toContain('Any time today · pays 3 Burrow Koin');
+    expect(render(createElement(TaskRow, { item: { ...(item as object), done: true, state: 'done' } as never, readAloud: false, actions }))).toContain('Any time today · earned 3 Burrow Koin');
     const wall = render(createElement(TaskRow, { item, readAloud: false, actions, links: false }));
     expect(wall).not.toContain('Any time today · pays');
     expect(wall).toContain('class="tasks-pays"');
-    expect(render(createElement(TaskRow, { item: { ...(item as object), pays: null } as never, readAloud: false, actions }))).not.toContain('Koin');
+    expect(render(createElement(TaskRow, { item: { ...(item as object), pays: null } as never, readAloud: false, actions }))).not.toContain('Burrow Koin');
   });
 });

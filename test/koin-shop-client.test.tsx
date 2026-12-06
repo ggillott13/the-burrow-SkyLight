@@ -85,13 +85,13 @@ describe('the shop behind her PIN (ISC-82, ISC-84, ISC-122, ISC-126)', () => {
 
   test('what the shop says after she taps Ask for it', () => {
     expect(askWords({ state: 'asked' }, 'A board game')).toBe('You asked for A board game. Mom and Dad can see it on their phones now.');
-    expect(askWords({ state: 'cannot_afford', more: 4 }, 'A movie pick')).toBe('A movie pick needs 4 more Koin. Keep ticking your list.');
+    expect(askWords({ state: 'cannot_afford', more: 4 }, 'A movie pick')).toBe('A movie pick needs 4 more Burrow Koin. Keep ticking your list.');
     expect(askWords({ state: 'three_waiting' }, 'A kite')).toBe('3 things are waiting already. When Mom or Dad answers one, you can ask again.');
     expect(askWords({ state: 'not_in_shop' }, 'A kite')).toBe('A kite is not in the shop any more.');
   });
 
   test('her tap carries the price she saw; a price changed under it holds nothing and is said in words', () => {
-    expect(askWords({ state: 'price_changed', price: 60 }, 'A treat')).toBe('The price of A treat changed to 60 Koin. Nothing was set aside. Look again, and ask if you still want it.');
+    expect(askWords({ state: 'price_changed', price: 60 }, 'A treat')).toBe('The price of A treat changed to 60 Burrow Koin. Nothing was set aside. Look again, and ask if you still want it.');
     const page = readFileSync(join(import.meta.dir, '../client/src/wall/koin/KoinShop.tsx'), 'utf8');
     expect(page).toContain("request<AskAnswer>('/koin/requests', 'POST', { item_id: id, request_key: key, price: item.price, name: item.name })");
   });
@@ -176,7 +176,7 @@ describe('both answers show on the wall (ISC-83)', () => {
     const no = shopView({ sheet: SHOP.answered[0]! });
     expect(no).toContain('data-outcome="no"');
     expect(no).toContain('Daddy said not this time');
-    expect(no).toContain('Your 20 Koin came back to you.');
+    expect(no).toContain('Your 20 Burrow Koin came back to you.');
     expect(no).toContain('You have 23 to spend. You can ask again another day.');
     const yes = shopView({ sheet: SHOP.answered[1]! });
     expect(yes).toContain('Mommy said yes!');
@@ -192,7 +192,7 @@ describe('the parents\' phone: the price list (ISC-81)', () => {
   test('each thing with its picture box, name and price; nothing is preset; one button adds a thing', () => {
     const html = render(createElement(ShopView, { shop: [{ id: 'i1', name: 'A made-up campfire', picture: 'campfire', price: 80 }], draft: null, saving: false, message: '', actions: { onOpen: noop, onDraft: noop, onSave: noop, onTakeOut: noop, onClose: noop } }));
     // Restated for the picture kit: the row draws the kit's shop/campfire in its 64 px box.
-    expect(html).toContain(`<span class="koin-picture-box" data-picture="campfire" aria-hidden="true">${PIC('shop', 'campfire', 64)}</span><b>A made-up campfire</b><span class="koin-shoprow-price">80 Koin</span>`);
+    expect(html).toContain(`<span class="koin-picture-box" data-picture="campfire" aria-hidden="true">${PIC('shop', 'campfire', 64)}</span><b>A made-up campfire</b><span class="koin-shoprow-price">80 Burrow Koin</span>`);
     expect(html).toContain('>Add a thing</button>');
     expect(render(createElement(ShopView, { shop: [], draft: null, saving: false, message: '', actions: { onOpen: noop, onDraft: noop, onSave: noop, onTakeOut: noop, onClose: noop } }))).toContain('The shop is empty.');
   });
@@ -220,7 +220,7 @@ describe('the parents\' phone: the asks (ISC-83, ISC-140)', () => {
     const asks = { waiting: [{ seq: 41, user_id: 'u-cora', name: 'Cora', item_name: 'A made-up treat', price: 6, at: AT, balance: 10 }], answered_today: [{ seq: 40, user_id: 'u-dot', name: 'Dot', item_name: 'A made-up kite', price: 4, outcome: 'yes' as const, by: 'Sam', at: AT }] };
     const html = render(createElement(AsksView, { asks, saving: null, message: '', onAnswer: noop }));
     expect(html).toContain('<b>Cora</b> asked for this at the wall, 3:44 PM');
-    expect(html).toContain('Set aside 6 · left after 10 Koin');
+    expect(html).toContain('Set aside 6 · left after 10 Burrow Koin');
     expect(html).toContain('<button type="button" class="btn koin-send">Approve</button><button type="button" class="btn btn-quiet koin-send">Send back</button>');
     expect(html).toContain('<b>Dot · A made-up kite</b><span>Yes, Sam, 3:44 PM</span>');
     expect(answeredWords({ ...asks.answered_today[0]!, outcome: 'no', by: 'Alex' })).toBe('Sent back by Alex, 3:44 PM');
@@ -230,7 +230,7 @@ describe('the parents\' phone: the asks (ISC-83, ISC-140)', () => {
     expect(answerReplyWords({ state: 'already', outcome: 'yes', by: 'Sam', user_id: 'u' }, 'A treat', 'Cora')).toBe('Sam already said yes.');
     expect(answerReplyWords({ state: 'already', outcome: 'no', by: 'Alex', user_id: 'u' }, 'A treat', 'Cora')).toBe('Alex already sent it back.');
     expect(answerReplyWords({ state: 'done', outcome: 'yes', user_id: 'u' }, 'A treat', 'Cora')).toBe('Yes. Cora gets A treat.');
-    expect(answerReplyWords({ state: 'done', outcome: 'no', user_id: 'u' }, 'A treat', 'Cora')).toBe("Sent back. Cora's Koin for A treat went back to her.");
+    expect(answerReplyWords({ state: 'done', outcome: 'no', user_id: 'u' }, 'A treat', 'Cora')).toBe("Sent back. Cora's Burrow Koin for A treat went back to her.");
   });
 
   test('the pages ask nothing extra: a yes or a no sends no body', () => {
@@ -250,7 +250,7 @@ describe('her PIN and her pages at the wall', () => {
 
   test('three word buttons: My list, The shop and My Koin', () => {
     const html = render(createElement(KoinTabs, { tab: 'shop', onTab: noop }));
-    expect([...html.matchAll(/aria-pressed="(\w+)">([^<]+)</g)].map((m) => [m[2], m[1]])).toEqual([['My list', 'false'], ['The shop', 'true'], ['My Koin', 'false']]);
+    expect([...html.matchAll(/aria-pressed="(\w+)">([^<]+)</g)].map((m) => [m[2], m[1]])).toEqual([['My list', 'false'], ['The shop', 'true'], ['My Burrow Koin', 'false']]);
   });
 });
 

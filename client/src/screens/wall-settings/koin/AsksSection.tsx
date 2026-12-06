@@ -9,6 +9,7 @@
  * parent answered first, the tap says who and how, and nothing changes.
  */
 import { useState } from 'react';
+import { coinName } from '../../../branding.ts';
 import { houseTimeZone } from '../../../wall/home/header.ts';
 import type { WallSettingsSectionProps } from '../sections.ts';
 import { KoinHead, KoinWaiting, useKoinFamily } from './KoinParts.tsx';
@@ -25,7 +26,7 @@ export function AsksView({ asks, saving, message, onAnswer }: { asks: KoinFamily
       {asks.waiting.length ? asks.waiting.map((ask) => (
         <section key={ask.seq} className="card koin-card koin-ask-card" aria-label={`${ask.name} asked for ${ask.item_name}`} data-koin-ask={ask.seq}>
           <p className="koin-ask-who"><b>{ask.name}</b> asked for this at the wall, {time(ask.at)}</p>
-          <p className="koin-ask-item"><b>{ask.item_name}</b><span>{ask.price} Koin</span></p>
+          <p className="koin-ask-item"><b>{ask.item_name}</b><span>{ask.price} {coinName()}</span></p>
           <p className="koin-ask-after">Set aside {ask.price} · left after {koinWords(ask.balance)}</p>
           <div className="koin-choice">
             <button type="button" className="btn koin-send" disabled={saving === ask.seq} onClick={() => onAnswer(ask.seq, true)}>Approve</button>

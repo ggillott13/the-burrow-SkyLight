@@ -198,7 +198,7 @@ export function voiceUndoOffered(db: DB, payloadId: string, at: number): boolean
 function openVoiceAdd(db: DB, payloadId: unknown, at: number): VoiceRow {
   const id = rawWallId(payloadId);
   const row = wallRow(db, id);
-  if (!row || row.via !== 'voice') throw forbidden("the wall's Undo is only for what Pat just added");
+  if (!row || row.via !== 'voice') throw forbidden("the wall's Undo is only for what Lilith just added");
   const add = voiceAdds(db, id)[0] ?? null;
   if (!add || at > undoUntil(add)) throw new HttpError(409, 'Undo has closed. A parent can remove it from Add event.', 'conflict');
   return add;

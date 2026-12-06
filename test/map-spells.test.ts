@@ -64,7 +64,7 @@ const HOUSE_SPELLS: HAState[] = [
 
 const offlineWebSocket = class {
   constructor() {
-    throw new Error('websocket intentionally unavailable in spells fixture');
+    throw new Error('websocket intentionally unavailable in scenes fixture');
   }
 } as unknown as new (url: string | URL, protocols?: string | string[]) => WebSocket;
 
@@ -391,7 +391,7 @@ describe("Marauder's Map spells registry", () => {
       onRemove: () => undefined,
     }));
 
-    expect(html).toContain('Curate the house spells');
+    expect(html).toContain('Curate the house scenes');
     expect(html).toContain('Where it applies');
     expect(html).toContain('<option value="">The whole house</option>');
     expect(html).toContain('<optgroup label="Areas">');
@@ -660,11 +660,11 @@ describe("Marauder's Map spells registry", () => {
     const stripHtml = renderToStaticMarkup(createElement(MapSpellsStrip, {
       spells,
       busyEntityId: 'scene.family_movie',
-      problem: 'The spell fizzled.',
+      problem: 'The scene fizzled.',
       onCast: () => undefined,
     }));
-    expect(stripHtml).toContain('aria-label="House spells"');
-    expect(stripHtml).toContain('Cast Family Movie');
+    expect(stripHtml).toContain('aria-label="House scenes"');
+    expect(stripHtml).toContain('Run Family Movie');
     expect(stripHtml).toContain('Family Movie');
     expect(stripHtml).toContain('Bedtime');
     expect(stripHtml).toContain('disabled=""');
@@ -678,7 +678,7 @@ describe("Marauder's Map spells registry", () => {
       onSpellCast: () => undefined,
     }));
     expect(familyHtml.indexOf('class="map-floors"')).toBeLessThan(
-      familyHtml.indexOf('aria-label="House spells"'),
+      familyHtml.indexOf('aria-label="House scenes"'),
     );
     expect(familyHtml).toContain('Family Movie');
     expect(familyHtml).toContain('Bedtime');

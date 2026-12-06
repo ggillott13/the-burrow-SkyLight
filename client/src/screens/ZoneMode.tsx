@@ -291,7 +291,7 @@ export function ZoneHomeCard({ me, view, skew, onView, act = api.zoneControl, un
           <span className="zm-broom" aria-hidden="true"><Icon name="broom" /></span>
           <div>
             <h2 className="zm-title" id="zm-title">Zone mode</h2>
-            <p className="zm-sub">{minutes ?? 30} minutes. Pat calls it on every speaker, the lights turn zone blue, every screen counts down.</p>
+            <p className="zm-sub">{minutes ?? 30} minutes. Lilith calls it on every speaker, the lights turn zone blue, every screen counts down.</p>
           </div>
         </div>
         {locked ? <ZoneLockBlock lock={locked} canUnlock={view.can_control} busy={busy} onUnlock={() => void run('unlock')}
@@ -398,7 +398,7 @@ export function ZoneGirl({ me, session, skew, initial, measure }: { me: Person; 
       const next = await mark(item, undefined, at);
       if (!next) return;
       const rows = zoneRowsFor(next.items, session.part), room = zoneRoom(item.name);
-      setToast(rows.length && rows.every(r => r.done) ? 'All your zones are done. Pat is telling the house.' : !item.done ? `✓ ${room} ticked.` : `${room} unticked.`);
+      setToast(rows.length && rows.every(r => r.done) ? 'All your zones are done. Lilith is telling the house.' : !item.done ? `✓ ${room} ticked.` : `${room} unticked.`);
     }} />;
 }
 
@@ -441,7 +441,7 @@ export function ZoneGirlView({ me, session, serverNow, today, problem = '', savi
           <Seal />
           <p className="k">All zones done</p>
           <h2>You finished your zones!</h2>
-          <p>{mine?.finished_at ? `${zoneTime(mine.finished_at)} · ` : ''}{session.house.voice === 'ok' ? 'Pat told the house.' : 'Well done.'}</p>
+          <p>{mine?.finished_at ? `${zoneTime(mine.finished_at)} · ` : ''}{session.house.voice === 'ok' ? 'Lilith told the house.' : 'Well done.'}</p>
           <details className="zg-mine"><summary>Your {rows.length} zone{rows.length === 1 ? '' : 's'} ✓</summary>
             {rows.map(item => <ZoneRow key={`${item.id}:${item.part}`} item={item} saving={saving(item)} onMark={onMark} />)}
           </details>

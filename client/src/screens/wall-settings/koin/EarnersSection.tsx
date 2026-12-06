@@ -12,14 +12,15 @@ import type { WallSettingsSectionProps } from '../sections.ts';
 import { KoinHead, KoinWaiting, useKoinFamily } from './KoinParts.tsx';
 import { koinWords, sendEarns, sendFailureWords, type KoinFamily } from './koin-client.ts';
 
+import { coinName } from '../../../branding.ts';
 export const READY: boolean = true;
 
 export function EarnersView({ family, saving, message, onEarns }: { family: KoinFamily; saving: string | null; message: string; onEarns: (girl: string, earns: boolean) => void }) {
   return (
-    <section className="card koin-card" aria-label="Who earns Koin">
+    <section className="card koin-card" aria-label={`Who earns ${coinName()}`}>
       {family.people.map((girl) => (
         <button type="button" key={girl.id} className="btn btn-quiet koin-switch" aria-pressed={girl.earns} disabled={saving !== null} data-koin-girl={girl.id} onClick={() => onEarns(girl.id, !girl.earns)}>
-          <span>{girl.name} earns Koin<small className="koin-switch-has">{koinWords(girl.balance)}</small></span><b className="koin-switch-word">{girl.earns ? 'On' : 'Off'}</b>
+          <span>{girl.name} earns {coinName()}<small className="koin-switch-has">{koinWords(girl.balance)}</small></span><b className="koin-switch-word">{girl.earns ? 'On' : 'Off'}</b>
         </button>
       ))}
       <p className="koin-note">Switched off, a kid keeps what they have and earns nothing new. Parents never earn.</p>
@@ -43,8 +44,8 @@ export function EarnersSection({ go }: WallSettingsSectionProps) {
     finally { sending.current = false; setSaving(null); }
   };
   return (
-    <section className="koin-page" aria-label="Who earns Koin">
-      <KoinHead title="Who earns Koin" sub="the kids a parent switches on" go={go} />
+    <section className="koin-page" aria-label={`Who earns ${coinName()}`}>
+      <KoinHead title={`Who earns ${coinName()}`} sub="the kids a parent switches on" go={go} />
       {family ? <EarnersView family={family} saving={saving} message={message} onEarns={(girl, earns) => void onEarns(girl, earns)} /> : <KoinWaiting problem={problem} message={message} opening="Opening who earns…" />}
     </section>
   );

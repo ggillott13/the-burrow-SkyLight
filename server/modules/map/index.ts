@@ -811,7 +811,7 @@ function spellId(value: unknown): number {
   const parsed = typeof value === 'string' && /^\d+$/.test(value)
     ? Number(value)
     : Number.NaN;
-  if (!Number.isSafeInteger(parsed) || parsed < 1) throw badRequest('invalid spell id');
+  if (!Number.isSafeInteger(parsed) || parsed < 1) throw badRequest('invalid scene id');
   return parsed;
 }
 
@@ -828,7 +828,7 @@ function mapSpell(db: DB, id: number): MapSpellRow {
     const demo = demoMapSpells().find((s) => s.id === id);
     if (demo) return demo;
   }
-  throw notFound('no such spell');
+  throw notFound('no such scene');
 }
 
 function mapSpellByEntity(db: DB, entityId: string): MapSpellRow {
@@ -844,7 +844,7 @@ function mapSpellByEntity(db: DB, entityId: string): MapSpellRow {
     const demo = demoMapSpells().find((s) => s.entity_id === entityId);
     if (demo) return demo;
   }
-  throw notFound('no such spell');
+  throw notFound('no such scene');
 }
 
 const SPELL_VERB_BY_DOMAIN = {
@@ -864,13 +864,13 @@ function spellCastInput(
     || Array.isArray(input)
     || Object.getPrototypeOf(input) !== Object.prototype
   ) {
-    throw badRequest('expected a spell cast object');
+    throw badRequest('expected a scene run object');
   }
   const body = input as Record<string, unknown>;
   const keys = Object.keys(body);
   if (!keys.includes('entity_id') || !keys.includes('verb')
     || keys.some(key => !['entity_id', 'verb', 'client_id', 'control_token'].includes(key))) {
-    throw badRequest('a spell cast requires entity_id and verb');
+    throw badRequest('a scene run requires entity_id and verb');
   }
   if (typeof body.entity_id !== 'string') throw badRequest('entity_id is required');
   if (isDinnerScript(body.entity_id)) throw forbidden('dinner call uses its own parent control');
@@ -879,7 +879,7 @@ function spellCastInput(
   const spell = mapSpellByEntity(db, body.entity_id);
   const domain = spell.entity_id.slice(0, spell.entity_id.indexOf('.')) as MapSpellDomain;
   const expectedVerb = SPELL_VERB_BY_DOMAIN[domain];
-  if (body.verb !== expectedVerb) throw badRequest('that verb does not cast this spell');
+  if (body.verb !== expectedVerb) throw badRequest('that verb does not run this scene');
   if (!includeAdults && spell.cast_by === 'adults') {
     throw forbidden('that spell is for grown-ups');
   }
@@ -938,7 +938,7 @@ function spellInput(
   allowed: readonly string[],
 ): Record<string, unknown> {
   if (!input || typeof input !== 'object' || Array.isArray(input)) {
-    throw badRequest('expected a spell object');
+    throw badRequest('expected a scene object');
   }
   const body = input as Record<string, unknown>;
   const unknown = Object.keys(body).find((key) => !allowed.includes(key));
@@ -957,11 +957,11 @@ async function addSpell(db: DB, input: unknown): Promise<MapSpellRow> {
   if (isDinnerScript(body.entity_id)) throw badRequest('dinner call uses its own parent control');
   const client = await requiredHomeAssistant();
   const candidate = client.getState(body.entity_id);
-  if (!candidate) throw badRequest('that spell is not in the house');
+  if (!candidate) throw badRequest('that scene is not in the house');
   if (db.query<{ id: number }, [string]>(
     'SELECT id FROM map_spells WHERE entity_id = ?',
   ).get(body.entity_id)) {
-    throw badRequest('that spell is already in the book');
+    throw badRequest('that scene is already in the book');
   }
   const displayName = body.display_name === undefined
     ? houseDisplayName(candidate)
@@ -1095,7 +1095,7 @@ async function toggle(
 ): Promise<MapCommandResult> {
   const row = entity(db, entityId);
   if (row.kind !== 'light' && row.kind !== 'switch') {
-    throw badRequest('only candles and switches can toggle');
+    throw badRequest('only lights and switches can toggle');
   }
   authorizeDeviceCommand(db, ownership, [row.entity_id]);
   const result = await (await requiredHomeAssistant()).callService(
@@ -1585,9 +1585,9 @@ async function panelApi(ctx: PanelApiCtx): Promise<Response | null> {
 
 export const map: BurrowModule = {
   id: 'map',
-  title: "The Marauder's Map",
+  title: "The House Map",
   nav: {
-    label: "Marauder's Map",
+    label: "House Map",
     glyph: '🗺',
     href: '/map',
     order: 60,

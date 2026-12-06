@@ -162,7 +162,7 @@ describe('ISC-16 · Anki\'s deck-list actions (the screen, P8a)', () => {
 
     // A person who studies no deck: the one line with its Browse link, the top bar and Create Deck.
     const none = list((await h.call(NORA, 'GET', '/study/decks')).body);
-    expect(textOf(none)).toBe('Remembrall Browse Stats No decks yet. Browse to start one. Create Deck');
+    expect(textOf(none)).toBe('Flashcards Browse Stats No decks yet. Browse to start one. Create Deck');
     expect(controlsOf(none)).toEqual(['a:Browse', 'a:Stats', 'a:Browse', 'button:Create Deck']);
 
     // Create Deck opens Anki's one question, the new deck's name, beneath the list.
@@ -210,7 +210,7 @@ describe('ISC-16 · Anki\'s deck-list actions (the screen, P8a)', () => {
     const { body } = await h.call(MAYA, 'GET', '/study/decks');
     const went: string[] = [];
     const html = list(body, went);
-    expect(textOf(html)).toBe('Remembrall Browse Stats Deck New Learn Due Catechism New 5 Learn 1 Due 2 Family Verses New 5 Learn 1 Due 2 Create Deck');
+    expect(textOf(html)).toBe('Flashcards Browse Stats Deck New Learn Due Catechism New 5 Learn 1 Due 2 Family Verses New 5 Learn 1 Due 2 Create Deck');
     for (const d of body.decks) expect(html).toContain(`<a class="ak-deck-name" href="/remembrall/study/${d.slug}">${d.name}</a>`);
   });
 });

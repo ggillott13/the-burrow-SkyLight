@@ -57,7 +57,7 @@ export function PanelMapSpellsCaster({
       await houseTook(() => api.panelCastMapSpell(spell.entity_id, verb));
     } catch (error) {
       setProblem(
-        error instanceof Error ? error.message : 'That spell would not answer.',
+        error instanceof Error ? error.message : 'That scene would not answer.',
       );
     } finally {
       setBusySpell(null);
@@ -144,7 +144,7 @@ export async function runPanelMapToggle({
       ));
     }
     setProblem(
-      error instanceof Error ? error.message : 'That candle would not answer.',
+      error instanceof Error ? error.message : 'That light would not answer.',
     );
     return false;
   } finally {
@@ -280,7 +280,7 @@ function MiniFloor({
     <button
       type="button"
       className="map-panel-open"
-      aria-label={`Open the full Marauder's Map: ${floorName}, ${activeCount} active ${activeCount === 1 ? 'mark' : 'marks'}`}
+      aria-label={`Open the full House Map: ${floorName}, ${activeCount} active ${activeCount === 1 ? 'mark' : 'marks'}`}
       onClick={(event) => onExpand(event.currentTarget)}
     >
       <span className="map-panel-mini-title">{floorName}</span>
@@ -421,7 +421,7 @@ export function PanelMapView({
     return (
       <section className="map-panel-compact" aria-label="The Marauder's Map">
         <div className="map-panel-heading">
-          <p className="label">The Marauder's Map</p>
+          <p className="label">The House Map</p>
           <p>The house is awake.</p>
         </div>
         <div className="map-panel-mini-grid">
@@ -465,7 +465,7 @@ export function PanelMapView({
         state={state}
         problem={problem}
         titleId="map-panel-title"
-        title="The Marauder's Map"
+        title="The House Map"
         renderLabelsAsHtml
         assetSources={assetSources}
         busyDevices={busyDevices}

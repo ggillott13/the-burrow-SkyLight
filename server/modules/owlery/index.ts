@@ -483,9 +483,11 @@ export function sendLetter(
     throw badRequest('a letter needs words, a drawing, or a voice');
   }
 
+  // BURROW_OWL_FLIGHTS=off (this house's docker-compose default): a letter arrives the moment it is sent.
+  const instant = process.env.BURROW_OWL_FLIGHTS === 'off';
   const seconds =
-    flightSeconds === undefined ? 120 + Math.floor(Math.random() * 481) : flightSeconds;
-  if (!Number.isInteger(seconds) || seconds < 120 || seconds > 600) {
+    flightSeconds === undefined ? (instant ? 0 : 120 + Math.floor(Math.random() * 481)) : flightSeconds;
+  if (!Number.isInteger(seconds) || seconds > 600 || (seconds < 120 && !(instant && seconds === 0))) {
     throw badRequest('an owl flight must take between two and ten minutes');
   }
 
@@ -1197,8 +1199,8 @@ function publicPanel(ctx: ViewCtx) {
 
 export const owlery: BurrowModule = {
   id: 'owlery',
-  title: 'The Owlery',
-  nav: { label: 'The Owlery', glyph: '✉', href: '/owlery', order: 40 },
+  title: 'Messages',
+  nav: { label: 'Messages', glyph: '✉', href: '/owlery', order: 40 },
 
   migrations: [
     { name: 'owlery/001_schema.sql', sql: readFileSync(join(import.meta.dir, 'schema.sql'), 'utf8') },

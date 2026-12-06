@@ -1,4 +1,5 @@
-/**
+
+import { houseName } from '../../branding.ts';/**
  * The parents' Dinner page (run ISA wall-kit F10, ISC-91):
  * what GET /api/m/grocery/dinner answers and the small pure rules the page
  * draws from. Lane D10's file.
@@ -39,5 +40,5 @@ export function typedDish(value: string): string {
 /** The error a request ended in, as words for the page. */
 export function dinnerProblem(error: unknown): string {
   if (error instanceof Error && error.message) return error.message;
-  return 'The Burrow did not answer. Try again.';
+  return `${houseName()} did not answer. Try again.`;
 }

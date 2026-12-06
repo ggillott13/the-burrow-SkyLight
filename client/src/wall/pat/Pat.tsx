@@ -187,7 +187,7 @@ export function PatButtonView({ state, onTap }: { state: PatState; onTap: () => 
       data-pat="button"
       data-pat-status={status}
       aria-pressed={patActive(state)}
-      aria-label={`Pat: ${line}`}
+      aria-label={`Lilith: ${line}`}
       onClick={onTap}
     >
       <span className="wall-pat-orb" aria-hidden="true">
@@ -195,7 +195,7 @@ export function PatButtonView({ state, onTap }: { state: PatState; onTap: () => 
         <i className="wall-pat-orb-mark" />
       </span>
       <span className="wall-pat-door-words">
-        <b>PAT</b>
+        <b>LILITH</b>
         <span>{line}</span>
       </span>
     </button>
@@ -264,7 +264,7 @@ export function PatLayerView({ state, onStop }: { state: PatState; onStop?: () =
             className="wall-pat-stop"
             data-pat="stop"
             data-no-press=""
-            aria-label={phase === 'message' ? 'Put this away' : 'Stop Pat'}
+            aria-label={phase === 'message' ? 'Put this away' : 'Stop Lilith'}
             onClick={onStop}
           />
         ) : null}

@@ -177,7 +177,7 @@ describe('when it is up', () => {
     expect(wallSettingsPage('/wall-settings/night', 'admin')).toBe('night');
     expect(wallSettingsPage('/wall-settings/night', 'member')).toBeNull();
     const page = renderToStaticMarkup(createElement(night.NightHoursView, { page: { rest: { from: '21:00', to: '06:00' }, set: false }, problem: '', busy: false, onStep: () => {}, onBack: () => {} }));
-    for (const words of ['Night hours', 'Rests from', '9:00 PM', 'Wakes at', '6:00 AM', 'The newspaper never opens at night.', 'Timers, Pat and the board still work.', '9 hours']) expect(text(page)).toContain(words);
+    for (const words of ['Night hours', 'Rests from', '9:00 PM', 'Wakes at', '6:00 AM', 'The newspaper never opens at night.', 'Timers, Lilith and the board still work.', '9 hours']) expect(text(page)).toContain(words);
     expect(page.match(/<button/g)?.length).toBe(5);
   });
 

@@ -460,7 +460,7 @@ function doneView(state: TimersState, onStop: () => void): ReactNode {
         <span className="wall-timer-done-is">{words.is}</span>
         <button type="button" className="wall-timer-stop" data-timers="stop" onClick={onStop}>STOP</button>
         {state.ringing!.stopOwed
-          ? <p className="wall-timer-done-say" data-timers="stop-owed" role="status">Stopping as soon as Pat’s speaker answers. You can also say “Stop”.</p>
+          ? <p className="wall-timer-done-say" data-timers="stop-owed" role="status">Stopping as soon as Lilith’s speaker answers. You can also say “Stop”.</p>
           : <p className="wall-timer-done-say">or say “Stop”</p>}
       </div>
     </div>

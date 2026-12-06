@@ -538,7 +538,7 @@ export const ROUTES: Route[] = [
       const parent = keeperPerson(ctx.db, ctx.actor);
       ctx.db.transaction(() => {
         const gone = ctx.db.query('DELETE FROM calendar_countdowns WHERE id = ?').run(ctx.params.id ?? '').changes;
-        if (!gone) throw notFound('No countdown a parent or Pat added has that id.');
+        if (!gone) throw notFound('No countdown a parent or Lilith added has that id.');
         audit(ctx.db, ctx.actor, 'calendar.countdown.remove', ctx.params.id ?? null, {});
       }).immediate();
       return countdownsPage(ctx.db, parent);

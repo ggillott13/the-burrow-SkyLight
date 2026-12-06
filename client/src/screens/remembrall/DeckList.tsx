@@ -40,7 +40,7 @@ export function DeckListView(p: DeckListViewProps) {
   const numberKeys = ['new', 'learn', 'due'] as const;
   return (
     <section className="ak-decks-screen" aria-label="Remembrall">
-      <h1 className="pvisually-hidden">Remembrall</h1>
+      <h1 className="pvisually-hidden">Flashcards</h1>
       {top.length > 0 && (
         <nav className="ak-topbar" aria-label="Remembrall">
           {top.map((a: StudyListAction) => {

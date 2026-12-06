@@ -36,7 +36,7 @@ describe('ISC-18 · the Today line shows the sum of her deck list numbers and op
       expect(sum).toBeGreaterThan(0);
       expect(widget).toEqual({ mode: 'study', decks: 2, waiting: sum, href: '/remembrall' });
       const line = [plan.next, ...plan.today].find((item) => item?.key === 'verses')!;
-      expect(line).toMatchObject({ title: 'Remembrall', meta: `${sum} waiting`, href: '/remembrall' });
+      expect(line).toMatchObject({ title: 'Flashcards', meta: `${sum} waiting`, href: '/remembrall' });
       const html = renderToStaticMarkup(createElement(HomeUpNext, { plan, go: NOOP }));
       expect(html).toContain(`${sum} waiting`);
       expect(html).toContain('data-href="/remembrall"');

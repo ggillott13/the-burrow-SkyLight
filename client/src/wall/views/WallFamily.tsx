@@ -51,8 +51,8 @@ function due(p: PanelProgress) {
 export function WallRemembrall({ people }: { people: readonly PanelProgress[] }) {
   if (people.length === 0) return <p className="wall-pane-empty">Nobody has verses on the wall yet.</p>;
   return (
-    <section className="wall-remembrall" aria-label="The Remembrall">
-      <p className="label">The Remembrall</p>
+    <section className="wall-remembrall" aria-label="Flashcards">
+      <p className="label">Flashcards</p>
       <div className="wall-remembrall-head" aria-hidden="true"><span /><span>due</span><span>studied today</span><span>by heart</span></div>
       {people.map((p) => (
         <div className="wall-remembrall-row" key={p.id}>
@@ -112,7 +112,7 @@ export function WallFamily({
         ) : <p className="wall-pane-empty">No task lists are on the wall today.</p>}
       </div>
       <div className="wall-view-body wall-family-more" hidden={shown !== 'more'}>
-        <WallFit className="wall-family-verses" label="The Remembrall">
+        <WallFit className="wall-family-verses" label="Flashcards">
           <WallRemembrall people={blocks.scriptorium?.people ?? []} />
         </WallFit>
         <div className="wall-family-side">

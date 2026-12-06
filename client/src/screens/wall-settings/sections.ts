@@ -22,6 +22,7 @@ import * as night from './NightHoursSection.tsx';
 import * as calendar from './CalendarSection.tsx';
 import * as note from './NoteSection.tsx';
 
+import { coinName } from '../../branding.ts';
 /** What every section is handed: the signed-in parent and the app's navigation. */
 export type WallSettingsSectionProps = { me: Person; go: (href: string) => void };
 
@@ -38,10 +39,10 @@ export const WALL_SETTINGS_PATH = '/wall-settings';
 
 export const WALL_SETTINGS_SECTIONS: readonly WallSettingsSection[] = [
   { id: 'asks', label: 'Asks', lane: 'G', ready: asks.READY, Section: asks.AsksSection },
-  { id: 'give', label: 'Give or take Koin', lane: 'G', ready: give.READY, Section: give.GiveSection },
+  { id: 'give', get label() { return `Give or take ${coinName()}`; }, lane: 'G', ready: give.READY, Section: give.GiveSection },
   { id: 'pay', label: 'What jobs pay', lane: 'G', ready: pay.READY, Section: pay.PaySection },
   { id: 'shop', label: 'The shop', lane: 'G', ready: shop.READY, Section: shop.ShopSection },
-  { id: 'earners', label: 'Who earns Koin', lane: 'G', ready: earners.READY, Section: earners.EarnersSection },
+  { id: 'earners', get label() { return `Who earns ${coinName()}`; }, lane: 'G', ready: earners.READY, Section: earners.EarnersSection },
   { id: 'faces', label: 'Faces', lane: 'C', ready: faces.READY, Section: faces.FacesSection },
   { id: 'countdowns', label: 'Countdowns', lane: 'D4', ready: countdowns.READY, Section: countdowns.CountdownsSection },
   { id: 'dinner', label: 'Dinner', lane: 'D10', ready: dinner.READY, Section: dinner.DinnerSection },

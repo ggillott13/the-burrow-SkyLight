@@ -93,7 +93,7 @@ export function undoAnswered(state: VoiceUndo, answer: { state: string; words: s
 
 /** The card's top line, in words: never told by colour. */
 export function undoLabel(state: Exclude<VoiceUndo, { kind: 'none' }>): string {
-  if (state.kind !== 'answered') return 'Pat added it to the family calendar';
+  if (state.kind !== 'answered') return 'Lilith added it to the family calendar';
   if (state.result === 'undone') return 'Undone';
   return state.result === 'unsure' ? 'Not sure it was removed' : 'Still on the family calendar';
 }

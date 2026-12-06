@@ -138,9 +138,9 @@ describe("Marauder's Map registry contract", () => {
     const registered = MODULES.find((module) => module.id === 'map');
     expect(registered).toBe(map);
     expect(map.id).toBe('map');
-    expect(map.title).toBe("The Marauder's Map");
+    expect(map.title).toBe("The House Map");
     expect(map.nav).toEqual({
-      label: "Marauder's Map",
+      label: "House Map",
       glyph: '🗺',
       href: '/map',
       order: 60,

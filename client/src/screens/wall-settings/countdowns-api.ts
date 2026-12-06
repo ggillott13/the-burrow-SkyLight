@@ -60,6 +60,6 @@ export function lastDay(today: string): string {
 /** Who a row is from, in words: who added it, Pat, or that it came by itself. */
 export function fromWords(row: CountdownsPage['countdowns'][number]): string {
   if (row.auto) return row.hidden ? 'comes by itself · hidden from the wall' : 'comes by itself';
-  if (row.via === 'voice') return 'said to Pat';
+  if (row.via === 'voice') return 'said to Lilith';
   return row.added_by ? `added by ${row.added_by}` : 'added on a phone';
 }

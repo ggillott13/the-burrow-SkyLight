@@ -50,9 +50,9 @@ afterAll(() => {
 
 describe('The Remembrall rename', () => {
   test('reader-facing module metadata changes while machine identity stays frozen', () => {
-    expect(scriptorium.title).toBe('The Remembrall');
+    expect(scriptorium.title).toBe('Flashcards');
     expect(scriptorium.nav).toMatchObject({
-      label: 'Remembrall',
+      label: 'Flashcards',
       href: '/remembrall',
     });
     expect(scriptorium.id).toBe('scriptorium');

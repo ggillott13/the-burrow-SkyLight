@@ -31,17 +31,18 @@ function Smoke({ left }: { left: number }): ReactElement {
   );
 }
 
-/** One lamp: a candle. Lit = flame and rays; asleep = snuffed wick and a puff of smoke; out of reach = dashed. */
+/** One lamp: a light bulb. On = filled glass and rays; off = an empty glass; out of reach = dashed. */
 export function CandleGlyph({ state }: { state: CandleState }): ReactElement {
   return (
     <span className={`wmf-gl wmf-candle is-${state}`} aria-hidden="true">
       <span className="wmf-halo" />
       <svg viewBox="0 0 46 56">
         {state === 'on' ? <path className="wmf-rays" d="M23 -16v-6M8 -6l-5-4M38 -6l5-4M3 8h-6M43 8h6" /> : null}
-        <ellipse className="wmf-dish" cx="23" cy="50" rx="19" ry="5.5" />
-        <rect className="wmf-stick" x="14" y="16" width="18" height="34" rx="2.5" />
-        <path className="wmf-wick" d="M23 16v-6" />
-        {state === 'off' ? <path className="wmf-snuff" d="M17 8l12 -6" /> : null}
+        {/* A light bulb: a round glass over a screw base, with a filament inside. */}
+        <path className="wmf-stick" d="M23 4a16 16 0 0 1 9 29.2V40H14v-6.8A16 16 0 0 1 23 4z" />
+        <rect className="wmf-dish" x="15" y="40" width="16" height="11" rx="2.5" />
+        <path className="wmf-wick" d="M18 33l2.5-10 2.5 5 2.5-5L28 33" />
+        {state === 'off' ? <path className="wmf-snuff" d="M15 45h16" /> : null}
       </svg>
       {/* centred on the wick of the 18 x 22 candle (wall-map-floor.css .wmf-gl, .wmf-flame 8 px, .wmf-smoke 10 px; ISC-18) */}
       {state === 'on' ? <Flame left={5} top={-6} /> : null}

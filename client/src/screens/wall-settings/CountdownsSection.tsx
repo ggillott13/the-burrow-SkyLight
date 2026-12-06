@@ -127,7 +127,7 @@ export function AddCountdown({ page, busy, problem, onAddEvent, onAddDate, onBac
         Add this countdown
       </button>
       {problem ? <p className="wsc-problem" role="alert">{problem}</p> : null}
-      <p className="wsc-said">Or say "Hey Pat, count down to" and its name.</p>
+      <p className="wsc-said">Or say "Hey Lilith, count down to" and its name.</p>
     </section>
   );
 }

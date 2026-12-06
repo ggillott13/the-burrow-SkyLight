@@ -109,7 +109,7 @@ function recordFailure(db: DB, kind: SyncRow['kind'], message: string, at: numbe
 }
 
 function failureText(error: unknown): string {
-  return error instanceof ImmichError ? error.message : 'Pensieve could not read Immich';
+  return error instanceof ImmichError ? error.message : 'Photos could not read Immich';
 }
 
 /** `2016-02-29` exists; `2017-02-29` does not, and that year simply has no such day. */
@@ -263,11 +263,11 @@ export function syncPensieve(db: DB, at = Date.now()): Promise<SyncOutcome> {
 
 function logOutcome(outcome: SyncOutcome): void {
   if (outcome.result === 'synced') {
-    console.log(`Pensieve · ${outcome.day}: ${outcome.total} memories across ${outcome.years} years, ${outcome.people} named people`);
+    console.log(`Photos · ${outcome.day}: ${outcome.total} memories across ${outcome.years} years, ${outcome.people} named people`);
   } else if (outcome.result === 'failed' && outcome.years !== undefined) {
-    console.log(`Pensieve · ${outcome.day}: ${outcome.total} memories across ${outcome.years} years; people sync failed, keeping the last good list: ${outcome.error}`);
+    console.log(`Photos · ${outcome.day}: ${outcome.total} memories across ${outcome.years} years; people sync failed, keeping the last good list: ${outcome.error}`);
   } else if (outcome.result === 'failed') {
-    console.log(`Pensieve · sync failed, keeping the last good set: ${outcome.error}`);
+    console.log(`Photos · sync failed, keeping the last good set: ${outcome.error}`);
   }
 }
 
@@ -281,7 +281,7 @@ function logOutcome(outcome: SyncOutcome): void {
  */
 export function startPensieve(db: DB): void {
   if (!immichConfig()) {
-    console.log('Pensieve is dormant: BURROW_IMMICH_URL and BURROW_IMMICH_KEY are not both set');
+    console.log('Photos is dormant: BURROW_IMMICH_URL and BURROW_IMMICH_KEY are not both set');
     return;
   }
   const rt = runtime(db);
@@ -296,17 +296,17 @@ export function startPensieve(db: DB): void {
             try {
               fn(db);
             } catch {
-              console.warn('Pensieve sync listener failed');
+              console.warn('Photos sync listener failed');
             }
           }
         }
       })
-      .catch(() => console.error('Pensieve poll failed'));
+      .catch(() => console.error('Photos poll failed'));
   };
   run();
   rt.timer = setInterval(run, pollMs());
   (rt.timer as unknown as { unref?: () => void }).unref?.();
-  console.log(`Pensieve is reading the house Immich every ${Math.round(pollMs() / 1000)}s`);
+  console.log(`Photos is reading the house Immich every ${Math.round(pollMs() / 1000)}s`);
 }
 
 /** Tests only: stop the lane a test started. */

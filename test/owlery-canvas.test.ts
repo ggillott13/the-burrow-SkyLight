@@ -184,7 +184,7 @@ describe('owlery positioned text boxes', () => {
     expect(source).toContain('event.target !== event.currentTarget');
     expect(source).toContain('autoFocus={focusedTextBoxId === box.id}');
     expect(source).toContain('positionedTextAcceptsGrowth(');
-    expect(source).toContain('setNotice(\'The parchment is full — this letter is ready to fly.\')');
+    expect(source).toContain('setNotice(\'The page is full — this letter is ready to send.\')');
     expect(source).not.toContain('className="ow-letter-text"');
     expect(canvasCss).toContain('.ow-positioned-text');
     expect(canvasCss).toContain('width: 70%;');

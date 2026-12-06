@@ -450,7 +450,7 @@ describe('start: at most three taps (ISC-95)', () => {
     expect(problemOf(429, 'too_many')).toBe('too_many');
     expect(problemOf(502, 'house_said_no')).toBe('house');
     expect(problemOf(null, undefined)).toBe('failed');
-    for (const problem of ['not_set_up', 'away', 'house', 'failed'] as const) expect(problemWords(problem)).toContain('Hey Pat, set a timer');
+    for (const problem of ['not_set_up', 'away', 'house', 'failed'] as const) expect(problemWords(problem)).toContain('Hey Lilith, set a timer');
     // A late answer to a sheet already closed changes nothing.
     expect(timerAnswer(CLOSED, { kind: 'answer', ok: true })).toBe(CLOSED);
   });

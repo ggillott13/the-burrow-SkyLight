@@ -13,6 +13,8 @@ services:
     environment:
       BURROW_TZ: ${BURROW_TZ:-America/Chicago}
       BURROW_WALL_NETS: ${BURROW_WALL_NETS:-127.0.0.1,::1,private}
+      # off: letters arrive the moment they are sent (no owl flight). Set to on for the original 2 to 10 minute flights.
+      BURROW_OWL_FLIGHTS: ${BURROW_OWL_FLIGHTS:-off}
     # Optional: copy .env.example to .env when connecting live integrations.
     # Works out of the box with zero .env file (in-memory demo mode).
     env_file:

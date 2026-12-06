@@ -24,6 +24,7 @@ import {
 } from './kept.ts';
 import type { Direction } from './navigation.ts';
 
+import { houseName } from './branding.ts';
 export type PageChangeKind = 'off' | 'fade' | 'slide' | 'rise';
 /** Alex's pick in the feel lab, 2026-11-12: "Fade in" (ISA Decisions, ISC-15, ISC-50). The old page goes at once and
  *  the new one fades in where it sits, over --motion-base on --ease-out (family-shell.css). */
@@ -517,7 +518,7 @@ export function EarlierCopyLine(): JSX.Element | null {
   return (
     <p className="earlier-copy" role="status">
       {copy.why === 'failed'
-        ? `The Burrow can't be reached right now. This is an earlier copy from ${when}.`
+        ? `${houseName()} can't be reached right now. This is an earlier copy from ${when}.`
         : `Still checking with the Burrow. This is an earlier copy from ${when}.`}
     </p>
   );

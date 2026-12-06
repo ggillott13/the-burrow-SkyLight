@@ -14,6 +14,7 @@ function seasonFromDocument(): SeasonPayload {
 import { WALL_H, WALL_W, type WallDoor, type WallPanel, type WallView, type WallViewHostProps } from './contract.ts';
 import { HomeBoard } from './home/HomeBoard.tsx';
 import { BrightHome } from './bright/BrightHome.tsx';
+import { setBranding as setHouseWords } from '../branding.ts';
 
 /** The Gillott House home board (bright/BrightHome.tsx) in place of The Burrow's; false brings the original back. */
 export const BRIGHT_HOME: boolean = true;
@@ -172,6 +173,8 @@ function WallStage() {
   const [now, setNow] = useState(() => new Date());
   // What the home board and the doors are handed: none of another house day's blocks as today's (ISC-178).
   const panel = todaysPanel(board?.panel ?? null, now);
+  // The house's own words (branding.ts) for every wall screen that names the coin or the front page.
+  setHouseWords(panel?.branding);
   // When the wall opened, and when the house last answered (null until it first does): ISC-179.
   const [openedAt] = useState(() => Date.now());
   const [heardAt, setHeardAt] = useState<number | null>(null);

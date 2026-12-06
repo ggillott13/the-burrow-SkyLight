@@ -98,7 +98,7 @@ describe('a re-read that fails after the page has loaded stops the page (digest 
       expect(page.button('Pay more for Water the made-up fern')).toBeNull();
       expect(page.text()).toContain('The house is busy.');
       expect(page.text()).toContain('Go back and open it again');
-      expect(page.text()).toContain('Water the made-up fern pays 3 Koin from the next tick.');
+      expect(page.text()).toContain('Water the made-up fern pays 3 Burrow Koin from the next tick.');
     } finally {
       await page.done();
     }

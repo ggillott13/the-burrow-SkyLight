@@ -27,7 +27,7 @@ const PAGE: CountdownsPage = {
   countdowns: [
     { id: 'cd_0000000000000000000a', label: 'Lake trip', date: '2026-11-26', days_left: 4, words: '4 days', auto: false, hidden: false, added_by: 'Ada', via: 'phone' },
     { id: 'birthday:u-dell:2026-12-09', label: "Dell's birthday", date: '2026-12-09', days_left: 17, words: '17 days', auto: true, hidden: false, added_by: null, via: null },
-    { id: 'cd_0000000000000000000b', label: 'Ice skating', date: '2026-12-12', days_left: 20, words: '20 days', auto: false, hidden: false, added_by: 'Pat House', via: 'voice' },
+    { id: 'cd_0000000000000000000b', label: 'Ice skating', date: '2026-12-12', days_left: 20, words: '20 days', auto: false, hidden: false, added_by: 'Lilith House', via: 'voice' },
     { id: 'christmas:2026-12-25', label: 'Christmas', date: '2026-12-25', days_left: 33, words: '33 days', auto: true, hidden: true, added_by: null, via: null },
   ],
   events: [{ id: 'family:recital', title: 'Piano recital', date: '2026-12-19' }],
@@ -69,7 +69,7 @@ describe('a parent picks on a phone (ISC-35)', () => {
       expect(html).toContain('<h1>Countdowns</h1>');
       expect(html).toMatch(/data-countdown-row="cd_0+a".*<i>NOV<\/i><b>26<\/b>.*<b>Lake trip<\/b><span class="wsc-left">4 days<\/span><span>added by Ada<\/span>.*>Remove<\/button>/s);
       expect(html).toMatch(/<b>Dell&#x27;s birthday<\/b><span class="wsc-left">17 days<\/span><span>comes by itself<\/span>.*>Hide<\/button>/s);
-      expect(html).toMatch(/<b>Ice skating<\/b>.*<span>said to Pat<\/span>/s);
+      expect(html).toMatch(/<b>Ice skating<\/b>.*<span>said to Lilith<\/span>/s);
       expect(html).toMatch(/data-hidden="true".*<span>comes by itself · hidden from the wall<\/span>.*>Show<\/button>/s);
       expect(html).toContain('Birthdays show the days left, never an age.');
       element(h.ui.render(), (c) => c.props?.label === 'Back to the kitchen wall')!.props.onBack();
@@ -158,7 +158,7 @@ describe('a parent picks on a phone (ISC-35)', () => {
     expect(dayTile('2027-01-05')).toEqual({ month: 'JAN', day: '5' });
     expect(dayWords('2026-12-19')).toBe('Sat 19 Dec');
     expect(lastDay('2026-11-22')).toBe('2027-11-23');
-    expect(PAGE.countdowns.map(fromWords)).toEqual(['added by Ada', 'comes by itself', 'said to Pat', 'comes by itself · hidden from the wall']);
+    expect(PAGE.countdowns.map(fromWords)).toEqual(['added by Ada', 'comes by itself', 'said to Lilith', 'comes by itself · hidden from the wall']);
   });
 
   test('the page\'s files hold no colour literal, no text under 20 px and no control under 64 px', () => {

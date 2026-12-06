@@ -67,7 +67,7 @@ export function owleryAudienceName(audience: string, roster: ReadonlyMap<string,
 }
 
 export function owleryCarrierName(carrier: string | null) {
-  return carrier ?? 'an owl';
+  return carrier ?? 'the post';
 }
 
 export function owlRingState(
@@ -1025,7 +1025,7 @@ function ComposeView({
     }
     if (!ownsActiveCapture || session.lifecycle.discarded || !mountedRef.current) return;
     if (chunks.length === 0) {
-      setNotice('your owl could not hear that voice — please try once more');
+      setNotice('that voice could not be heard. Please try once more');
       return;
     }
 
@@ -1140,7 +1140,7 @@ function ComposeView({
       };
       recorder.onerror = () => {
         if (mountedRef.current) {
-          setNotice('your owl could not hear that voice — please try once more');
+          setNotice('that voice could not be heard. Please try once more');
         }
         stopRecording(true);
       };
@@ -1414,7 +1414,7 @@ function ComposeView({
       keyboardDrawingRef.current = gesture.accepted;
       inkGestureAcceptedRef.current = gesture.accepted;
       if (gesture.accepted) setStrokes(gesture.strokes);
-      else setNotice('The parchment is full — this letter is ready to fly.');
+      else setNotice('The page is full — this letter is ready to send.');
       return;
     }
     if (event.key === 'Escape') {
@@ -1440,7 +1440,7 @@ function ComposeView({
       keyboardDrawingRef.current = gesture.accepted;
       inkGestureAcceptedRef.current = gesture.accepted;
       if (!gesture.accepted) {
-        setNotice('The parchment is full — this letter is ready to fly.');
+        setNotice('The page is full — this letter is ready to send.');
       }
       return gesture.strokes;
     });
@@ -1509,7 +1509,7 @@ function ComposeView({
     const id = `text_${crypto.randomUUID()}`;
     const next = createPositionedTextBox(textBoxes, point, id);
     if (next === textBoxes) {
-      setNotice('The parchment is full — this letter is ready to fly.');
+      setNotice('The page is full — this letter is ready to send.');
       return;
     }
     setTextBoxes(next);
@@ -1674,7 +1674,7 @@ function ComposeView({
             className={`ow-parch ow-tool-${tool}${carriedStamp ? ' ow-stamp-holding' : ''}`}
             ref={parchmentRef}
             role="group"
-            aria-label={carriedStamp ? `Place the carried ${carriedStamp} stamp` : 'Letter parchment'}
+            aria-label={carriedStamp ? `Place the carried ${carriedStamp} stamp` : 'Letter page'}
             tabIndex={carriedStamp && !draftLocked ? 0 : -1}
             onPointerDown={handleParchmentPointerDown}
             onKeyDown={keyCarriedStamp}
@@ -1719,7 +1719,7 @@ function ComposeView({
                     )) {
                       element.style.height = `${previousHeight}px`;
                       element.value = box.text;
-                      setNotice('The parchment is full — this letter is ready to fly.');
+                      setNotice('The page is full — this letter is ready to send.');
                       return;
                     }
                     element.style.height = `${nextHeight}px`;
@@ -1976,18 +1976,15 @@ function ComposeView({
 
           <p className="ow-disclosure">
             <b>Mommy and Daddy can read the post.</b>{' '}
-            That is the house rule, said out loud — the owls keep everything else to themselves.
+            That is the house rule, said out loud. Everything else stays private.
           </p>
           {notice ? <p className="ow-error" aria-live="polite">{notice}</p> : null}
           <button className="cta ow-compose-send" type="submit" disabled={!ready}>
             {sentAwaitingMailbox
               ? 'Try the mailbox again'
-              : recording ? 'Finish your recording first' : `Give it to ${mailbox.owl.name}`}
+              : recording ? 'Finish your recording first' : 'Send it'}
           </button>
         </form>
-        <p className="ow-quiet">
-          {mailbox.owl.name} takes somewhere between two and ten minutes. She has her ways.
-        </p>
       </div>
     </main>
   );
@@ -2059,7 +2056,7 @@ function LetterView({
             </div>
             <div className="ow-address">
               <div className="ow-to">For {me.name}</div>
-              <p className="ow-byline">from {from} · carried by {owleryCarrierName(letter.carried_by)}</p>
+              <p className="ow-byline">from {from}</p>
             </div>
             {notice ? <p className="ow-error" aria-live="polite">{notice}</p> : null}
             <button
@@ -2093,7 +2090,7 @@ function LetterView({
           <LayeredLetter letter={opened} from={from} className="ow-open-parch" />
           {opened.voice ? <VoiceBlock from={from} voice={opened.voice} also /> : null}
           <div className="ow-postmark">
-            Delivered by {owleryCarrierName(opened.carried_by)} · {postDay(opened.deliver_at)} ·{' '}
+            Delivered {postDay(opened.deliver_at)} ·{' '}
             {postHour(opened.deliver_at)}
           </div>
           <button
@@ -2252,8 +2249,8 @@ function OutboxView({
   function statusCopy(letter: OutboxLetter): string {
     if (letter.status === 'flying') {
       return letter.audience === 'everyone'
-        ? 'Flying to everyone…'
-        : `Flying to ${owleryAudienceName(letter.audience, roster)} — ${owleryCarrierName(letter.carried_by)} has her ways`;
+        ? 'On its way to everyone…'
+        : `On its way to ${owleryAudienceName(letter.audience, roster)}…`;
     }
     if (letter.status === 'landed') return `Landed ${letter.landed} — still sealed`;
     if (letter.status === 'opened') return `Opened ${letter.opened_day}`;
@@ -2280,7 +2277,7 @@ function OutboxView({
           </div>
         ) : null}
         {loading || error ? null : letters?.length === 0 ? (
-          <p className="ow-quiet">No letters have flown from your owl yet.</p>
+          <p className="ow-quiet">You have not sent any letters yet.</p>
         ) : letters ? (
           <div className="ow-chest ow-outbox">
             {letters.map((letter) => {
@@ -2445,9 +2442,22 @@ export function Owlery({ me }: { me: Person }) {
           setReading(null);
           setView('mailbox');
         }
-        setNotice(error instanceof Error ? error.message : 'the Owlery did not open');
+        setNotice(error instanceof Error ? error.message : 'Messages did not open');
       });
   }, []);
+
+  // This house hides the owls: a person's mailbox is set up for them the first time they open Messages,
+  // with the first portrait and a plain name, so letters just send and arrive.
+  const settingUp = useRef(false);
+  useEffect(() => {
+    if (!mailbox || mailbox.owl !== null || settingUp.current) return;
+    settingUp.current = true;
+    api.claimOwl(1, 'Mail')
+      .then(() => api.mailbox())
+      .then((box) => setMailbox(box))
+      .catch((error: unknown) => setNotice(error instanceof Error ? error.message : 'your mailbox could not be set up'))
+      .finally(() => { settingUp.current = false; });
+  }, [mailbox]);
 
   async function chooseOwl(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -2468,7 +2478,7 @@ export function Owlery({ me }: { me: Person }) {
         setView('mailbox');
       }
     } catch (error) {
-      setNotice(error instanceof Error ? error.message : 'that owl could not be chosen');
+      setNotice(error instanceof Error ? error.message : 'your mailbox could not be set up');
     } finally {
       setPending(false);
     }
@@ -2596,7 +2606,7 @@ export function Owlery({ me }: { me: Person }) {
   if (view === 'compose' && mailbox?.owl) {
     // The letter this answers could not be read, or is gone: her reply stays where it is, and words say so beside it.
     const beneath = letterFailed === null ? null : letterFailed.gone
-      ? 'The letter this answers is no longer in your Owlery. Your reply is still here.'
+      ? 'The letter this answers is no longer in your Messages. Your reply is still here.'
       : 'The letter this answers could not be read just now. Your reply is still here.';
     return (
       <ComposeView
@@ -2675,11 +2685,27 @@ export function Owlery({ me }: { me: Person }) {
     );
   }
 
-  if (view === 'claim' || mailbox?.owl === null) {
+  if (mailbox?.owl === null || (view === 'claim' && !mailbox)) {
     return (
-      <main className="touch" aria-label={`${me.name}'s Owlery`}>
-        <h1 className="pvisually-hidden">The Owlery</h1>
-        <Masthead title="The Owlery" sub="first visit" />
+      <main className="touch" aria-label={`${me.name}'s Messages`}>
+        <h1 className="pvisually-hidden">Messages</h1>
+        <Masthead title="Messages" sub="first visit" />
+        <div className="pad"><p className="ow-quiet" role="status">{notice ?? 'Setting up your mailbox…'}</p></div>
+      </main>
+    );
+  }
+
+  if (view === 'claim' && mailbox?.owl) {
+    // No owl to choose in this house: the mailbox is already set up, so the letters show instead.
+    setView('mailbox');
+    return null;
+  }
+
+  if (view === 'claim') {
+    return (
+      <main className="touch" aria-label={`${me.name}'s Messages`}>
+        <h1 className="pvisually-hidden">Messages</h1>
+        <Masthead title="Messages" sub="first visit" />
         <div className="pad">
           <form className="card ow-claim" onSubmit={chooseOwl}>
             <fieldset className="ow-fieldset">
@@ -2731,9 +2757,9 @@ export function Owlery({ me }: { me: Person }) {
 
   if (!mailbox?.owl) {
     return (
-      <main className="touch" aria-label={`${me.name}'s Owlery`}>
-        <h1 className="pvisually-hidden">The Owlery</h1>
-        <Masthead title="The Owlery" />
+      <main className="touch" aria-label={`${me.name}'s Messages`}>
+        <h1 className="pvisually-hidden">Messages</h1>
+        <Masthead title="Messages" />
         {notice ? <p className="ow-error ow-load-error" aria-live="polite">{notice}</p> : null}
       </main>
     );
@@ -2746,9 +2772,9 @@ export function Owlery({ me }: { me: Person }) {
     : null;
 
   return (
-    <main className="touch wide" aria-label={`${me.name}'s Owlery`}>
-      <h1 className="pvisually-hidden">The Owlery</h1>
-      <Masthead title="The Owlery" sub={SHORT_DATE(new Date())} />
+    <main className="touch wide" aria-label={`${me.name}'s Messages`}>
+      <h1 className="pvisually-hidden">Messages</h1>
+      <Masthead title="Messages" sub={SHORT_DATE(new Date())} />
       <div className="pad ow-mailbox">
         <div className="ow-column">
           <section className="ow-owlrow" aria-label={`${mailbox.owl.name}'s flight status`}>

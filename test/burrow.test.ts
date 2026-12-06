@@ -379,7 +379,7 @@ describe('module contract', () => {
     const db = freshDb();
     seed(db);
 
-    expect(navigation().some((n) => n.href === '/remembrall' && n.label === 'Remembrall')).toBe(true);
+    expect(navigation().some((n) => n.href === '/remembrall' && n.label === 'Flashcards')).toBe(true);
     expect(collectExport(db).some((f) => f.path.startsWith('scriptorium/'))).toBe(true);
 
     const without = MODULES.filter((m) => m.id !== 'scriptorium');

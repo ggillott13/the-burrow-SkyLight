@@ -136,7 +136,7 @@ export function VoiceUndoLayer({ panel, reload, calls = WALL_CALLS }: { panel: W
     setDesk((current) => deskTicked(current, now));
   }, [now, alarm]);
 
-  useWallHold(up, 'undo what Pat just added');
+  useWallHold(up, 'undo what Lilith just added');
 
   // Read at the tap: the card as this render holds it, and the time.
   const undo = async () => {
@@ -184,7 +184,7 @@ export function VoiceUndoCard({ state, now, onUndo }: { state: Exclude<VoiceUndo
       <div className="wall-voice-undo-foot">
         {state.kind === 'answered' ? <span className="wall-voice-undo-words">{state.words}</span>
           : state.kind === 'kept' ? <span className="wall-voice-undo-words">Saved for good. It is on the week and the month, and on everyone's phones within a minute.</span>
-            : <span className="wall-voice-undo-words">Said to Pat just now. Tap Undo if she heard it wrong.</span>}
+            : <span className="wall-voice-undo-words">Said to Lilith just now. Tap Undo if she heard it wrong.</span>}
         {state.kind === 'open' || state.kind === 'busy' ? (
           <div className="wall-voice-undo-act">
             <button type="button" className="wall-voice-undo-btn" data-voice-undo-button="" disabled={state.kind === 'busy'} onClick={onUndo}>

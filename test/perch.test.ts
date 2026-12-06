@@ -422,8 +422,8 @@ describe('the Perch client contract', () => {
     expect(app.match(/window\.setInterval/g)).toHaveLength(1);
     expect(app).toContain("go('/owlery')");
     expect(app).toContain('const waiting = letters > 0;');
-    expect(app).toContain('1 letter waits in the Owlery');
-    expect(app).toContain('${letters} letters wait in the Owlery');
+    expect(app).toContain('1 letter waits in Messages');
+    expect(app).toContain('${letters} letters wait in Messages');
     expect(app).toContain('Nothing waits. All is well.');
 
     expect(api).toContain("call<Perch>('/api/perch')");

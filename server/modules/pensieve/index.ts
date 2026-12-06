@@ -46,7 +46,7 @@ import { demoFacePath, demoImageResponse, demoPhotoPath, isPensieveDemo } from '
 function familyViewer(ctx: Ctx): string {
   const id = ctx.actor.kind === 'user' ? ctx.actor.user.id : ctx.actor.kind === 'agent' ? ctx.actor.user_id : null;
   const person = id ? getUser(ctx.db, id) : null;
-  if (!person || person.disabled_at || person.role === 'guest') throw forbidden('Pensieve is for the family.');
+  if (!person || person.disabled_at || person.role === 'guest') throw forbidden('Photos is for the family.');
   return person.id;
 }
 
@@ -114,8 +114,8 @@ function restorePensieve(db: DB, files: readonly ExportFile[], people: RestorePe
 
 export const pensieve: BurrowModule = {
   id: 'pensieve',
-  title: 'Pensieve',
-  nav: { label: 'Pensieve', glyph: '🌀', href: '/pensieve', order: 77 },
+  title: 'Photos',
+  nav: { label: 'Photos', glyph: '🌀', href: '/pensieve', order: 77 },
   migrations: [
     { name: 'pensieve/001_schema.sql', sql: readFileSync(join(import.meta.dir, 'schema.sql'), 'utf8') },
     ...laneList(faces, faces.MIGRATIONS),

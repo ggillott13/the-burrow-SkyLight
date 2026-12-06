@@ -8,6 +8,7 @@ import { call } from '../../../api.ts';
 import { houseTimeZone } from '../../../wall/home/header.ts';
 import { randomKoinKey } from '../../../wall/koin/koin-wall.ts';
 
+import { coinName } from '../../../branding.ts';
 export type KoinEntryKind = 'earn' | 'take_back' | 'give' | 'take' | 'hold' | 'refund' | 'spend';
 export type KoinEntry = { seq: number; kind: KoinEntryKind; amount: number; at: string; day: string | null; task_name: string | null; reason: string | null };
 export type KoinGirl = { id: string; name: string; glyph: string; earns: boolean; balance: number; history: KoinEntry[] };
@@ -33,7 +34,7 @@ export const sendAnswer = (seq: number, yes: boolean) => call<AnswerReply>(`/api
 
 /** What a parent's tap says back (ISC-140): done, or who answered first and how. */
 export function answerReplyWords(reply: AnswerReply, item: string, girl: string): string {
-  if (reply.state === 'done') return reply.outcome === 'yes' ? `Yes. ${girl} gets ${item}.` : `Sent back. ${girl}'s Koin for ${item} went back to her.`;
+  if (reply.state === 'done') return reply.outcome === 'yes' ? `Yes. ${girl} gets ${item}.` : `Sent back. ${girl}'s ${coinName()} for ${item} went back to her.`;
   if (reply.outcome === 'released') return `${item} had already gone back to ${girl} when a task was taken back.`;
   return `${reply.by ?? 'Someone'} already ${reply.outcome === 'yes' ? 'said yes' : 'sent it back'}.`;
 }
@@ -58,13 +59,13 @@ export const KOIN_MOST_BY_HAND = 1000;
 
 /** Her balance in words. A debt is said as a debt, whole: never hidden, never rounded (ISC-88). */
 export function koinWords(balance: number): string {
-  return balance < 0 ? `owes ${-balance}` : `${balance} Koin`;
+  return balance < 0 ? `owes ${-balance}` : `${balance} ${coinName()}`;
 }
 
 /** What a task pays, in words. */
 export function payWords(task: Pick<KoinTask, 'pays' | 'needs_setting'>): string {
   if (task.needs_setting) return 'Not a whole number: set it again';
-  return task.pays === null ? 'Pays nothing' : `Pays ${task.pays} Koin`;
+  return task.pays === null ? 'Pays nothing' : `Pays ${task.pays} ${coinName()}`;
 }
 
 /** The next pay one tap of More or Less makes, held to 0 to 500. */
@@ -82,7 +83,7 @@ export function handCheck(girl: KoinGirl, give: boolean, amount: number, reason:
   if (!Number.isInteger(amount) || amount < 1 || amount > KOIN_MOST_BY_HAND) return { ok: false, why: `Choose a whole number from 1 to ${KOIN_MOST_BY_HAND}.` };
   if (!reason.trim()) return { ok: false, why: 'Say why. They read the reason at the wall.' };
   if (reason.trim().length > 140) return { ok: false, why: 'Keep the reason under 140 letters.' };
-  if (give && !girl.earns) return { ok: false, why: `${girl.name} is not earning Koin. Switch them on first.` };
+  if (give && !girl.earns) return { ok: false, why: `${girl.name} is not earning ${coinName()}. Switch them on first.` };
   if (!give && amount > girl.balance) return { ok: false, why: girl.balance > 0 ? `${girl.name} has ${girl.balance}. Taking can't put her below zero.` : `${girl.name} has none to take.` };
   return { ok: true, label: give ? `Give ${girl.name} ${amount}` : `Take ${amount} from ${girl.name}`, after: girl.balance + (give ? amount : -amount) };
 }

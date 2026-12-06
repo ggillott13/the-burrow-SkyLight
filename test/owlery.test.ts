@@ -159,8 +159,8 @@ describe('owlery registry and schema', () => {
   test('the registered object has the full contract and filtering it removes its own hooks', () => {
     const registered = MODULES.find((module) => module.id === 'owlery');
     expect(registered).toBe(owlery);
-    expect(registered?.title).toBe('The Owlery');
-    expect(owlery.nav).toEqual({ label: 'The Owlery', glyph: '✉', href: '/owlery', order: 40 });
+    expect(registered?.title).toBe('Messages');
+    expect(owlery.nav).toEqual({ label: 'Messages', glyph: '✉', href: '/owlery', order: 40 });
     expect(navigation().some((entry) => entry.href === '/owlery')).toBe(true);
     expect(owlery.migrations.map((migration) => migration.name)).toEqual([
       'owlery/001_schema.sql',
@@ -1048,7 +1048,7 @@ describe('owlery export and restore', () => {
         new Response(child.stderr).text(),
         child.exited,
       ]);
-      if (exitCode !== 0) throw new Error(`isolated Owlery test failed\n${stdout}\n${stderr}`);
+      if (exitCode !== 0) throw new Error(`isolated Messages test failed\n${stdout}\n${stderr}`);
       expect(exitCode).toBe(0);
       return;
     }
@@ -1574,8 +1574,7 @@ describe('owlery client surface contract', () => {
       '✒ Send a letter',
       "The button waits with you. That's the whole rate limit.",
       'Sent letters ·',
-      'Flying to everyone…',
-      'has her ways',
+      'On its way to everyone…',
       'Landed ',
       'still sealed',
       'Opened ',
@@ -1682,9 +1681,8 @@ describe('owlery client surface contract', () => {
       '🎙 Voice',
       '🎙 Your voice rides along ·',
       'Mommy and Daddy can read the post.',
-      'That is the house rule, said out loud — the owls keep everything else to themselves.',
-      'Give it to',
-      'takes somewhere between two and ten minutes. She has her ways.',
+      'That is the house rule, said out loud. Everything else stays private.',
+      'Send it',
     ]) {
       expect(source).toContain(copy);
     }
@@ -1758,7 +1756,7 @@ describe('owlery client surface contract', () => {
     expect(source).toContain('The letter is flying, but the mailbox did not open yet.');
     expect(source).toContain('if (!positionedTextAcceptsGrowth(');
     expect(source).not.toContain('scrollHeight > event.currentTarget.clientHeight');
-    expect(source).toContain('The parchment is full — this letter is ready to fly.');
+    expect(source).toContain('The page is full — this letter is ready to send.');
     expect(source).toContain('requestingVoice');
     expect(source).toContain('Asking for the microphone…');
     expect(source).toContain('your microphone did not open — please ask a grown-up to check it');
@@ -1851,10 +1849,9 @@ describe('owlery client surface contract', () => {
     for (const copy of [
       'For ',
       'from ',
-      'carried by',
       'Break the seal ❧',
       'It waited, sealed, until you came.',
-      'Delivered by',
+      'Delivered ',
       'Send one back ❧',
       'It settles into your keepsake chest on its own.',
       'The keepsake chest',
@@ -1905,10 +1902,10 @@ describe('owlery client surface contract', () => {
 
     expect(panel).toContain('<WallPost key="post" post={blocks.owlery} />,');
     expect(panel).toContain('The post');
-    expect(panel).toContain('An owl is winging its way to {flight.to}…');
+    expect(panel).toContain('A letter is on its way to {flight.to}…');
     expect(panel).toContain('post.broadcasts.map');
     expect(panel).toContain('<LayeredLetter');
-    expect(panel).toContain('Sealed letters stay sealed. The wall only ever knows that an owl flew.');
+    expect(panel).toContain('Sealed letters stay sealed. The wall only ever knows that a letter was sent.');
     // Its approved position: one tap from the home board, behind THE DAY; since 2026-11-22 the home board also
     // carries the family's note from this block (run ISA wall-kit F6, mockup beats-1-home).
     expect(contract).toContain("owlery: ['home', 'day'],");

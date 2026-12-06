@@ -71,7 +71,7 @@ export function ZoneSettingsSection({ request }: { request: TaskTransport }) {
   };
   return (
     <details className="card zone-settings">
-      <summary className="label">Zone mode · minutes, music and what Pat says</summary>
+      <summary className="label">Zone mode · minutes, music and what Lilith says</summary>
       <form className="tasks-form" onSubmit={e => { e.preventDefault(); void save(); }}>
         <label className="tasks-field">How many minutes
           <input type="number" inputMode="numeric" min={5} max={120} step={1} required value={draft.minutes} disabled={busy}
@@ -83,7 +83,7 @@ export function ZoneSettingsSection({ request }: { request: TaskTransport }) {
           <span className="tasks-meta">Empty means voice and lights only.</span>
         </label>
         <fieldset className="tasks-field">
-          <legend className="label">What Pat says</legend>
+          <legend className="label">What Lilith says</legend>
           <p className="tasks-meta">{'{name}'} is the kid who finished, {'{minutes}'} the minutes, {'{open}'} who still has which zones.</p>
           {ZONE_LINE_LABELS.map(([key, label]) => (
             <label className="tasks-field" key={key}>{label}

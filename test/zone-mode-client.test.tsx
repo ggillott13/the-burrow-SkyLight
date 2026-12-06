@@ -177,11 +177,11 @@ describe('C27 the calls fall where the server places them, and the banner holds 
     expect(zoneStartedLine(session())).toBe('started 7:10 by Sam, from the home page');
     expect(zoneStartedLine(session(), 'Sam')).toBe('started 7:10 by you, from here');
     expect(zoneStartedLine(session({ via: 'wall' }))).toBe('started 7:10 by Sam, from the wall');
-    expect(zoneStartedLine(session({ via: 'voice', started_by_name: 'Pat (voice)' }))).toBe('started 7:10 by Pat (voice)');
+    expect(zoneStartedLine(session({ via: 'voice', started_by_name: 'Lilith (voice)' }))).toBe('started 7:10 by Lilith (voice)');
     expect(zoneRoom('Living Room zone')).toBe('Living Room');
     expect(zoneRoom('Front Porch Zone')).toBe('Front Porch');
-    expect(zoneHouseParts({ lights: 'ok', voice: 'ok', music: 'off' }).map(p => `${p.symbol} ${p.word} ${p.rest}`)).toEqual(['✓ Pat announced it', '✓ Lights zone blue', '– Music none chosen yet']);
-    expect(zoneHouseParts({ lights: 'failed', voice: 'off', music: 'off' }).map(p => `${p.symbol} ${p.word} ${p.rest}`)).toEqual(['– Pat not connected', '✗ Lights did not answer', '– Music not connected']);
+    expect(zoneHouseParts({ lights: 'ok', voice: 'ok', music: 'off' }).map(p => `${p.symbol} ${p.word} ${p.rest}`)).toEqual(['✓ Lilith announced it', '✓ Lights zone blue', '– Music none chosen yet']);
+    expect(zoneHouseParts({ lights: 'failed', voice: 'off', music: 'off' }).map(p => `${p.symbol} ${p.word} ${p.rest}`)).toEqual(['– Lilith not connected', '✗ Lights did not answer', '– Music not connected']);
   });
 });
 
@@ -236,7 +236,7 @@ describe('C26 control gating: Start when idle, +5 / Restart / Stop while running
     expect(html).toContain('Started 7:10 by you, from here');
     expect(html).toContain('3 left'); expect(html).toContain('1 left');
     expect(html.match(/✓ done/g)).toHaveLength(2);
-    expect(html).toContain('<b>Pat</b> announced it');
+    expect(html).toContain('<b>Lilith</b> announced it');
     expect(html).toContain('<b>Music</b> none chosen yet');
     const buttons = [...html.matchAll(/<button[^>]*>(.*?)<\/button>/g)].map(m => m[1]!.replace(/<[^>]+>/g, '').replace(/\u00a0|&nbsp;/g, ' ').trim());
     // + a parent's Done beside each girl with zones open: Maya, Leo, Nora, Maya (C47).

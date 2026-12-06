@@ -1348,20 +1348,20 @@ export function KeeperSpellsManager({
     <section className="card ad-card ad-map-spells" aria-labelledby="ad-map-spells-heading">
       <div className="ad-card-title">
         <div>
-          <p className="label">Spells</p>
-          <h2 id="ad-map-spells-heading">Curate the house spells</h2>
+          <p className="label">Scenes</p>
+          <h2 id="ad-map-spells-heading">Curate the house scenes</h2>
         </div>
-        <span className="ad-state">{spells.length} in the book</span>
+        <span className="ad-state">{spells.length} in the list</span>
       </div>
       <p className="ad-map-spells-help">
         Choose from the house&apos;s scenes, scripts, and automations. The family
-        will only see the spells kept in this book.
+        will only see the scenes kept in this list.
       </p>
       {notice ? <p className="ad-notice" role="status">{notice}</p> : null}
 
       <div className="ad-map-spells-grid">
-        <div className="ad-map-spellbook" aria-label="Curated spells">
-          <h3>In the spellbook</h3>
+        <div className="ad-map-spellbook" aria-label="Chosen scenes">
+          <h3>In the scene list</h3>
           {spells.map((spell, index) => (
             <form
               className="ad-map-spell-row"
@@ -1389,7 +1389,7 @@ export function KeeperSpellsManager({
                 <small>{spell.entity_id}</small>
               </label>
               <label className="ad-field ad-map-spell-audience">
-                <span>Who may cast</span>
+                <span>Who may run</span>
                 <select name="cast_by" defaultValue={spell.cast_by} disabled={busy}>
                   <option value="adults">Adults only</option>
                   <option value="all">Everyone</option>
@@ -1446,7 +1446,7 @@ export function KeeperSpellsManager({
             </form>
           ))}
           {spells.length === 0 ? (
-            <p className="meta">The spellbook is waiting for its first spell.</p>
+            <p className="meta">The scene list is waiting for its first scene.</p>
           ) : null}
         </div>
 
@@ -1482,8 +1482,8 @@ export function KeeperSpellsManager({
             {available.length === 0 ? (
               <p className="meta">
                 {candidates.length === 0
-                  ? 'Ask the house to reveal its available spells.'
-                  : 'No uncurated house spells match this search.'}
+                  ? 'Ask the house to reveal its available scenes.'
+                  : 'No uncurated house scenes match this search.'}
               </p>
             ) : null}
           </div>
@@ -1927,7 +1927,7 @@ export function KeeperMapArea({
         spells: [...current.spells, spell]
           .toSorted((left, right) => left.sort - right.sort || left.id - right.id),
       } : current);
-      setNotice(`${spell.display_name} is now in the spellbook.`);
+      setNotice(`${spell.display_name} is now in the scene list.`);
     } catch (error) {
       setNotice(mapKeeperMessage(error));
     } finally {
@@ -1948,7 +1948,7 @@ export function KeeperMapArea({
       if ('sort' in patch) {
         const refreshed = await api.mapMapping();
         setMapping(refreshed);
-        setNotice(`${updated.display_name} moved in the spellbook.`);
+        setNotice(`${updated.display_name} moved in the scene list.`);
       } else {
         setNotice(`${updated.display_name} has been updated.`);
       }
@@ -1974,7 +1974,7 @@ export function KeeperMapArea({
           .filter((candidate) => candidate.id !== spell.id)
           .map((candidate, sort) => ({ ...candidate, sort })),
       } : current);
-      setNotice(`${spell.display_name} has left the spellbook.`);
+      setNotice(`${spell.display_name} has left the scene list.`);
     } catch (error) {
       setNotice(mapKeeperMessage(error));
     } finally {

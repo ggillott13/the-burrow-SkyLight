@@ -52,7 +52,7 @@ export const RETIRED_ROUTES: readonly string[] = [
   'POST /illustrate',
 ];
 
-export const RETIRED_MESSAGE = 'This part of the old Remembrall is gone. Your decks are in the Remembrall.';
+export const RETIRED_MESSAGE = 'This part of the old Flashcards is gone. Your decks are in Flashcards.';
 
 const key = (route: Pick<Route, 'method' | 'path'>) => `${route.method} ${route.path}`;
 
@@ -81,7 +81,7 @@ export function retireAfterSwitch(routes: readonly Route[]): Route[] {
     return retiredAfterSwitch(route);
   });
   const missing = RETIRED_ROUTES.filter((name) => !found.has(name));
-  if (missing.length) throw new Error(`retired Remembrall routes not found: ${missing.join(', ')}`);
+  if (missing.length) throw new Error(`retired Flashcards routes not found: ${missing.join(', ')}`);
   return out;
 }
 

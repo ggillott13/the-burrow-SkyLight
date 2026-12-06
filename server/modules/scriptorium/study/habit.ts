@@ -78,7 +78,7 @@ export function remembrallHabits({ db, userId, day, at }: DailyHabitsCtx): Provi
   return [
     {
       id: REMEMBRALL_HABIT_ID,
-      name: 'Remembrall',
+      name: 'Flashcards',
       picture: '📖',
       done: row !== null,
       streak: remembrallStreak(db, userId, today),

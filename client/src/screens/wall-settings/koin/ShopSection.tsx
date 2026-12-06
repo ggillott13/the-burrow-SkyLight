@@ -17,6 +17,7 @@ import { KIT, type KitLists } from '../../../wall/kit/kit.ts';
 import { KoinHead, KoinWaiting, useKoinFamily } from './KoinParts.tsx';
 import { priceCheck, sendFailureWords, sendItem, sendNewItem, sendTakeOut, type KoinItem } from './koin-client.ts';
 
+import { coinName } from '../../../branding.ts';
 export const READY: boolean = true;
 
 /** A thing being written: `id` null for a new one; the price as typed. */
@@ -61,7 +62,7 @@ export function ShopView({ shop, draft, saving, message, actions, kit = KIT }: {
       <section className="card koin-card" aria-label="The price list">
         {shop.length ? shop.map((item) => (
           <button type="button" key={item.id} className="btn btn-quiet koin-shoprow" onClick={() => actions.onOpen({ id: item.id, name: item.name, picture: item.picture, price: String(item.price) })}>
-            <span className="koin-picture-box" data-picture={shopPictureKey(item.picture)} aria-hidden="true"><KitPicture place="shop" name={shopPictureKey(item.picture)} on="card" size={PICTURE_PX} kit={kit} /></span><b>{item.name}</b><span className="koin-shoprow-price">{item.price} Koin</span><span className="koin-shoprow-go">Change</span>
+            <span className="koin-picture-box" data-picture={shopPictureKey(item.picture)} aria-hidden="true"><KitPicture place="shop" name={shopPictureKey(item.picture)} on="card" size={PICTURE_PX} kit={kit} /></span><b>{item.name}</b><span className="koin-shoprow-price">{item.price} {coinName()}</span><span className="koin-shoprow-go">Change</span>
           </button>
         )) : <p className="koin-empty">The shop is empty. Add the first thing the kids can ask for.</p>}
         <button type="button" className="btn koin-send" onClick={() => actions.onOpen({ id: null, name: '', picture: '', price: '' })}>Add a thing</button>
@@ -97,7 +98,7 @@ export function ShopSection({ go }: WallSettingsSectionProps) {
       const price = priceCheck(draft.price);
       if (!price.ok) return;
       const fields = { name: draft.name.trim(), picture: draft.picture, price: price.price };
-      void run(() => (draft.id ? sendItem(draft.id, fields) : sendNewItem(fields)), `${fields.name} is in the shop at ${fields.price} Koin. The wall shows it now.`,
+      void run(() => (draft.id ? sendItem(draft.id, fields) : sendNewItem(fields)), `${fields.name} is in the shop at ${fields.price} ${coinName()}. The wall shows it now.`,
         draft.id ? 'Tap Save again: it sets the same name, picture and price.' : 'Look at the price list first: if it is there, it was saved.', !draft.id);
     },
     onTakeOut: () => { if (draft?.id) void run(() => sendTakeOut(draft.id!), `${draft.name} is out of the shop.`, 'Tap it again: taking it out twice is the same.'); },

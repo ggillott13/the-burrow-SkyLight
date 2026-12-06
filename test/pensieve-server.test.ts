@@ -143,7 +143,7 @@ describe('F0 · registry and family-only (C1, C2, C3)', () => {
     const h = await synced();
     for (const who of ['Alex', 'Nora']) {
       const session = await h.json('/api/session', who);
-      expect(session.body.nav).toContainEqual({ label: 'Pensieve', glyph: '🌀', href: '/pensieve', order: 77 });
+      expect(session.body.nav).toContainEqual({ label: 'Photos', glyph: '🌀', href: '/pensieve', order: 77 });
       const home = await h.json('/api/home', who);
       expect(home.body.widgets.pensieve.status).toBe('ok');
     }
@@ -167,7 +167,7 @@ describe('F0 · registry and family-only (C1, C2, C3)', () => {
     const scopes = await h.json('/api/admin/scopes', 'Alex');
     expect(scopes.status).toBe(200);
     const option = scopes.body.find((o: { scope: string }) => o.scope === 'pensieve:keeper');
-    expect(option).toEqual({ scope: 'pensieve:keeper', label: 'Pensieve · who is who in the photos (acts for a Keeper)', family_only: true });
+    expect(option).toEqual({ scope: 'pensieve:keeper', label: 'Photos · who is who in the photos (acts for a Keeper)', family_only: true });
     expect(mintToken(h.db, 'Pensieve keeper agent', ['pensieve:read', 'pensieve:write', 'pensieve:keeper'], h.ids.Alex).token).toBeString();
   });
 });
@@ -236,8 +236,8 @@ describe('F1 · the Immich door (C9, C10, C11)', () => {
       const interval = spyOn(globalThis, 'setInterval');
       try {
         startPensieve(h.db);
-        expect(log.mock.calls.filter((c) => String(c[0]).startsWith('Pensieve'))).toEqual([[
-          'Pensieve is dormant: BURROW_IMMICH_URL and BURROW_IMMICH_KEY are not both set',
+        expect(log.mock.calls.filter((c) => String(c[0]).startsWith('Photos'))).toEqual([[
+          'Photos is dormant: BURROW_IMMICH_URL and BURROW_IMMICH_KEY are not both set',
         ]]);
         expect(interval).not.toHaveBeenCalled();
         expect((await syncPensieve(h.db)).result).toBe('dormant');
@@ -565,8 +565,8 @@ describe('F3 · nothing leaves the house (C20-C24)', () => {
     startPensieve(h.db);
     cleanups.push(() => stopPensieve(h.db));
     const deadline = Date.now() + 5000;
-    while (!lines.some((l) => l.startsWith('Pensieve ·')) && Date.now() < deadline) await Bun.sleep(20);
-    expect(lines.some((l) => l.startsWith('Pensieve ·'))).toBe(true);
+    while (!lines.some((l) => l.startsWith('Photos ·')) && Date.now() < deadline) await Bun.sleep(20);
+    expect(lines.some((l) => l.startsWith('Photos ·'))).toBe(true);
     const corpus: string[] = [];
     const take = async (r: Response) => {
       corpus.push(`${r.status}`, ...[...r.headers].map(([k, v]) => `${k}: ${v}`), Buffer.from(await r.arrayBuffer()).toString('latin1'));
@@ -608,7 +608,7 @@ describe('F3 · nothing leaves the house (C20-C24)', () => {
     expect(corpus.length).toBeGreaterThan(400);
     expect(audit.some((row) => (row as { action: string }).action === 'pensieve.mapping.set')).toBe(true);
     expect(exported.some((f) => f.startsWith('pensieve/people.md'))).toBe(true);
-    expect(lines.filter((l) => l.startsWith('Pensieve')).length).toBeGreaterThanOrEqual(3);
+    expect(lines.filter((l) => l.startsWith('Photos')).length).toBeGreaterThanOrEqual(3);
     expect(lines.some((l) => l.includes('sync failed'))).toBe(true);
     expect(h.fake.seen.some((s) => s.key === KEY)).toBe(true);
     const leaks = [

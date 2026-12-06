@@ -443,7 +443,7 @@ describe('Zero-Key Demo Mode & Sample Data (ISC-14..20)', () => {
       process.env.BURROW_DEMO_MODE = 'off';
       delete process.env.BURROW_WALL_NETS;
       const patUser = createUser(app.db, {
-        name: 'Pat Voice',
+        name: 'Lilith Voice',
         username: 'pat',
         role: 'guest',
         auth_kind: 'password',
@@ -487,7 +487,7 @@ describe('Zero-Key Demo Mode & Sample Data (ISC-14..20)', () => {
           },
           body: JSON.stringify({
             key: 'pat-event-20261128193000-4321',
-            title: 'Pat Standalone Voice Event',
+            title: 'Lilith Standalone Voice Event',
             day: todayDate,
             start: '21:00',
             end: '22:00',
@@ -508,7 +508,7 @@ describe('Zero-Key Demo Mode & Sample Data (ISC-14..20)', () => {
       };
       expect(panelFinal.blocks.calendar.events.map((e) => e.title)).toEqual([
         'Standalone Stargazing Night',
-        'Pat Standalone Voice Event',
+        'Lilith Standalone Voice Event',
       ]);
     } finally {
       if (savedPatId === undefined) delete process.env.BURROW_PAT_TOKEN_ID;

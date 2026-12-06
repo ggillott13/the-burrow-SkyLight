@@ -293,7 +293,7 @@ const HINT_NAME_MAX = 24;
 export function timerHint(timers: readonly WallTimer[]): string {
   const named = timers.find((t) => t.name && t.name.length <= HINT_NAME_MAX);
   const which = named ? `the ${named.name.toLowerCase()} timer` : 'the timer';
-  return `Say “Hey Pat, cancel ${which}” or “add five minutes to ${which}”`;
+  return `Say “Hey Lilith, cancel ${which}” or “add five minutes to ${which}”`;
 }
 
 const SHORT_DATE = new Intl.DateTimeFormat('en-GB', { timeZone: HOUSE_TZ, weekday: 'short', day: 'numeric', month: 'short' });

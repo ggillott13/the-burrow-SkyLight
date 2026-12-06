@@ -111,7 +111,7 @@ interface Rig {
   connect: (replay?: { event: string; data?: Record<string, unknown> }) => void;
 }
 
-/** The page's wiring: Pat's feed hands every frame to the bridge, the timers listen and send through it. `start` sets the clock before anything reads it. */
+/** The page's wiring: Lilith's feed hands every frame to the bridge, the timers listen and send through it. `start` sets the clock before anything reads it. */
 function rig(start?: number): Rig {
   const clock = new FakeClock();
   if (start !== undefined) clock.t = start;
@@ -445,7 +445,7 @@ describe('ISC-117, ISC-118: the list of every timer', () => {
     expect(html.match(/data-timers="row"/g)?.length).toBe(3);
     for (const words of ['Pasta timer', '7:42', 'of 10:00', 'Cookies timer', '11:05', 'of 12:00', '45 minute timer', '44:10', 'of 45:00']) expect(html).toContain(words);
     // Each running timer row carries a touch Cancel button (>= 64 px) while Add remains absent.
-    expect(html).toContain('Say “Hey Pat, cancel the pasta timer” or “add five minutes to the pasta timer”');
+    expect(html).toContain('Say “Hey Lilith, cancel the pasta timer” or “add five minutes to the pasta timer”');
     expect(html.match(/data-timers="cancel"/g)?.length).toBe(3);
     expect(html).toContain('>Cancel</button>');
     expect(html).not.toMatch(/>\s*Add\b/);
@@ -662,7 +662,7 @@ describe('ISC-120 to ISC-123, ISC-150: a timer is done', () => {
     const html = layer(r.timers.state());
     expect(html).toContain('data-timers="done"');
     expect(html).toContain('data-timers="stop-owed"');
-    expect(html).toContain('Stopping as soon as Pat’s speaker answers. You can also say “Stop”.');
+    expect(html).toContain('Stopping as soon as Lilith’s speaker answers. You can also say “Stop”.');
     // The link comes back and the service's replayed state is still Pasta ringing: the stop goes out with the new
     // connection, once (ISC-207).
     r.clock.advance(PAT_RECONNECT_MS[0]);
@@ -845,7 +845,7 @@ describe('ISC-120 to ISC-123, ISC-150: a timer is done', () => {
     const ends: [string, (r: Rig) => void][] = [
       ['STOP', (r) => r.timers.stop()],
       ['the stop word', (r) => r.socket().event('idle')],
-      ['a new Hey Pat', (r) => r.socket().event('wake_word_detected', { wake_word_id: 'hey_pat', slot: 0, score: 0.97 })],
+      ['a new Hey Lilith', (r) => r.socket().event('wake_word_detected', { wake_word_id: 'hey_pat', slot: 0, score: 0.97 })],
     ];
     for (const [how, end] of ends) {
       const r = rig();
@@ -1001,7 +1001,7 @@ describe('ISC-124: a new build never reloads the wall over a timer', () => {
     expect(may(tag), 'the quiet tag standing').toBe(false);
     const talking = rig();
     talking.socket().event('wake_word_detected', { wake_word_id: 'hey_pat', slot: 0, score: 0.97 });
-    expect(may(talking), 'Pat awake').toBe(false);
+    expect(may(talking), 'Lilith awake').toBe(false);
     // The page calls that same rule, with the view and both readers as they are this instant.
     const page = source('client/src/wall/WallPage.tsx');
     const canReload = /canReload: \(\) => \{([\s\S]*?)\n    \},/.exec(page)?.[1] ?? '';

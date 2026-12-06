@@ -249,17 +249,17 @@ export function zoneAsks(action: ZoneAction): boolean {
 
 export function zoneConfirm(action: 'stop' | 'restart', minutes: number) {
   return action === 'stop'
-    ? { question: 'Stop zone mode for everyone?', detail: 'Pat says “Zone mode is off” and the lights go back to normal. Checked zones stay checked.', yes: 'Yes, stop it' }
-    : { question: `Restart the ${minutes} minutes from now?`, detail: 'Pat announces the start again. Checked zones stay checked.', yes: 'Yes, restart' };
+    ? { question: 'Stop zone mode for everyone?', detail: 'Lilith says “Zone mode is off” and the lights go back to normal. Checked zones stay checked.', yes: 'Yes, stop it' }
+    : { question: `Restart the ${minutes} minutes from now?`, detail: 'Lilith announces the start again. Checked zones stay checked.', yes: 'Yes, restart' };
 }
 
 /** The home card's quiet line after a control answers. */
 export function zoneDoneLine(action: ZoneAction, view: ZoneModeView): string {
   const voice = view.session?.house.voice === 'ok';
-  if (action === 'extend') return voice ? 'Five more minutes. Pat told the house.' : 'Five more minutes.';
+  if (action === 'extend') return voice ? 'Five more minutes. Lilith told the house.' : 'Five more minutes.';
   if (action === 'restart') return view.session ? `Restarted: a fresh ${view.session.minutes} minutes. Checked zones stayed checked.` : 'Restarted. Checked zones stayed checked.';
   if (action === 'stop') return 'Zone mode is off. Checked zones stay checked.';
-  return voice ? 'Zone mode is on. Pat told the house.' : 'Zone mode is on.';
+  return voice ? 'Zone mode is on. Lilith told the house.' : 'Zone mode is on.';
 }
 
 /**
@@ -272,7 +272,7 @@ export function zoneHouseParts(house: ZoneSession['house']) {
   const music = house.music === 'ok' ? 'playing' : house.music === 'failed' ? 'did not start' : house.music === 'pending' ? WAITING : house.voice === 'off' ? 'not connected' : 'none chosen yet';
   const rest = (s: HousePart, done: string) => (s === 'ok' ? done : s === 'failed' ? 'did not answer' : s === 'pending' ? WAITING : 'not connected');
   return [
-    { key: 'voice', state: house.voice, symbol: symbol(house.voice), word: 'Pat', rest: rest(house.voice, 'announced it') },
+    { key: 'voice', state: house.voice, symbol: symbol(house.voice), word: 'Lilith', rest: rest(house.voice, 'announced it') },
     { key: 'lights', state: house.lights, symbol: symbol(house.lights), word: 'Lights', rest: rest(house.lights, 'zone blue') },
     { key: 'music', state: house.music, symbol: symbol(house.music), word: 'Music', rest: music },
   ] as const;

@@ -36,3 +36,38 @@
 :root[data-look="bright"][data-mode="dark"] .wmf-still {
   filter: grayscale(1) invert(.85);
 }
+
+/* The owls are hidden in this house: letters just send and arrive. Their rows, corner, flights and portraits
+   step aside; the letters themselves stay. */
+:root[data-look="bright"] :is(.ow-owlrow, .ow-care, .ow-flight, .ow-outbound-flight, .fc-owl-row, .fc-owl-line, .ow-panel-flight svg, .ow-portrait, .ow-ring:has(.ow-portrait)) {
+  display: none !important;
+}
+
+/* The house map's lights are bulbs, not candles: no flame, no smoke; a lit bulb fills with warm light. */
+:root[data-look="bright"] :is(.wmf-flame, .wmf-smoke) { display: none; }
+:root[data-look="bright"] .wmf-candle.is-on .wmf-stick { fill: var(--candle); }
+:root[data-look="bright"] .wmf-wick { stroke-width: 2.6; }
+
+/* Room names sit on plain rounded labels, not ribbons with tails. */
+:root[data-look="bright"] .wmf-scroll-end { display: none; }
+:root[data-look="bright"] .wmf-scroll { border: 1.5px solid var(--map-ink); border-radius: 6px; padding: 0 5px; }
+:root[data-look="bright"] .wmf-scroll b { font-style: normal; }
+
+/* The front page's title in type fits its 1400 px box at a calmer size. */
+:root[data-look="bright"] .wall-front-title { font-size: 96px; font-weight: 900; letter-spacing: 0; }
+
+/* The portal map's lights are bulbs too: a round glass over a small base, filled when the light is on. */
+:root[data-look="bright"] .map-candle-wick { display: none; }
+:root[data-look="bright"] .map-candle-stick { bottom: 6px; width: 8px; height: 6px; border-radius: 1px; }
+:root[data-look="bright"] .map-candle-flame {
+  bottom: 11px; width: 14px; height: 14px; border-radius: 50%;
+  background-color: var(--surface); border: 1.7px solid var(--ink-2);
+  transform: translateX(-50%) scale(1); animation: none;
+}
+:root[data-look="bright"] .map-device-active .map-candle-flame { background-color: var(--candle); animation: none; }
+:root[data-look="bright"] :is(.map-legend-candle-lit, .map-legend-candle-sleeping)::before { bottom: 0; height: 5px; border-radius: 1px; }
+:root[data-look="bright"] :is(.map-legend-candle-lit, .map-legend-candle-sleeping)::after {
+  left: 6px; top: 2px; width: 14px; height: 14px; border-radius: 50%;
+  border: 1.4px solid var(--ink-2); background-color: var(--surface); box-shadow: none;
+}
+:root[data-look="bright"] .map-legend-candle-lit::after { background-color: var(--candle); box-shadow: 0 0 12px var(--candle-halo); }

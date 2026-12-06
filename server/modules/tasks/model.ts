@@ -165,7 +165,7 @@ export function editedTask(db: DB, b: Record<string, unknown>, old?: Task): Task
   // What a task pays is whole Burrow Koin, 0 to 500 (ISC-76). An older fraction already stored is kept as
   // it is until a parent sets it again; it pays nothing meanwhile (koin-pay.ts).
   if (b.worth !== undefined && b.worth !== null && !validPay(b.worth))
-    throw badRequest('what a task pays is a whole number of Koin from 0 to 500');
+    throw badRequest('what a task pays is a whole number of coins from 0 to 500');
   const worth: number | null = b.worth === undefined ? old?.worth ?? null : b.worth === 0 || b.worth === null ? null : b.worth;
   // A write stores a key of the painted set, never a glyph (wall beats ISC-71, ISC-120): an old glyph becomes its key,
   // anything else the keyword pick of the name. A task that keeps its old picture keeps it as stored.

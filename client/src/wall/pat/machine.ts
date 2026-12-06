@@ -39,18 +39,18 @@ export const PAT_TIMING = {
 
 /** The plain lines, in words a child can read (ISC-45). */
 export const PAT_LINES = {
-  noHouse: "Pat can't reach the house right now. Try again in a little while.",
-  error: "Pat didn't catch that. Please try again.",
-  dropped: 'Pat stopped listening. Try again in a moment.',
-  notReady: "Pat isn't ready yet. Try again in a moment.",
-  muted: "Pat's microphone is off.",
+  noHouse: "Lilith can't reach the house right now. Try again in a little while.",
+  error: "Lilith didn't catch that. Please try again.",
+  dropped: 'Lilith stopped listening. Try again in a moment.',
+  notReady: "Lilith isn't ready yet. Try again in a moment.",
+  muted: "Lilith's microphone is off.",
 } as const;
 
 /** The word on her card for each phase (ISC-51). */
 export const PAT_WORDS: Record<Exclude<PatPhase, 'idle'>, string> = {
   listening: 'Listening',
   thinking: 'Thinking',
-  speaking: 'Pat',
+  speaking: 'Lilith',
   message: 'Sorry',
 };
 
@@ -446,7 +446,7 @@ export function patButtonLine(state: PatState): string {
   if (state.link !== 'open') return "can't hear right now";
   if (state.muted) return 'microphone is off';
   if (state.haConnected === false) return "can't reach the house";
-  return 'say "Hey Pat" or tap';
+  return 'say "Hey Lilith" or tap';
 }
 
 /** Which look her button wears, so a state is told by a word and a mark, never colour alone. */

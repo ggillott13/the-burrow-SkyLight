@@ -143,7 +143,7 @@ export function DinnerSectionView(props: DinnerSectionViewProps) {
                   <span className="dinner-text">
                     {tonight ? <span className="dinner-tonight">Tonight</span> : null}
                     {row.dish ? <b>{row.dish}</b> : <span className="dinner-none">Nothing yet</span>}
-                    {row.dish && row.via === 'voice' ? <span className="dinner-pat"><i aria-hidden="true" />said to Pat</span> : null}
+                    {row.dish && row.via === 'voice' ? <span className="dinner-pat"><i aria-hidden="true" />said to Lilith</span> : null}
                   </span>
                   <span className="dinner-change" aria-hidden="true">Change</span>
                 </button>

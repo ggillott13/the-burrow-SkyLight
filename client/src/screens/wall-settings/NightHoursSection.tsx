@@ -16,6 +16,7 @@ import { createAnswerOrder, type AnswerOrder } from '../../answer-order.ts';
 import type { WallSettingsSectionProps } from './sections.ts';
 import './night-hours.css';
 
+import { houseName } from '../../branding.ts';
 export const READY: boolean = true;
 
 /** The parents' route for the night hours (server/modules/pensieve/front.ts). */
@@ -133,7 +134,7 @@ export function NightHoursView({ page, problem, busy, onStep, onBack }: NightHou
           <div className="night-card">
             <ul className="night-rules">
               <li data-rule="no"><span aria-hidden="true">No</span>The newspaper never opens at night.</li>
-              <li data-rule="yes"><span aria-hidden="true">Yes</span>Timers, Pat and the board still work.</li>
+              <li data-rule="yes"><span aria-hidden="true">Yes</span>Timers, Lilith and the board still work.</li>
             </ul>
           </div>
           <p className="night-note">{page.set ? 'Each tap is 15 minutes, and it saves as you tap.' : 'Nobody has set these yet: 9 PM to 6 AM. Each tap is 15 minutes, and it saves as you tap.'}</p>
@@ -155,7 +156,7 @@ export function NightHoursSection({ go }: WallSettingsSectionProps) {
     const asked = order.ask();
     call<NightPage>(NIGHT_PATH)
       .then((answer) => { if (live && order.show(asked)) setPage(answer); })
-      .catch((error: unknown) => { if (live && order.current(asked)) setProblem(error instanceof Error && error.message ? error.message : 'The Burrow did not answer. Try again.'); });
+      .catch((error: unknown) => { if (live && order.current(asked)) setProblem(error instanceof Error && error.message ? error.message : `${houseName()} did not answer. Try again.`); });
     return () => { live = false; };
   }, [order]);
 
@@ -169,7 +170,7 @@ export function NightHoursSection({ go }: WallSettingsSectionProps) {
       const answer = await call<NightPage>(NIGHT_PATH, { method: 'PUT', body: JSON.stringify(sent) });
       if (order.show(asked)) setPage(answer);
     } catch (error) {
-      setProblem(error instanceof Error && error.message ? error.message : 'The Burrow did not answer. Try again.');
+      setProblem(error instanceof Error && error.message ? error.message : `${houseName()} did not answer. Try again.`);
     } finally {
       setBusy(false);
     }

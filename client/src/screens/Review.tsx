@@ -212,7 +212,7 @@ export function ReviewMasthead({
       >
         <Icon name="arrowLeft" />
       </button>
-      <Masthead title="The Remembrall" sub={sub} />
+      <Masthead title="Flashcards" sub={sub} />
       <span className="review-masthead-balance" aria-hidden="true" />
     </div>
   );

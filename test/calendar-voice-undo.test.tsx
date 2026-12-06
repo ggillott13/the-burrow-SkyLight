@@ -130,7 +130,7 @@ describe('the Undo card, counted by the wall (ISC-63)', () => {
     const open = cardOf(offerArrived(EMPTY_DESK, offer('family:b0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', "Alma's pancake picnic"), T));
     const html = renderToStaticMarkup(createElement(WallFacesProvider, { people: PEOPLE, children: createElement(VoiceUndoCard, { state: open, now: T + 3_200, onUndo: () => undefined }) }));
     expect(READY).toBe(true);
-    expect(html).toContain('Pat added it to the family calendar');
+    expect(html).toContain('Lilith added it to the family calendar');
     expect(html).toContain('Alma&#x27;s pancake picnic');
     expect(html).toContain('Saturday 28 November · 9:00 AM – 10:00 AM');
     expect(html).toContain('Undo for 7 more seconds');
@@ -408,11 +408,11 @@ describe('the Undo layer, rendered and driven (review T7, S6)', () => {
       expect(layer.holding()).toEqual([]);
       await layer.read(offer());
       expect(layer.card()?.getAttribute('data-voice-undo')).toBe('open');
-      expect(layer.holding()).toEqual(['undo what Pat just added']);
+      expect(layer.holding()).toEqual(['undo what Lilith just added']);
       // Kept for its beat after the count: still one hold, never two.
       await layer.at(T + 10_000);
       expect(layer.card()?.getAttribute('data-voice-undo')).toBe('kept');
-      expect(layer.holding()).toEqual(['undo what Pat just added']);
+      expect(layer.holding()).toEqual(['undo what Lilith just added']);
       await layer.at(T + 10_000 + KEPT_MS);
       expect(layer.card()).toBeNull();
       expect(layer.holding()).toEqual([]);

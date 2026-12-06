@@ -72,7 +72,7 @@ describe("the Keeper's Desk memory settings (ISC-85)", () => {
     expect(markup).not.toContain('max="60"');
     expect(markup).not.toContain('aria-label="Guided learning"');
     // The area says where a deck's options and a person's numbers live now.
-    expect(markup).toContain('Decks live in the Remembrall now');
+    expect(markup).toContain('Decks live in Flashcards now');
     expect(markup).toContain('href="/remembrall"');
     expect(markup).toContain('href="/remembrall/stats"');
     expect(requests).toEqual([]);

@@ -10,6 +10,7 @@ const WALL_SETTINGS_PATH = '/wall-settings';
 import { koinWords, readKoinFamily, type KoinFamily, type KoinGirl } from './koin-client.ts';
 import './koin-settings.css';
 
+import { coinName, houseName } from '../../../branding.ts';
 export function KoinHead({ title, sub, go }: { title: string; sub: string; go: (href: string) => void }) {
   return (
     <header className="koin-head">
@@ -66,9 +67,9 @@ export function useKoinFamily() {
       if (live.current && mine === reads.current) { loaded.current = true; setFamily(value); setProblem(''); }
     } catch (error) {
       if (!live.current || mine !== reads.current) return;
-      const words = error instanceof Error && error.message ? error.message : 'The Burrow did not answer.';
+      const words = error instanceof Error && error.message ? error.message : `${houseName()} did not answer.`;
       if (loaded.current) setFamily(null);
-      setProblem(loaded.current ? `${words} This page could not read the newest Koin, so it stopped. Go back and open it again.` : words);
+      setProblem(loaded.current ? `${words} This page could not read the newest ${coinName()}, so it stopped. Go back and open it again.` : words);
     }
   }, []);
   useEffect(() => { live.current = true; void reload(); return () => { live.current = false; }; }, [reload]);

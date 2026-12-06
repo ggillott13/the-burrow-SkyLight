@@ -18,6 +18,7 @@ import { KIT, type KitLists } from '../kit/kit.ts';
 import { noticeWords, signed, storyDay, storyPicture, storyTime, storyWords, type KoinStory } from './koin-wall.ts';
 import './koin-wall.css';
 
+import { coinName } from '../../branding.ts';
 /** The purse's coin and a row's picture, in CSS px (koin-wall.css). */
 const PURSE_PX = 120, ROW_PX = 52;
 
@@ -32,7 +33,7 @@ export function KoinStoryView({ story, today, page, onNewer, onOlder, kit = KIT 
         <h2 className="label">My purse <em>only mine</em></h2>
         <div className="koin-purse-head">
           <span className="koin-purse-coin" data-picture="koin" aria-hidden="true"><KitPicture place="root" name="koin" on="card" size={PURSE_PX} kit={kit} /></span>
-          <div>{owes ? <><span>You owe</span><b>{-story.balance}</b><span>Koin</span></> : <><b>{story.balance}</b><span>Koin to spend</span></>}</div>
+          <div>{owes ? <><span>You owe</span><b>{-story.balance}</b><span>{coinName()}</span></> : <><b>{story.balance}</b><span>{coinName()} to spend</span></>}</div>
         </div>
         {notice ? <p className="koin-notice" role="status">{notice}</p> : null}
         <div className="koin-week">
@@ -43,8 +44,8 @@ export function KoinStoryView({ story, today, page, onNewer, onOlder, kit = KIT 
           <p><span>Taken back</span><b>{signed(story.week.taken)}</b></p>
         </div>
       </section>
-      <section className="card" aria-label="My Koin story">
-        <h2 className="label">My Koin story <em>newest first · only you see this</em></h2>
+      <section className="card" aria-label={`My ${coinName()} story`}>
+        <h2 className="label">My {coinName()} story <em>newest first · only you see this</em></h2>
         {story.rows.length ? (
           <ul className="koin-rows">
             {days.map((group) => (
@@ -105,12 +106,12 @@ export function KoinStoryPage({ request, user, today }: { request: TaskTransport
     }).catch((error: unknown) => {
       if (!live) return;
       pendingRef.current = false;
-      setProblem(error instanceof Error ? error.message : 'My Koin did not answer.');
+      setProblem(error instanceof Error ? error.message : `My ${coinName()} did not answer.`);
     });
     return () => { live = false; };
   }, [request, user, req]);
   const story = shown?.story ?? null;
-  if (!story || !shown) return <p role="status" className="tasks-message">{problem || 'Opening my Koin…'}</p>;
+  if (!story || !shown) return <p role="status" className="tasks-message">{problem || `Opening my ${coinName()}…`}</p>;
   return (
     <>
       {problem ? <p role="alert" className="tasks-message">{problem}</p> : null}

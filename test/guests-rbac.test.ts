@@ -22,13 +22,13 @@ const offlineWebSocket = class {
 const MEMBER_NAV = [
   { label: 'Home', glyph: '🏠', href: '/', order: 10 },
   { label: 'The Calendar', glyph: '🗓', href: '/calendar', order: 18 },
-  { label: 'Remembrall', glyph: '📖', href: '/remembrall', order: 20 },
-  { label: 'The Owlery', glyph: '✉', href: '/owlery', order: 40 },
-  { label: "Marauder's Map", glyph: '🗺', href: '/map', order: 60 },
+  { label: 'Flashcards', glyph: '📖', href: '/remembrall', order: 20 },
+  { label: 'Messages', glyph: '✉', href: '/owlery', order: 40 },
+  { label: "House Map", glyph: '🗺', href: '/map', order: 60 },
   { label: 'Music', glyph: '♫', href: '/music', order: 61 },
   { label: 'Tasks', glyph: '✅', href: '/tasks', order: 72 },
   { label: 'Groceries', glyph: '🧺', href: '/grocery', order: 74 },
-  { label: 'Pensieve', glyph: '🌀', href: '/pensieve', order: 77 },
+  { label: 'Photos', glyph: '🌀', href: '/pensieve', order: 77 },
   { label: 'Family', glyph: '🃏', href: '/family', order: 90 },
 ];
 
@@ -147,7 +147,7 @@ function guestState(state: 'on' | 'off'): HAState {
   return {
     entity_id: MAP_ENTITY,
     state,
-    attributes: { friendly_name: 'Guest candle' },
+    attributes: { friendly_name: 'Guest light' },
     last_changed: '2026-08-05T12:00:00.000Z',
   };
 }
@@ -181,7 +181,7 @@ async function connectMap(app: App): Promise<void> {
   app.db.query(
     `INSERT INTO map_entities
        (entity_id, room, floor, x, y, kind, display_name, hidden, updated_at)
-     VALUES (?, 'kitchen', 1, 18, 25, 'light', 'Guest candle', 0, ?)`,
+     VALUES (?, 'kitchen', 1, 18, 25, 'light', 'Guest light', 0, ?)`,
   ).run(MAP_ENTITY, '2026-08-05T12:00:00.000Z');
 }
 
@@ -245,7 +245,7 @@ describe('guest RBAC and Keeper API', () => {
       },
       nav: [
         { label: 'Home', glyph: '🏠', href: '/', order: 10 },
-        { label: "Marauder's Map", glyph: '🗺', href: '/map', order: 60 },
+        { label: "House Map", glyph: '🗺', href: '/map', order: 60 },
       ],
       season: EVERYDAY_SEASON,
       branding: BRANDING,
@@ -256,7 +256,7 @@ describe('guest RBAC and Keeper API', () => {
     expect(await home.json()).toEqual({
       nav: [
         { label: 'Home', glyph: '🏠', href: '/', order: 10 },
-        { label: "Marauder's Map", glyph: '🗺', href: '/map', order: 60 },
+        { label: "House Map", glyph: '🗺', href: '/map', order: 60 },
       ],
       widgets: { map: { candles: 0, quiet: true } },
     });

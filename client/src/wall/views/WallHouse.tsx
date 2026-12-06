@@ -443,7 +443,7 @@ export function WallHouse({ panel, panelAsked, answer, onHome }: { panel: WallPa
       // The house took it: the cast's moment, its name in words, for WALL_MAP_CAST_MS.
       showCast(spell.display_name);
     } catch (error) {
-      showRefusal(error instanceof Error ? error.message : 'That spell would not answer.');
+      showRefusal(error instanceof Error ? error.message : 'That scene would not answer.');
     } finally {
       // The house shows what the spell did (and clears any stale lost-house line if the link
       // recovered) without clobbering the refusal line.

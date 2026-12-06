@@ -15,6 +15,7 @@ import { back } from '../navigation.ts';
 import { familyLine, formatBirthday } from './Family.tsx';
 import { LayeredLetter, letterLayers, positionedTextReadingOrder, postDay, voiceLength } from './Owlery.tsx';
 
+import { houseName } from '../branding.ts';
 export type ProfileLetter = {
   direction: 'from' | 'to';
   letter: Letter | OutboxLetter;
@@ -134,7 +135,7 @@ export function Profile({
         <div className="fc-ground-actions">
           <button className="fc-back" type="button" onClick={() => back('/family', go)}>← back to the family</button>
         </div>
-        <p className="fc-ground-note">Nobody by that name lives in The Burrow.</p>
+        <p className="fc-ground-note">Nobody by that name lives in {houseName()}.</p>
       </main>
     );
   }

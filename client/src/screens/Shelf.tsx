@@ -139,7 +139,7 @@ export function Shelf({ go, me }: { go: (href: string) => void; me: Person }) {
 
   return (
     <div className="touch scripture-page">
-      <Masthead title="The Remembrall" sub="every deck in the house" />
+      <Masthead title="Flashcards" sub="every deck in the house" />
 
       <div className="pad stack">
         {study && study.mode !== 'anki' ? (

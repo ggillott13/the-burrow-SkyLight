@@ -295,7 +295,7 @@ describe('ISC-33 THE DAY opens today\'s calendar with the Pensieve\'s photos and
     expect(html).toContain('class="pv-panel"');
     expect(html).toContain('class="bread-panel"');
     expect(html).toContain('Groceries · 2 needed');
-    expect(html).toContain('An owl is winging its way to Leo');
+    expect(html).toContain('A letter is on its way to Leo');
     expect(html).toContain('The Quill');
   });
 
@@ -331,7 +331,7 @@ describe('ISC-32 FAMILY opens the tasks board for every child, ticking behind he
     expect(html).toContain('Open Nora’s list with a PIN');
     expect(html).toContain('Open Eli’s list with a PIN');
     expect(html).toContain('Tap your face, then your PIN, to tick your list.');
-    expect(html).toContain('aria-label="The Remembrall"');
+    expect(html).toContain('aria-label="Flashcards"');
     expect(html).toContain('3 <small>due</small>');
     expect(html).toContain('5 · 4 min');
     expect(html).toContain('telly-panel');

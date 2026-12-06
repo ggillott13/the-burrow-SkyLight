@@ -349,7 +349,7 @@ describe('ISC-91: the parents\' Dinner page on a signed-in phone', () => {
     expect(page.match(/data-dinner-day=/g)).toHaveLength(8);
     expect(page).toContain('<span class="dinner-tonight">Tonight</span><b>Chicken tacos</b>');
     expect(page.match(/Nothing yet/g)).toHaveLength(6);
-    expect(page).toContain('<b>Thanksgiving dinner</b><span class="dinner-pat"><i aria-hidden="true"></i>said to Pat</span>');
+    expect(page).toContain('<b>Thanksgiving dinner</b><span class="dinner-pat"><i aria-hidden="true"></i>said to Lilith</span>');
     expect(page).toContain('aria-label="Tonight: Chicken tacos. Change it"');
     expect(page).toContain('aria-label="Monday 23: nothing yet. Change it"');
     expect(page).not.toContain('<input');

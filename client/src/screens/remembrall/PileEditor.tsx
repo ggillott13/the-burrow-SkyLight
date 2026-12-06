@@ -14,6 +14,7 @@ import { kept } from '../../kept.ts';
 import { AddCard } from './AddCard.tsx';
 import { mediaPath } from './CardFace.tsx';
 import { goTo, REMEMBRALL_PATHS } from './paths.ts';
+import { houseName } from '../../branding.ts';
 import {
   addCard,
   cardsOf,
@@ -314,7 +315,7 @@ export function PileEditorView(p: PileEditorViewProps) {
           </div>
         ) : (
           <div className="pe-paste-foot">
-            <p className="meta">{built ? 'Building again starts the pile over.' : 'The Burrow builds the pile the Family Verses way.'}</p>
+            <p className="meta">{built ? 'Building again starts the pile over.' : `${houseName()} builds the pile the Family Verses way.`}</p>
             {built && <button className="ak-btn quiet" type="button" onClick={() => p.onPasteOpen(false)}>Cancel</button>}
             <button className="ak-btn primary" type="button" disabled={p.busy !== null} onClick={p.onBuild}>
               {p.busy === 'build' ? 'Building' : built ? 'Build again' : 'Build pile'}
@@ -480,7 +481,7 @@ function Head({ deck, decks, onDecks }: { deck: StudyDeckRef; decks: string; onD
         <a href={decks} onClick={onDecks}>Decks</a> · {deck.name}
       </p>
       <h1>Add a verse</h1>
-      <p className="pe-lede">Paste a reference and its words. The Burrow builds the pile the Family Verses way. Change anything, then Save.</p>
+      <p className="pe-lede">Paste a reference and its words. {houseName()} builds the pile the Family Verses way. Change anything, then Save.</p>
     </header>
   );
 }

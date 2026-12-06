@@ -80,7 +80,7 @@ describe('when she earns: coins by motion and "+N" in words (ISC-80)', () => {
     expect(html).toContain('aria-label="Etta has 128 Burrow Koin, 10 just earned"');
     // Restated for the arrival over her ring (the lead's calls, 15:41 and 18:36): each falling coin is the kit's small coin at the mockup's 46 px.
     expect(html.split(`<span class="wall-koin-drop" data-picture="koin-small">${PIC('root', 'koin-small', 46)}</span>`)).toHaveLength(4);
-    expect(html).toContain('<span class="wall-koin-plus">+10<small>Koin</small></span>');
+    expect(html).toContain('<span class="wall-koin-plus">+10<small>Burrow Koin</small></span>');
     expect(render(createElement(KoinBadgeView, { koin: { balance: 128, waiting: 0, newest: null }, name: 'Etta', arriving: { seq: 9, amount: 10 }, kit: BARE })).match(/class="wall-koin-drop" data-picture="koin-small"><\/span>/g)).toHaveLength(3);
     const css = readFileSync(join(import.meta.dir, '../client/src/wall/koin/koin-wall.css'), 'utf8');
     expect(css).toMatch(/\.wall-koin-drop \{[^}]*animation: wall-koin-drop/);
@@ -117,9 +117,9 @@ describe('a debt is said in words, whole (ISC-88, ISC-136)', () => {
 
   test('the purse says what the newest take-back did: who sent what back, what it had paid, what came back first, what she owes', () => {
     expect(noticeWords({ task_name: 'Kitchen zone', amount: 10, by: 'Daddy', sent_back: true, owes: 5, released: [] }))
-      .toBe('Daddy sent back Kitchen zone. It had paid 10. You owe 5. The next 5 Koin you earn pay it back first.');
+      .toBe('Daddy sent back Kitchen zone. It had paid 10. You owe 5. The next 5 Burrow Koin you earn pay it back first.');
     expect(noticeWords({ task_name: 'Kitchen zone', amount: 10, by: null, sent_back: false, owes: 4, released: ['A board game'] }))
-      .toBe('Kitchen zone was unticked. It had paid 10. So your newest ask came back first: A board game. You owe 4. The next 4 Koin you earn pay it back first.');
+      .toBe('Kitchen zone was unticked. It had paid 10. So your newest ask came back first: A board game. You owe 4. The next 4 Burrow Koin you earn pay it back first.');
     expect(noticeWords(null)).toBeNull();
   });
 });
@@ -191,7 +191,7 @@ describe('her own story behind her PIN (ISC-87)', () => {
   test('her open list has two word buttons, My list and My Koin, the one showing pressed', () => {
     const html = render(createElement(KoinTabs, { tab: 'koin', onTab: noop }));
     expect(html).toContain('aria-pressed="false">My list</button>');
-    expect(html).toContain('aria-pressed="true">My Koin</button>');
+    expect(html).toContain('aria-pressed="true">My Burrow Koin</button>');
   });
 });
 

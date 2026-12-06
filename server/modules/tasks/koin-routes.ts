@@ -32,7 +32,7 @@ export const KOIN_MOST_BY_HAND = 1000;
 
 /** The parents' read: a signed-in parent, or a parent's agent holding tasks:keeper. Never the wall. */
 function koinReader(ctx: Ctx): string {
-  if (koinVia(ctx) === 'wall') throw forbidden('the wall does not read the parents\' Koin page');
+  if (koinVia(ctx) === 'wall') throw forbidden('the wall does not read the parents\' coins page');
   if (ctx.actor.kind === 'agent' && !ctx.actor.scopes.includes('tasks:keeper')) throw forbidden('this needs the tasks:keeper scope');
   const id = keeperPerson(ctx.db, ctx.actor), live = getUser(ctx.db, id);
   if (!live || live.disabled_at || live.role !== 'admin') throw forbidden('that one is for grown-ups');
@@ -42,7 +42,7 @@ function koinReader(ctx: Ctx): string {
 /** A household member, read live: only the kids have Koin (never a parent or a guest). */
 function girl(db: DB, id: unknown): string {
   const user = person(db, id), live = getUser(db, user);
-  if (!live || live.disabled_at || live.role !== 'member') throw badRequest('only the kids earn Burrow Koin');
+  if (!live || live.disabled_at || live.role !== 'member') throw badRequest('only the kids earn coins');
   return user;
 }
 
@@ -94,7 +94,7 @@ function handOf(b: Record<string, unknown>): Omit<Hand, 'user'> & { user_id: unk
   exactly(b, HAND_KEYS);
   const { amount, reason, request_key } = b;
   if (typeof amount !== 'number' || !Number.isInteger(amount) || amount === 0 || Math.abs(amount) > KOIN_MOST_BY_HAND)
-    throw badRequest(`give or take a whole number of Koin, 1 to ${KOIN_MOST_BY_HAND}`);
+    throw badRequest(`give or take a whole number of coins, 1 to ${KOIN_MOST_BY_HAND}`);
   if (typeof reason !== 'string' || !reason.trim() || reason.trim().length > 140) throw badRequest('say why, in up to 140 characters');
   if (typeof request_key !== 'string' || !/^[A-Za-z0-9_-]{8,80}$/.test(request_key)) throw badRequest('a hand entry carries its own key');
   return { user_id: b.user_id, amount, reason: reason.trim(), key: request_key };
@@ -109,7 +109,7 @@ export const koinRoutes: BurrowModule['routes'] = [
     phoneParent(ctx);
     const b = objectBody(await ctx.body());
     exactly(b, ['koin']);
-    if (!validPay(b.koin)) throw badRequest('what a task pays is a whole number of Koin from 0 to 500');
+    if (!validPay(b.koin)) throw badRequest('what a task pays is a whole number of coins from 0 to 500');
     return ctx.db.transaction(() => {
       phoneParent(ctx);
       if (isProvidedHabit(ctx.params.task_id)) throw new HttpError(409, 'this one ticks itself and pays nothing', 'ticks_itself');
@@ -151,7 +151,7 @@ export const koinRoutes: BurrowModule['routes'] = [
           throw new HttpError(409, 'that entry was already sent with different words', 'key_reused');
         return { state: 'already' as const, seq: earlier.seq, balance: balanceOf(ctx.db, user) };
       }
-      if (kind === 'give' && !earnsKoin(ctx.db, user)) throw badRequest('switch them on to earn Koin first');
+      if (kind === 'give' && !earnsKoin(ctx.db, user)) throw badRequest('switch them on to earn coins first');
       let seq: number;
       try {
         seq = addKoinRow(ctx.db, { user_id: user, kind, amount: hand.amount, reason: hand.reason, request_key: hand.key, by_person: by, actor: actorRef(ctx.actor), via: 'phone' });
@@ -221,7 +221,7 @@ export function refuseAgentKoinEdit(ctx: Ctx, b: Record<string, unknown>, old: T
   if (ctx.actor.kind !== 'agent') return;
   if ('worth' in b) throw forbidden('what a task pays is set by a parent signed in on a phone');
   if (old && paying(old) && shapeOf(old) !== shapeOf(next))
-    throw forbidden('a task that pays Burrow Koin is changed by a parent, not an agent');
+    throw forbidden('a task that pays coins is changed by a parent, not an agent');
 }
 
 /**
@@ -230,7 +230,7 @@ export function refuseAgentKoinEdit(ctx: Ctx, b: Record<string, unknown>, old: T
  * parent's PIN at the wall, still archive it (ISC-134). Called inside the archive's transaction.
  */
 export function refuseAgentKoinArchive(ctx: Ctx, task: Task): void {
-  if (ctx.actor.kind === 'agent' && paying(task)) throw forbidden('a task that pays Burrow Koin is archived by a parent, not an agent');
+  if (ctx.actor.kind === 'agent' && paying(task)) throw forbidden('a task that pays coins is archived by a parent, not an agent');
 }
 
 /** No agent token sets anyone's PIN (ISC-147). */
