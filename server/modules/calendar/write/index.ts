@@ -21,7 +21,7 @@
 
 import { audit } from '../../../audit.ts';
 import type { DB } from '../../../db.ts';
-import { HttpError, badRequest, json, matchPath, notFound } from '../../../lib/http.ts';
+import { HttpError, badRequest, forbidden, json, matchPath, notFound } from '../../../lib/http.ts';
 import type { Ctx, PanelApiCtx, Route, ViewCtx } from '../../../module.ts';
 import { wallActor } from '../../tasks/pin.ts';
 import { syncWindow } from '../sync.ts';
@@ -130,6 +130,14 @@ export const WALL_READ_ROUTES: readonly { method: string; path: string }[] = [
 ];
 
 /** The family who may hold a PIN at the wall, in the house's order: never a guest. */
+/**
+ * Who may add, change or remove events at the wall. `BURROW_WALL_CAL_ADDERS=parents` (this house's docker-compose
+ * default) keeps it to the parents' PINs, and the Who step shows only the parents; anything else is everyone with a PIN.
+ */
+export function wallAddsParentsOnly(): boolean {
+  return process.env.BURROW_WALL_CAL_ADDERS?.trim().toLowerCase() === 'parents';
+}
+
 function wallPeople(db: DB): WallPerson[] {
   // guests: filtered by helper: SQL role clause, and every name handed out goes through namePeople for the bare wall
   const family = db
@@ -138,7 +146,8 @@ function wallPeople(db: DB): WallPerson[] {
     )
     .all();
   return namePeople(db, family, '')
-    .map(({ id, name, role }) => ({ id, name, initial: Array.from(name)[0]?.toUpperCase() ?? '?', parent: role === 'admin' }));
+    .map(({ id, name, role }) => ({ id, name, initial: Array.from(name)[0]?.toUpperCase() ?? '?', parent: role === 'admin' }))
+    .filter((person) => !wallAddsParentsOnly() || person.parent);
 }
 
 /** Events the wall added and proved its own, from today to the mirror's far edge: what the wall may change or remove. */
@@ -173,6 +182,7 @@ export async function writePanelApi(ctx: PanelApiCtx): Promise<Response | null> 
   if (!hasTasks(ctx.db)) throw new HttpError(409, 'adding needs the family PINs', 'conflict');
   const wall = wallActor(ctx.db, ctx.req);
   if (wall.actor.kind !== 'user') throw notFound('no such panel route');
+  if (wallAddsParentsOnly() && wall.actor.user.role !== 'admin') throw forbidden('Only Mom or Dad can add events at the wall');
   const editor = { actor: wall.actor, userId: wall.actor.user.id, parent: wall.parent };
   const params = matchPath(write!.path, ctx.subPath)!;
   if (ctx.method === 'POST') {
