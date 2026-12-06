@@ -78,6 +78,8 @@ describe('grocery module skeleton', () => {
       'grocery/001_schema.sql',
       'grocery/002_flatten.sql',
       'grocery/003_dinner.sql',
+      // The Gillott House: dinner set at the kitchen wall (via 'wall', no set_by).
+      'grocery/004_wall_dinner.sql',
     ]);
     expect(
       grocery.routes.map(({ method, path, scope, admin }) => ({

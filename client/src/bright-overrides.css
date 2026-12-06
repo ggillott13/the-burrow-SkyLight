@@ -1,0 +1,38 @@
+/* ============================================================
+   THE GILLOTT HOUSE — what the bright look changes inside The Burrow's
+   own screens, kept here so the original files stay as they shipped.
+   Every rule starts :root[data-look="bright"], so without the bright
+   look (mode.ts) none of this applies. Tokens only; no transitions.
+   ============================================================ */
+
+/* The wall's doors name their own serif stack; in the bright look they take the bright face. */
+:root[data-look="bright"] .wall-view {
+  --display: var(--wall-serif);
+  --body: var(--wall-serif);
+  --hand: var(--wall-serif);
+}
+
+/* No parchment: the map sheet and the portal's map page paint a plain card. */
+:root[data-look="bright"] .wall-map-panel,
+:root[data-look="bright"] .wall-map-tab,
+:root[data-look="bright"] .map-screen {
+  background-image: none;
+  background-color: var(--surface);
+}
+
+/* No woven wallpaper and no warm light pooling at the top: the bright ground is plain. */
+:root[data-look="bright"] .weave,
+:root[data-look="bright"] .app::after {
+  background-image: none;
+}
+
+/* The map's furniture is a drawn picture with its inks baked in: grey instead of brown in light,
+   turned to light lines in dark so it still reads on the dark sheet. */
+:root[data-look="bright"] .wmf-etch,
+:root[data-look="bright"] .wmf-still {
+  filter: grayscale(1);
+}
+:root[data-look="bright"][data-mode="dark"] .wmf-etch,
+:root[data-look="bright"][data-mode="dark"] .wmf-still {
+  filter: grayscale(1) invert(.85);
+}

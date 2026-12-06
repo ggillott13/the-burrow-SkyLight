@@ -6,7 +6,8 @@ import { audit } from '../../audit.ts';
 import type { DB } from '../../db.ts';
 import { maskGuest, guestVisible } from '../../lib/guests.ts';
 import { isDemoMode } from '../../demo/index.ts';
-import { badRequest, json, notFound } from '../../lib/http.ts';
+import { badRequest, forbidden, json, notFound } from '../../lib/http.ts';
+import { inNets } from '../../lib/nets.ts';
 import { now, rid } from '../../lib/ids.ts';
 import { encodeMarker } from '../../lib/marker.ts';
 import { refusePatHouseToken } from '../../lib/pat.ts';
@@ -19,7 +20,7 @@ import type {
   RestorePeople,
   ViewCtx,
 } from '../../module.ts';
-import { DINNER_FILE, dinnerRoutes, exportDinners, insertDinners, panelDinner, readDinners } from './dinner.ts';
+import { DINNER_FILE, clearWallDinner, dinnerRoutes, exportDinners, insertDinners, panelDinner, readDinners, setWallDinner, wallDinnerState } from './dinner.ts';
 
 const PANEL_ACTOR = {
   kind: 'agent',
@@ -221,6 +222,82 @@ function auditPanel(
   audit(db, PANEL_ACTOR, action, target, meta);
 }
 
+// ---------------------------------------------------------------- the Groceries & Meals screen (the Gillott House)
+
+/** How long a ticked item stays on the wall's list, struck through, so a wrong tap can be undone. */
+export const WALL_UNDO_MS = 2 * 60 * 60 * 1000;
+/** How many bought-before names the screen offers as quick adds. */
+export const WALL_QUICK = 8;
+
+/** A wall write, from the house's own network only (BURROW_WALL_NETS), as the note and Pat's doors are. */
+function wallOnly(ctx: PanelApiCtx): void {
+  if (!inNets(ctx.ip, process.env.BURROW_WALL_NETS)) throw forbidden('the grocery list is changed only at the kitchen wall');
+}
+
+export type WallGroceryItem = {
+  id: string;
+  name: string;
+  qty_note: string | null;
+  /** Who put it on the list, by first name; null when the wall or Pat did, or a guest (a guest is never named here). */
+  added_by: { id: string; name: string } | null;
+  done: boolean;
+};
+
+/** The screen's list: everything still to get, then what was ticked in the last WALL_UNDO_MS, newest tick last. */
+function wallItems(db: DB, at: number): WallGroceryItem[] {
+  const since = new Date(at - WALL_UNDO_MS).toISOString();
+  const rows = db
+    // guests: filtered by helper: each adder's name goes through maskGuest below; the wall's viewer is nobody, so a guest is never named
+    .query<{ id: string; name: string; qty_note: string | null; adder_id: string | null; adder_name: string | null; state: string }, [string]>(
+      `SELECT i.id, i.name, i.qty_note, u.id AS adder_id, u.name AS adder_name, i.state
+         FROM grocery_items i LEFT JOIN users u ON u.id = i.added_by
+        WHERE i.state = 'active' OR (i.state = 'done' AND i.resolved_at >= ?)
+        ORDER BY CASE i.state WHEN 'active' THEN 0 ELSE 1 END, COALESCE(i.resolved_at, i.created_at), i.created_at, i.id`,
+    )
+    .all(since);
+  return rows.map((row) => {
+    // THE ONE NAME SEAM: a guest comes back with no id, and is then nobody here.
+    const adder = row.adder_id && row.adder_name ? maskGuest(db, { id: row.adder_id, name: row.adder_name }, null) : null;
+    return {
+      id: row.id,
+      name: row.name,
+      qty_note: row.qty_note,
+      added_by: adder && adder.id && adder.name ? { id: adder.id, name: adder.name } : null,
+      done: row.state === 'done',
+    };
+  });
+}
+
+/** Quick adds: the names bought before, newest first, as the family last wrote them, minus what is already on the list. */
+function wallQuick(db: DB): string[] {
+  const rows = db
+    .query<{ name: string; norm_name: string }, []>(
+      `SELECT name, norm_name FROM grocery_items WHERE resolved_at IS NOT NULL ORDER BY resolved_at DESC`,
+    )
+    .all();
+  const onList = new Set(
+    db.query<{ norm_name: string }, []>("SELECT norm_name FROM grocery_items WHERE state = 'active'").all().map((r) => r.norm_name),
+  );
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const row of rows) {
+    if (seen.has(row.norm_name) || onList.has(row.norm_name)) continue;
+    seen.add(row.norm_name);
+    out.push(row.name);
+    if (out.length === WALL_QUICK) break;
+  }
+  return out;
+}
+
+/** GET /api/panel/m/grocery/wall: everything the Groceries & Meals screen draws, in one read. */
+export function wallGroceries(db: DB, at = Date.now()) {
+  return { items: wallItems(db, at), quick: wallQuick(db), dinner: wallDinnerState(db) };
+}
+export type WallGroceries = ReturnType<typeof wallGroceries>;
+
+const WALL_ITEM_PATH = /^\/items\/([A-Za-z0-9_-]{1,80})\/(done|undo)$/;
+const WALL_DINNER_PATH = /^\/dinner\/([0-9]{4}-[0-9]{2}-[0-9]{2})$/;
+
 async function panelBody(ctx: PanelApiCtx): Promise<Record<string, unknown>> {
   return objectValue(await ctx.body());
 }
@@ -261,6 +338,49 @@ async function panelApi(ctx: PanelApiCtx): Promise<Response | null> {
     }).immediate();
 
     return json(item);
+  }
+
+  // ── the Groceries & Meals screen (the Gillott House) ──
+  if (ctx.method === 'GET' && ctx.subPath === '/wall') {
+    return json(wallGroceries(ctx.db));
+  }
+
+  const itemMatch = ctx.method === 'POST' ? WALL_ITEM_PATH.exec(ctx.subPath) : null;
+  if (itemMatch) {
+    wallOnly(ctx);
+    const [, id, verb] = itemMatch as unknown as [string, string, 'done' | 'undo'];
+    const at = Date.now();
+    ctx.db.transaction(() => {
+      if (verb === 'done') {
+        const changed = ctx.db
+          .query("UPDATE grocery_items SET state = 'done', resolved_at = ? WHERE id = ? AND state = 'active'")
+          .run(new Date(at).toISOString(), id).changes;
+        if (!changed) throw notFound('no such item on the list');
+        auditPanel(ctx.db, 'grocery.panel.item.done', id, {});
+      } else {
+        // Undo only what the wall still shows struck through: a tick from the last WALL_UNDO_MS.
+        const changed = ctx.db
+          .query("UPDATE grocery_items SET state = 'active', resolved_at = NULL WHERE id = ? AND state = 'done' AND resolved_at >= ?")
+          .run(id, new Date(at - WALL_UNDO_MS).toISOString()).changes;
+        if (!changed) throw notFound('that item cannot be put back');
+        auditPanel(ctx.db, 'grocery.panel.item.undo', id, {});
+      }
+    }).immediate();
+    return json(wallGroceries(ctx.db, at));
+  }
+
+  const dinnerMatch = ctx.method === 'PUT' || ctx.method === 'DELETE' ? WALL_DINNER_PATH.exec(ctx.subPath) : null;
+  if (dinnerMatch) {
+    wallOnly(ctx);
+    const day = dinnerMatch[1]!;
+    if (ctx.method === 'PUT') {
+      const body = await panelBody(ctx);
+      // The day and the way it was set; never the dish (as the phone's PUT audits).
+      setWallDinner(ctx.db, day, body.dish, (set) => auditPanel(ctx.db, 'grocery.dinner.set', set, { via: 'wall' }));
+    } else {
+      clearWallDinner(ctx.db, day, (set, cleared) => auditPanel(ctx.db, 'grocery.dinner.clear', set, { via: 'wall', cleared }));
+    }
+    return json(wallGroceries(ctx.db));
   }
 
   return null;
@@ -419,6 +539,10 @@ export const grocery: BurrowModule = {
     {
       name: 'grocery/003_dinner.sql',
       sql: readFileSync(join(import.meta.dir, '003_dinner.sql'), 'utf8'),
+    },
+    {
+      name: 'grocery/004_wall_dinner.sql',
+      sql: readFileSync(join(import.meta.dir, '004_wall_dinner.sql'), 'utf8'),
     },
   ],
   routes: [

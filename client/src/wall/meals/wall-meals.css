@@ -1,0 +1,101 @@
+/* ============================================================
+   Groceries & Meals on the kitchen wall (WallMeals.tsx), on the
+   fixed 1920 by 1080 stage. Every box has its place here and each
+   card budgets its rows (meals.ts), so nothing scrolls. Tokens
+   only; no background transitions (AGENTS.md, CSS traps).
+   ============================================================ */
+
+.wall-meals {
+  position: absolute; inset: 0; overflow: clip;
+  background: var(--bg); color: var(--on-bg); font-family: var(--wall-serif);
+}
+.wall-meals :where(button) { font-family: inherit; color: inherit; }
+.wall-meals .m-card { position: absolute; background: var(--surface); color: var(--ink); border-radius: 28px; box-shadow: var(--shadow); }
+.wall-meals h1, .wall-meals h2 { margin: 0; padding: 0; line-height: 1.15; letter-spacing: normal; text-transform: none; border: 0; }
+.wall-meals h2 { font-size: 36px; font-weight: 800; color: var(--ink); }
+
+/* person tints for "added by" */
+.wall-meals [data-tint="p1"] { --t: var(--person-1); }
+.wall-meals [data-tint="p2"] { --t: var(--person-2); }
+.wall-meals [data-tint="p3"] { --t: var(--person-3); }
+.wall-meals [data-tint="p4"] { --t: var(--person-4); }
+.wall-meals [data-tint="p5"] { --t: var(--person-5); }
+.wall-meals [data-tint="p6"] { --t: var(--person-6); }
+.wall-meals [data-tint="all"], .wall-meals [data-tint="none"] { --t: var(--ink-3); }
+
+/* top bar */
+.m-top { position: absolute; left: 32px; top: 24px; width: 1856px; height: 96px; display: flex; align-items: center; gap: 24px; }
+.m-top h1 { font-size: 44px; font-weight: 800; color: var(--on-bg); }
+.m-sub { font-size: 24px; font-weight: 700; color: var(--on-bg-3); }
+.m-grow { flex: 1; }
+.m-problem { font-size: 20px; font-weight: 800; color: var(--on-bg-2); }
+.m-btn {
+  height: 80px; min-width: 120px; padding: 0 30px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--surface); color: var(--ink); box-shadow: var(--shadow); font-size: 26px; font-weight: 800;
+}
+.m-btn.m-dark { background: var(--accent); color: var(--surface); }
+.m-btn:disabled { opacity: .5; cursor: default; }
+
+/* groceries */
+.m-groc { left: 32px; top: 144px; width: 912px; height: 912px; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.m-groc h2 { height: 64px; display: flex; align-items: center; flex: none; }
+.m-count { font-size: 24px; font-weight: 800; color: var(--ink-3); margin-left: 12px; }
+.m-quick { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; flex: none; max-height: 138px; overflow: clip; }
+.m-quick-lab { font-size: 20px; font-weight: 800; color: var(--ink-3); margin-right: 4px; }
+.m-chip {
+  height: 64px; padding: 0 24px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--surface-3); color: var(--ink); font-size: 22px; font-weight: 800;
+  max-width: 420px; overflow: clip; text-overflow: ellipsis; white-space: nowrap;
+}
+.m-items { flex: 1; min-height: 0; overflow: clip; display: flex; flex-direction: column; }
+.m-item {
+  display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 16px;
+  height: 68px; flex: none; padding: 0; border: 0; border-top: 1px solid var(--line-soft); background: none;
+  text-align: left; cursor: pointer;
+}
+.m-tick {
+  width: 60px; height: 60px; border-radius: 50%; border: 4px solid var(--line); background: var(--surface);
+  display: grid; place-items: center; font-size: 30px; font-weight: 900; color: var(--surface);
+}
+.m-item[data-done] .m-tick { background: var(--accent-2); border-color: var(--accent-2); }
+.m-item[data-done] .m-name { text-decoration: line-through; color: var(--ink-3); }
+.m-name { font-size: 26px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: clip; text-overflow: ellipsis; }
+.m-name small { font-size: 20px; font-weight: 700; color: var(--ink-2); margin-left: 10px; }
+.m-who { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 700; color: var(--ink-3); white-space: nowrap; }
+.m-dot { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--t); color: var(--surface); font-size: 18px; font-weight: 900; }
+.m-empty { font-size: 28px; font-weight: 800; color: var(--ink-2); text-align: center; padding-top: 140px; }
+.m-empty small { display: block; font-size: 22px; font-weight: 700; color: var(--ink-3); margin-top: 10px; }
+.m-more { font-size: 20px; font-weight: 800; color: var(--ink-3); padding-top: 10px; border-top: 1px solid var(--line-soft); }
+
+/* meals */
+.m-meals { left: 968px; top: 144px; width: 920px; height: 912px; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.m-meals h2 { height: 64px; display: flex; align-items: center; flex: none; }
+.m-days { flex: 1; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.m-day {
+  display: grid; grid-template-columns: 170px minmax(0, 1fr) 64px; align-items: center; gap: 18px;
+  height: 98px; flex: none; padding: 0 20px; border: 0; border-radius: 20px; cursor: pointer;
+  background: var(--surface-2); text-align: left;
+}
+.m-day[data-tonight] { background: var(--person-4-soft); outline: 4px solid var(--person-4); outline-offset: -4px; }
+.m-dlab { display: flex; flex-direction: column; }
+.m-dlab b { font-size: 26px; font-weight: 900; color: var(--ink); }
+.m-dlab span { font-size: 20px; font-weight: 700; color: var(--ink-3); }
+.m-dish { font-size: 30px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: clip; text-overflow: ellipsis; }
+.m-dish[data-none] { font-size: 24px; font-weight: 700; color: var(--ink-3); }
+.m-edit { width: 64px; height: 64px; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow-sm); display: grid; place-items: center; font-size: 28px; font-weight: 900; color: var(--ink); }
+
+/* the typing sheet */
+.m-scrim { position: absolute; inset: 0; background: var(--backdrop); }
+.m-sheet { left: 100px; top: 32px; width: 1720px; height: 1016px; padding: 28px 0 0; display: flex; flex-direction: column; gap: 16px; }
+.m-sheet-top { display: flex; align-items: center; gap: 16px; padding: 0 28px; height: 80px; flex: none; }
+.m-sheet-top h2 { flex: 1; min-width: 0; white-space: nowrap; overflow: clip; text-overflow: ellipsis; }
+.m-field {
+  margin: 0 28px; height: 96px; flex: none; border-radius: 20px; border: 4px solid var(--ink);
+  display: flex; align-items: center; padding: 0 28px; font-size: 40px; font-weight: 800; color: var(--ink); overflow: clip; white-space: nowrap;
+}
+.m-ph { color: var(--ink-3); }
+.m-caret { width: 4px; height: 52px; background: var(--ink); margin-left: 4px; flex: none; }
+.m-sheet-chips { padding: 0 28px; min-height: 64px; max-height: 64px; }
+.m-keys { margin-top: auto; padding-bottom: 24px; display: flex; justify-content: center; }
+
+.m-btn:active, .m-chip:active, .m-item:active, .m-day:active { scale: var(--press-scale); }

@@ -17,6 +17,7 @@ import { WallDayDoor } from './WallDayDoor.tsx';
 import { shareWallZone, WallFamily } from './WallFamily.tsx';
 import { WallHouse } from './WallHouse.tsx';
 import { WallNote } from '../note/WallNote.tsx';
+import { WallMeals } from '../meals/WallMeals.tsx';
 import { wallNoteUse } from '../note/use.ts';
 import '../wall-views.css';
 
@@ -36,10 +37,13 @@ const NO_PANEL: WallPanel = { today: '', blocks: {} };
 export function WallViewHost({ view, panel: given, panelAsked = 0, houseAnswer, reload, onHome, focusPerson, onMemories, under = false }: WallViewHostProps) {
   const panel = given ?? NO_PANEL;
   return (
-    <div className={`wall-view wall-view-${view}`} data-wall-view-root={view} data-wall-blocks={view === 'note' ? '' : wallDoorBlocks(view).join(' ')} inert={under}>
+    <div className={`wall-view wall-view-${view}`} data-wall-view-root={view} data-wall-blocks={view === 'note' || view === 'meals' ? '' : wallDoorBlocks(view).join(' ')} inert={under}>
       {view === 'note' ? (
         // The family's note board (lane E): a view with no door, opened from the note on the home board.
         <WallNote panel={panel} reload={reload} onHome={onHome} />
+      ) : view === 'meals' ? (
+        // Groceries & Meals (the Gillott House): a view with no door of its own, opened from the bright dock.
+        <WallMeals panel={panel} onHome={onHome} reload={reload} />
       ) : view === 'day' ? (
         <WallDayDoor panel={panel} onHome={onHome} onMemories={onMemories} />
       ) : view === 'family' ? (

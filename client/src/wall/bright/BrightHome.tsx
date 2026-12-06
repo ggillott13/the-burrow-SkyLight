@@ -27,6 +27,7 @@ export function BrightHome({
   onDoor,
   onRing,
   onNote,
+  onMeals,
   under = false,
 }: {
   panel: WallPanel | null;
@@ -35,6 +36,8 @@ export function BrightHome({
   onDoor: (door: WallDoor) => void;
   onRing: (id: string) => void;
   onNote?: () => void;
+  /** Open Groceries & Meals (wall/meals). */
+  onMeals?: () => void;
   under?: boolean;
   /** Pat's dock button. The bright dock leaves it out (Pat still answers "Hey Pat" through its own layer). */
   pat?: ReactNode;
@@ -131,10 +134,10 @@ export function BrightHome({
         {chart.more > 0 ? <p className="b-chore-more">+{chart.more} more · tap a box to see the whole list</p> : null}
       </section>
 
-      <section className="b-box b-card b-mini b-dinner" aria-label="Tonight's dinner">
+      <button type="button" className="b-box b-card b-mini b-dinner" aria-label={`Tonight's dinner: ${dinner ? dinner.dish : 'not planned'}. Open Groceries and Meals`} onClick={() => onMeals?.()}>
         <span className="b-mini-label">Tonight's dinner</span>
-        <span className="b-mini-big">{dinner ? dinner.dish : 'Not planned'}</span>
-      </section>
+        <span className="b-mini-big">{dinner ? dinner.dish : 'Not planned · tap to pick'}</span>
+      </button>
       <section className="b-box b-card b-mini b-countdown" aria-label="Countdown">
         <span className="b-mini-label">{countdown ? countdown.label : 'Countdown'}</span>
         <span className="b-mini-big">{countdown ? countdown.words : 'Nothing coming up'}</span>
@@ -143,6 +146,7 @@ export function BrightHome({
       <nav className="b-box b-dock" aria-label="The wall's doors">
         <button type="button" className="b-door" onClick={() => openDay('week')}>{ICON.calendar}<span>Calendar</span></button>
         <button type="button" className="b-door" onClick={() => onDoor('family')}>{ICON.chores}<span>Chores</span></button>
+        <button type="button" className="b-door" onClick={() => onMeals?.()}>{ICON.cart}<span>Groceries</span></button>
         <button type="button" className="b-door" onClick={() => onNote?.()}>{ICON.note}<span>Notes</span></button>
         <button type="button" className="b-door" onClick={() => onDoor('house')}>{ICON.house}<span>House</span></button>
         {/* Add event once the wall may add (the calendar block carries `adds` when a Google account is set up). */}
@@ -191,6 +195,7 @@ const svg = (children: ReactNode) => <svg viewBox="0 0 48 48" aria-hidden="true"
 const ICON = {
   calendar: svg(<><rect x="7" y="10" width="34" height="31" rx="5" /><path d="M7 19h34M16 6v8M32 6v8M15 27h6M27 27h6M15 34h6" /></>),
   chores: svg(<><rect x="9" y="7" width="30" height="35" rx="5" /><path d="M16 18l3 3 6-6M16 31l3 3 6-6M29 19h4M29 32h4" /></>),
+  cart: svg(<><path d="M5 8h6l4 22h22l4-15H14" /><circle cx="18" cy="38" r="3" /><circle cx="34" cy="38" r="3" /></>),
   note: svg(<><path d="M10 8h22l7 7v25H10z" /><path d="M31 8v8h8M16 24h16M16 31h11" /></>),
   house: svg(<><path d="M6 23L24 8l18 15M11 20v20h26V20M20 40V29h8v11" /></>),
   sun: svg(<><circle cx="24" cy="24" r="8" /><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4.2 4.2M33.3 33.3l4.2 4.2M10.5 37.5l4.2-4.2M33.3 14.7l4.2-4.2" /></>),

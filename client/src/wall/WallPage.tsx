@@ -345,6 +345,7 @@ function WallStage() {
               onDoor={(door: WallDoor) => setView(door)}
               onRing={(id) => setView('family', id)}
               onNote={() => setView('note')}
+              onMeals={() => setView('meals')}
               under={memories !== null}
               pat={<PatButton />}
             />

@@ -516,6 +516,7 @@
   --display: 'Nunito', ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, sans-serif;
   --body:    'Nunito', ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, sans-serif;
   --wall-serif: 'Nunito', ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, sans-serif;
+  --hand:    'Nunito', ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, sans-serif;
   --radius: 14px;
   --radius-sm: 10px;
 
@@ -575,6 +576,44 @@
   --person-5: #0e9aa7; --person-5-soft: #ddf3f5;
   --person-6: #c0467e; --person-6-soft: #f8e4ee;
   --person-all: #7a5bdd; --person-all-soft: #eee9fb;
+
+  /* The Burrow's own ornaments, brought into the bright look: no gold, no foil, no sepia, no parchment. */
+  --track:        .06em;
+  --gold:         #8a90a0;
+  --gold-ink:     #485062;
+  --wall-foil:    #1f2430;
+  --kit-koin-1:   #ffffff;
+  --kit-koin-2:   #f3efe6;
+  --kit-koin-edge: rgba(31,36,48,.12);
+  --kit-ring-dark: #485062;
+  --news-paper:   #ffffff;
+  --news-paper-2: #f7f5f0;
+  --news-ink:     #1f2430;
+  --news-ink-2:   #485062;
+  --news-rule:    #ddd6c8;
+  --news-fold:    rgba(31,36,48,.04);
+  --news-fold-lit: rgba(255,255,255,.2);
+  --news-age:     rgba(31,36,48,0);
+  --news-dot:     rgba(31,36,48,0);
+  --news-vign:    rgba(31,36,48,.16);
+  --news-lift:    rgba(255,255,255,.55);
+  --map-ink:      #1f2430;
+  --map-ink-fine: #8a90a0;
+  --parch-stain:  rgba(0,0,0,0);
+  --pat-glow-1:   #ffffff;
+  --pat-glow-2:   #9b84ee;
+  --pat-glow-3:   #7fb0ff;
+  --pat-glow-4:   #ffffff;
+  --pat-wash:     rgba(122,91,221,.25);
+  --pat-scrim:    rgba(31,36,48,.45);
+  --pat-door-1:   #2a2f3a;
+  --pat-door-2:   #1f2430;
+  --pat-door-line: #3a4150;
+  --pat-orb-1:    #ffffff;
+  --pat-orb-2:    #9b84ee;
+  --pat-orb-3:    #7a5bdd;
+  --pat-orb-4:    #4b3496;
+  --pat-orb-halo: rgba(122,91,221,.5);
 }
 
 :root[data-look="bright"][data-mode="dark"] {
@@ -624,6 +663,25 @@
   --person-5: #2bb8c4; --person-5-soft: #133a3e;
   --person-6: #db6aa0; --person-6-soft: #42202f;
   --person-all: #9378ea; --person-all-soft: #2d2650;
+
+  --gold:         #6b7180;
+  --gold-ink:     #c4c8d2;
+  --wall-foil:    #f1efe9;
+  --kit-koin-1:   #2a2f3a;
+  --kit-koin-2:   #232833;
+  --kit-koin-edge: rgba(0,0,0,.3);
+  --kit-ring-dark: #c4c8d2;
+  --news-paper:   #1f232c;
+  --news-paper-2: #262b35;
+  --news-ink:     #f1efe9;
+  --news-ink-2:   #c4c8d2;
+  --news-rule:    #3a4150;
+  --news-fold:    rgba(0,0,0,.12);
+  --news-fold-lit: rgba(255,255,255,.04);
+  --news-vign:    rgba(0,0,0,.35);
+  --news-lift:    rgba(255,255,255,.08);
+  --map-ink:      #f1efe9;
+  --map-ink-fine: #8e94a4;
 }
 
 /* ============================================================

@@ -115,7 +115,7 @@
 .b-chore-more { font-size: 20px; font-weight: 700; color: var(--ink-3); padding-top: 8px; }
 
 /* ---------- dinner and countdown ---------- */
-.b-mini { top: 776px; width: 273px; height: 124px; padding: 16px 22px; display: flex; flex-direction: column; justify-content: center; gap: 4px; overflow: clip; }
+.b-mini { border: 0; text-align: left; cursor: pointer; font: inherit; top: 776px; width: 273px; height: 124px; padding: 16px 22px; display: flex; flex-direction: column; justify-content: center; gap: 4px; overflow: clip; }
 .b-dinner { left: 1326px; }
 .b-countdown { left: 1615px; }
 .b-mini-label { font-size: 18px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; overflow: clip; text-overflow: ellipsis; }

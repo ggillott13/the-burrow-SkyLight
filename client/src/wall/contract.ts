@@ -17,7 +17,8 @@ export const WALL_H = 1080;
  * opened from the note on the home board, so the wall never reloads under a
  * hand that is writing.
  */
-export type WallView = 'home' | 'day' | 'family' | 'house' | 'memories' | 'note';
+/** 'meals' is the Gillott House's Groceries & Meals screen (wall/meals), opened from the bright home board's dock. */
+export type WallView = 'home' | 'day' | 'family' | 'house' | 'memories' | 'note' | 'meals';
 /** The three doors the dock opens, named, so a new view is never a door by accident. */
 export type WallDoor = 'day' | 'family' | 'house';
 
@@ -73,7 +74,7 @@ export function patFeedWanted(search: string): boolean {
 
 /** What the shell hands the view behind a door, or the note board. */
 export interface WallViewHostProps {
-  view: WallDoor | 'note';
+  view: WallDoor | 'note' | 'meals';
   panel: WallPanel | null;
   /**
    * When the read that brought `panel` was asked, on the page's answer-order

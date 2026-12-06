@@ -90,7 +90,7 @@ function sessionFor(app: App, user: string): string {
 }
 
 describe('grocery kitchen panel lane', () => {
-  test('exposes exactly GET /state and POST /items across a non-empty path/verb matrix', async () => {
+  test('exposes exactly GET /state, POST /items and the Groceries & Meals screen\'s routes across a non-empty path/verb matrix', async () => {
     const methods = [
       'GET',
       'POST',
@@ -104,6 +104,9 @@ describe('grocery kitchen panel lane', () => {
       '/state',
       '/items',
       '/items/gri_hidden/done',
+      '/items/gri_hidden/undo',
+      '/wall',
+      '/dinner/2026-12-05',
       '/unknown',
     ] as const;
     const matrix = methods.flatMap((method) =>
@@ -118,14 +121,20 @@ describe('grocery kitchen panel lane', () => {
     for (const { method, path } of matrix) {
       const allowed =
         (method === 'GET' && path === '/state')
-        || (method === 'POST' && path === '/items');
+        || (method === 'POST' && path === '/items')
+        // The Gillott House's Groceries & Meals screen reads everything in one GET.
+        || (method === 'GET' && path === '/wall');
+      // Its writes (tick, undo, set and clear a dinner) answer only the house's network; this request has no address on it.
+      const wallOnly =
+        (method === 'POST' && (path === '/items/gri_hidden/done' || path === '/items/gri_hidden/undo'))
+        || ((method === 'PUT' || method === 'DELETE') && path === '/dinner/2026-12-05');
       const response = await request(app, `${PANEL}${path}`, {
         method,
         body: method === 'POST' && path === '/items'
           ? { name: `Panel item ${crypto.randomUUID()}` }
-          : undefined,
+          : method === 'PUT' ? { dish: 'Soup' } : undefined,
       });
-      expect(response.status, `${method} ${path}`).toBe(allowed ? 200 : 404);
+      expect(response.status, `${method} ${path}`).toBe(allowed ? 200 : wallOnly ? 403 : 404);
     }
   });
 
