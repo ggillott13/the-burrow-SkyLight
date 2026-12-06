@@ -252,7 +252,7 @@ describe('the names a title may call someone (ISC-12, ISC-103)', () => {
     expect(taken.status).toBe(409);
   });
 
-  test('Mom, Dad, Mommy and Daddy are refused as names, in any case', async () => {
+  test('Mom, Dad, Mom and Dad are refused as names, in any case', async () => {
     const h = await house();
     for (const word of ['Mom', 'dad', 'MOMMY', 'Daddy', 'Mom.', 'dad.', 'Mommy.', 'DADDY.']) {
       const refused = await name(h, 'Sam', ['Sam', word]);

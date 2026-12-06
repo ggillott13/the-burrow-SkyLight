@@ -1680,7 +1680,7 @@ describe('owlery client surface contract', () => {
       '✪ Stamp',
       '🎙 Voice',
       '🎙 Your voice rides along ·',
-      'Mommy and Daddy can read the post.',
+      'Mom and Dad can read the post.',
       'That is the house rule, said out loud. Everything else stays private.',
       'Send it',
     ]) {
@@ -1856,7 +1856,7 @@ describe('owlery client surface contract', () => {
       'It settles into your keepsake chest on its own.',
       'The keepsake chest',
       'All',
-      'From Mommy & Daddy',
+      'From Mom & Dad',
       'You sent',
       'This chest only grows.',
     ]) {

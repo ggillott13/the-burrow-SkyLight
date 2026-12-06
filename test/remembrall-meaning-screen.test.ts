@@ -125,7 +125,7 @@ describe('ISC-65 · adding a verse produces two to four drafted meaning question
     // A girl's Save drafts too; she is not offered Draft again.
     const g = house(0);
     const girl = await addVerse(g, MAYA, false);
-    expect(textOf(girl.html())).toContain('Daddy or Mommy can ask for them again.');
+    expect(textOf(girl.html())).toContain('Dad or Mom can ask for them again.');
     expect(controlsOf(girl.html())).not.toContain('button:Draft again');
   });
 });

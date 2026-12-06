@@ -71,3 +71,7 @@
   border: 1.4px solid var(--ink-2); background-color: var(--surface); box-shadow: none;
 }
 :root[data-look="bright"] .map-legend-candle-lit::after { background-color: var(--candle); box-shadow: 0 0 12px var(--candle-halo); }
+
+/* "I'm done for now" stays on one line, with "and lock my list" lined up under it. */
+:root[data-look="bright"] .twl-close.btn { min-width: 240px; padding: 8px 18px; text-align: left; }
+:root[data-look="bright"] .twl-close b { font-size: 24px; white-space: nowrap; }

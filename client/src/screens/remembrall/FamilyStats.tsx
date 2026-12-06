@@ -231,7 +231,7 @@ function Refusal({ go }: { go: (to: string) => void }) {
   return (
     <section className="ak-page" aria-label="Stats">
       <section className="card ak-refuse">
-        <p className="ak-refuse-line">This page is for Daddy and Mommy.</p>
+        <p className="ak-refuse-line">This page is for Dad and Mom.</p>
         <p className="meta">Your own decks are on the deck list.</p>
         <a className="ak-btn" href={decks} onClick={goTo(go, decks)}>Back to my decks</a>
       </section>

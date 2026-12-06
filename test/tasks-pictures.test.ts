@@ -175,7 +175,7 @@ describe('her open list at the wall (ISC-73, ISC-74, ISC-70)', () => {
     expect(sizes(two)).toEqual([128, 128, 128, 128, 128]);
     for (const size of [...sizes(one), ...sizes(two)]) expect(size).toBeGreaterThanOrEqual(96);
     // Her picture reads the task aloud to her; the tick is its own box, its state in words.
-    expect(one).toContain('aria-label="Hear Tidy toys in Daddy’s voice"');
+    expect(one).toContain('aria-label="Hear Tidy toys in Dad’s voice"');
     expect(one).toContain('aria-label="Tick Tidy toys · Afternoon"');
     expect(one).toContain('aria-label="Untick Shoes away · Afternoon"');
     // Seven or more in one part go to a second page, six to a page, never smaller.

@@ -142,7 +142,7 @@ export function DeckOptionsView(p: DeckOptionsViewProps) {
         </div>
         <section className="card ak-refuse">
           <p className="ak-tag">Parents only</p>
-          <p className="ak-refuse-line">Only Daddy or Mommy can change a deck's options.</p>
+          <p className="ak-refuse-line">Only Dad or Mom can change a deck's options.</p>
           <p className="meta">Your pace on {deck} is set by a parent.</p>
         </section>
       </section>

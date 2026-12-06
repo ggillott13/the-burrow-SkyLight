@@ -213,7 +213,7 @@ function TickBox({ item, saving, onMark, size }: { item: TaskItem; saving: boole
 function RowPicture({ item, size, readAloud, onHear }: { item: TaskItem; size: number; readAloud: boolean; onHear: TasksWallListProps['onHear'] }) {
   const picture = <TaskPictureMark picture={item.picture} name={item.name} size={size} />;
   return readAloud && !keptItem(item)
-    ? <button type="button" className="btn btn-quiet twl-pic" aria-label={`Hear ${item.name} in Daddy’s voice`} onClick={() => onHear(item)}>{picture}</button>
+    ? <button type="button" className="btn btn-quiet twl-pic" aria-label={`Hear ${item.name} in Dad’s voice`} onClick={() => onHear(item)}>{picture}</button>
     : <span className="twl-pic">{picture}</span>;
 }
 

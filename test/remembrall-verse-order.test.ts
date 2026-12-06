@@ -187,7 +187,7 @@ describe('ISC-69 · verse order, the screen (P8b)', () => {
     try {
       const s = screen(() => VerseOrder({ slug: 'family-verses', go: () => {} }));
       await s.settle();
-      expect(textOf(s.html())).toBe('Decks Family Verses Verse order Only Daddy or Mommy can change the verse order. You meet new verses in the order they set, at your daily number.');
+      expect(textOf(s.html())).toBe('Decks Family Verses Verse order Only Dad or Mom can change the verse order. You meet new verses in the order they set, at your daily number.');
       expect(controlsOf(s.html())).toEqual(['a:Decks']);
     } finally {
       h.restore();

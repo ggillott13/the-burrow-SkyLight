@@ -3274,7 +3274,7 @@ export const api = {
     if(!sent)return never<Blob>();
     const response=await fetch(path,{signal,credentials:'same-origin',headers:wallSession?{'X-Burrow-Wall-Session':wallSession}:{}});
     if(!admitted(sent,response))return never<Blob>();
-    if(!response.ok)throw new ApiError(response.status,'Daddy’s voice could not be played.');
+    if(!response.ok)throw new ApiError(response.status,'Dad’s voice could not be played.');
     return response.blob();
   },
   tasksKeeper: (user: string) => call<TasksKeeperPayload>(`/api/m/tasks/keeper?user=${encodeURIComponent(user)}`),

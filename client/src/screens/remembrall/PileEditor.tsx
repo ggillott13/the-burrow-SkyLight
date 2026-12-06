@@ -64,7 +64,7 @@ export const PICTURE_WORDS: Record<StudyPictureChoice, string> = { accept: 'Acce
 
 /** Why there is no painting, when there is none. */
 export const PICTURE_STATUS: Partial<Record<StudyPictureStatus, string>> = {
-  parents_only: 'A painted picture is a parent’s to ask for. Save without one, or ask Daddy or Mommy.',
+  parents_only: 'A painted picture is a parent’s to ask for. Save without one, or ask Dad or Mom.',
   cap: 'The house has painted all it may today. Repaint tomorrow, or save without a picture.',
   unavailable: 'The painter is not set up. Save without a picture.',
   failed: 'The painting did not come. Repaint to try again.',
@@ -432,7 +432,7 @@ export function PileEditorView(p: PileEditorViewProps) {
           ) : (
             <p>
               Meaning: no questions were drafted for {saved.verse.reference}.
-              <span className="meta">{p.parent ? 'Draft again asks the Burrow once more.' : 'Daddy or Mommy can ask for them again.'}</span>
+              <span className="meta">{p.parent ? 'Draft again asks the Burrow once more.' : 'Dad or Mom can ask for them again.'}</span>
             </p>
           )}
           {meaning.drafts.length > 0 ? (

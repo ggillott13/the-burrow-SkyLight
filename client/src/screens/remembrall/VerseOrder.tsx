@@ -58,7 +58,7 @@ export function VerseOrderView(p: VerseOrderViewProps) {
       <section className="ak-page" aria-label="Verse order">
         {head}
         <section className="card ak-refuse">
-          <p className="ak-refuse-line">Only Daddy or Mommy can change the verse order.</p>
+          <p className="ak-refuse-line">Only Dad or Mom can change the verse order.</p>
           <p className="meta">You meet new verses in the order they set, at your daily number.</p>
         </section>
       </section>

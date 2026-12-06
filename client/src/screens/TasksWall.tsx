@@ -67,9 +67,10 @@ export type WallListRead = TasksToday & { shop_can_get?: number };
 export function shopCanGet(list:TasksToday|null):number|null{const count=(list as WallListRead|null)?.shop_can_get;return typeof count==='number'&&Number.isInteger(count)&&count>=0?count:null;}
 /** Her open list's two pages, as word buttons: My list and My Koin, the one showing pressed. */
 export type OpenListTab='list'|'shop'|'koin';
-const OPEN_LIST_TABS:[OpenListTab,string][]=[['list','My list'],['shop','The shop'],['koin',`My ${coinName()}`]];
+// Read when drawn, so the coin's name is the family's own (branding.ts), not the default.
+const openListTabs=():[OpenListTab,string][]=>[['list','My list'],['shop','The shop'],['koin',`My ${coinName()}`]];
 export function KoinTabs({tab,onTab}:{tab:OpenListTab;onTab:(tab:OpenListTab)=>void}) {
-  return <div className="koin-tabs" role="group" aria-label="My pages">{OPEN_LIST_TABS.map(([id,words])=><button type="button" key={id} className="btn tasks-ground-button" aria-pressed={tab===id} onClick={()=>onTab(id)}>{words}</button>)}</div>;
+  return <div className="koin-tabs" role="group" aria-label="My pages">{openListTabs().map(([id,words])=><button type="button" key={id} className="btn tasks-ground-button" aria-pressed={tab===id} onClick={()=>onTab(id)}>{words}</button>)}</div>;
 }
 /** On the wall her open list never scrolls: whole rows a page, and a word button to the next page (ISC-2).
  *  A task whose open steps make it taller than her sheet is paged by its steps, its own row on every page of it. */

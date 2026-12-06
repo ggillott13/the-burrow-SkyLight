@@ -1975,7 +1975,7 @@ function ComposeView({
           ) : null}
 
           <p className="ow-disclosure">
-            <b>Mommy and Daddy can read the post.</b>{' '}
+            <b>Mom and Dad can read the post.</b>{' '}
             That is the house rule, said out loud. Everything else stays private.
           </p>
           {notice ? <p className="ow-error" aria-live="polite">{notice}</p> : null}
@@ -2168,7 +2168,7 @@ function ChestView({
   const filters = [
     { value: '', label: 'All' },
     ...senders.map((person) => ({ value: person.id, label: `From ${person.name}` })),
-    { value: 'grownups', label: 'From Mommy & Daddy' },
+    { value: 'grownups', label: 'From Mom & Dad' },
     { value: 'sent', label: 'You sent' },
   ];
   const total = allLetters?.length ?? 0;

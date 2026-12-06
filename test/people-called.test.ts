@@ -19,7 +19,7 @@ import type { AdminPerson } from '../client/src/api.ts';
 import { formFrom, PersonFields, personDraft } from '../client/src/screens/Admin.tsx';
 
 /**
- * Mommy and Daddy (Phase 48; run ISA F4, ISC-15 storage, ISC-28,
+ * Mom and Dad (Phase 48; run ISA F4, ISC-15 storage, ISC-28,
  * ISC-30, ISC-32, ISC-48). A person may carry a "called by the girls" word,
  * applied render-only by the one name seam, `maskGuest` in server/lib/guests.ts.
  */
@@ -218,7 +218,7 @@ test('ISC-15 pronouns: each person carries pronouns, set at the desk, exported a
   }
 });
 
-test('ISC-30 viewers: parents and guests read Alex and Sam, a girl reads Daddy and Mommy, sisters unchanged', async () => {
+test('ISC-30 viewers: parents and guests read Alex and Sam, a girl reads Dad and Mom, sisters unchanged', async () => {
   const { guest, call, as } = household();
   const forAlex = rosterNames(await call(as(ALEX), 'GET', '/people'));
   const forSam = rosterNames(await call(as(SAM), 'GET', '/people'));

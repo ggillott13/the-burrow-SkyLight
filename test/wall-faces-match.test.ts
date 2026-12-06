@@ -64,7 +64,7 @@ describe('a name in a title, as a whole word (ISC-12, ISC-15)', () => {
   });
 });
 
-describe('Mom, Dad, Mommy and Daddy give no face by themselves (ISC-103)', () => {
+describe('Mom, Dad, Mom and Dad give no face by themselves (ISC-103)', () => {
   test('alone, possessive or capitalised, in a title they name nobody', () => {
     for (const title of ['Pick up mom', "Dad's dentist", 'MOMMY day', 'Daddy and me', 'mom & dad dinner']) {
       expect(eventFaces(title, FAMILY), title).toEqual({ kind: 'family' });
