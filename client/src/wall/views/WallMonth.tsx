@@ -13,6 +13,8 @@
  * pages a day too full even so (day-sheet.ts).
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { DeleteEvent, type DeleteTarget } from './delete-event/DeleteEvent.tsx';
+import { deletableRow, onCalendarChanged } from './delete-event/delete.ts';
 import type { MapWeather } from '../../api.ts';
 import { EventPeople } from '../people/EventPeople.tsx';
 import { EventRings } from '../people/EventRings.tsx';
@@ -74,6 +76,8 @@ export function useWallMonth(cursor: MonthCursor): WallMonthRead {
   }), []);
   useEffect(() => reader.start(() => current.current, (run, ms) => window.setTimeout(run, ms), (id) => window.clearTimeout(id)), [reader]);
   useEffect(() => { void reader.read(key); }, [reader, key]);
+  // A delete at the wall reads the month again now, not at the next poll.
+  useEffect(() => onCalendarChanged(() => { void reader.read(current.current); }), [reader]);
   return { data: store.answers[key] ?? null, failed: store.failed[key] === true, kept: store.kept };
 }
 
@@ -423,6 +427,8 @@ export function WallDaySheet({ card, mark, onClose, start = SHEET_START, extra =
   const [held, setHeld] = useState({ rows: rowsSig, layout: start });
   const fit = layoutFor(held, rowsSig);
   const [page, setPage] = useState(0);
+  // This house: Mom or Dad deletes a family event from here (delete-event/).
+  const [deleting, setDeleting] = useState<DeleteTarget | null>(null);
   // The first step that holds every row: larger type first, then more columns (ISC-105). A day
   // too full for the last step is paged at it, every row on some page (day-sheet.ts, ISC-172).
   // Planned whole from one measure of the card drawn with every row, so this sets state once
@@ -466,7 +472,7 @@ export function WallDaySheet({ card, mark, onClose, start = SHEET_START, extra =
           {card.rows.length === 0 ? <p className="wall-month-none">{card.none}</p> : drawn.map((row) => (
             <div
               key={row.id}
-              className={`wall-month-row${row.work ? ' is-work' : ''}${row.done ? ' is-done' : ''}${row.next ? ' is-next' : ''}${faces ? ' has-faces' : ''}`}
+              className={`wall-month-row${row.work ? ' is-work' : ''}${row.done ? ' is-done' : ''}${row.next ? ' is-next' : ''}${faces ? ' has-faces' : ''}${deletableRow(row) ? ' can-delete' : ''}`}
               data-month-row=""
               // A window into a row no page holds whole: moved up to this window's start; the box clips (no scroll).
               style={shown.shift > 0 ? { translate: `0px ${-shown.shift}px` } : undefined}
@@ -478,6 +484,12 @@ export function WallDaySheet({ card, mark, onClose, start = SHEET_START, extra =
                 {row.title}
               </b>
               {faces ? <span className="wall-month-row-faces"><EventPeople title={row.title} past={row.done} work={row.work ? card.workPerson ?? null : null} /></span> : null}
+              {deletableRow(row) ? (
+                <button type="button" className="wall-month-delete" aria-label={`Delete ${row.title}`}
+                  onClick={() => setDeleting({ id: row.id, title: row.title, when: `${card.title} · ${row.time}` })}>
+                  <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M9 13h30M19 13V8h10v5M13 13l2 27h18l2-27M21 20v14M27 20v14" /></svg>
+                </button>
+              ) : null}
             </div>
           ))}
         </div>
@@ -488,6 +500,7 @@ export function WallDaySheet({ card, mark, onClose, start = SHEET_START, extra =
           </button>
         ) : null}
       </section>
+      {deleting ? <DeleteEvent target={deleting} onClose={() => setDeleting(null)} onDeleted={() => { setDeleting(null); onClose(); }} /> : null}
     </>
   );
 }

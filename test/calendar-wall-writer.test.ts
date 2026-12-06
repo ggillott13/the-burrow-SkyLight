@@ -138,7 +138,10 @@ describe('where the wall may send (ISC-66, ISC-143)', () => {
     configureWall();
     const token = await wallToken(h.app.db);
     const before = h.google.calls.length;
-    for (const id of ['phoneevent123', `${wallIdFor('sheet-key-00000001')}/../x`, `${wallIdFor('sheet-key-00000001')}?alt=x`]) {
+    // This house (remove-any.ts): a parent may read and delete any one family event, so a plain Google id is
+    // allowed for a get and a delete; a change still takes only the wall's own shape.
+    expect((await refusal(patchWallEvent(h.app.db, token, 'phoneevent123', {}, '"1"', () => {}))).message).toMatch(/outside what the wall may send/);
+    for (const id of [`${wallIdFor('sheet-key-00000001')}/../x`, `${wallIdFor('sheet-key-00000001')}?alt=x`]) {
       expect((await refusal(getWallEvent(h.app.db, token, id))).message).toMatch(/outside what the wall may send/);
       // H2: a change or a removal of another shape of id is refused the same way, before any request.
       expect((await refusal(patchWallEvent(h.app.db, token, id, {}, '"1"', () => {}))).message).toMatch(/outside what the wall may send/);

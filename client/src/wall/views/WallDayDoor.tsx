@@ -9,6 +9,7 @@
  * every door, because it lives inside the `day` view.
  */
 import { useEffect, useState } from 'react';
+import { setDeletesOn } from './delete-event/delete.ts';
 import type { WallPanel } from '../contract.ts';
 import { buildMonth, moveMonth, startMonthClock, thisMonthCursor, type MonthCursor } from './month.ts';
 import { WallDay } from './WallDay.tsx';
@@ -73,6 +74,8 @@ export function WallDayDoor({ panel, onHome, onMemories }: { panel: WallPanel; o
   // The Add event control (lane H), in the bar on the Week and Month pages once its lane is on.
   // Once lane H's server answers (the wall's Google account is set up, so the panel carries `adds`); dormant without it.
   const addEvent = ADD_READY && panel.blocks.calendar?.adds ? <AddEventButton onOpen={() => setPage('add')} /> : null;
+  // The Delete buttons on a day's card show once the wall's Google account is set up, as Add event does.
+  setDeletesOn(ADD_READY && !!panel.blocks.calendar?.adds);
   return (
     <>
       <WallViewBar

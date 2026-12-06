@@ -11,6 +11,7 @@
  * the hours shown fit the page, and anything outside them is named on its day.
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { onCalendarChanged } from '../delete-event/delete.ts';
 import type { CalendarEvent, GroceryDinner, MapWeather, WallPerson } from '../../../api.ts';
 import { dinnerOn } from '../../dinner/dinner.ts';
 import { forecastFor } from '../../weather/sky.ts';
@@ -68,6 +69,8 @@ export function useWallWeek(from: string): WallWeekRead {
   }), []);
   useEffect(() => reader.start(() => current.current, (run, ms) => window.setTimeout(run, ms), (id) => window.clearTimeout(id)), [reader]);
   useEffect(() => { void reader.read(from); }, [reader, from]);
+  // A delete at the wall reads the week again now, not at the next poll.
+  useEffect(() => onCalendarChanged(() => { void reader.read(current.current); }), [reader]);
   return { data: store.answers[from] ?? null, failed: store.failed[from] === true };
 }
 

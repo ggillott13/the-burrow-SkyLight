@@ -103,7 +103,11 @@ function allowed(dest: Destination, method: string, url: string): boolean {
   if (method === 'GET' && url === dest.proof) return true;
   // One event of the wall's own shape: read, changed (H2) or removed (H2), and nothing else.
   if (method !== 'GET' && method !== 'PATCH' && method !== 'DELETE') return false;
-  return url.startsWith(`${dest.events}/`) && isWallId(url.slice(dest.events.length + 1));
+  if (!url.startsWith(`${dest.events}/`)) return false;
+  const id = url.slice(dest.events.length + 1);
+  if (isWallId(id)) return true;
+  // This house (remove-any.ts): a parent may read and delete any one family event. Changes stay the wall's own.
+  return (method === 'GET' || method === 'DELETE') && /^[A-Za-z0-9_-]{1,1024}$/.test(id);
 }
 
 async function readJson(response: Response): Promise<Record<string, unknown>> {

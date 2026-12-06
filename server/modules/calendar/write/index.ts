@@ -31,6 +31,7 @@ import { eventsBetween } from '../view.ts';
 import { addEvent, isStandaloneCalendar, readAddBody, readEventFields, whyNot } from './add.ts';
 import { changeEvent } from './change.ts';
 import { removeEvent } from './remove.ts';
+import { removeFamilyEvent } from './remove-any.ts';
 import { wallNetsOnly } from './fence.ts';
 import { ADDS_PER_HOUR, addsAllowed, capUse, notSureCount, setAddsAllowed } from './store.ts';
 import { patDoor } from '../../../lib/pat.ts';
@@ -45,6 +46,8 @@ export const WALL_WRITE_ROUTES: readonly { method: string; path: string }[] = [
   { method: 'POST', path: '/wall/events' },
   { method: 'PATCH', path: '/wall/events/:id' },
   { method: 'DELETE', path: '/wall/events/:id' },
+  // This house: a parent deletes any family event from a day's card (remove-any.ts).
+  { method: 'DELETE', path: '/wall/family-events/:id' },
   // Pat's voice add (H3): its Undo and the wall's word that it drew the bar. No PIN: Undo is the voice add's guard.
   { method: 'POST', path: '/wall/events/:id/undo' },
   { method: 'POST', path: '/wall/events/:id/shown' },
@@ -188,6 +191,10 @@ export async function writePanelApi(ctx: PanelApiCtx): Promise<Response | null> 
   if (ctx.method === 'POST') {
     const fields = readAddBody(await ctx.body(), Date.now(), { db: ctx.db });
     const answer = await addEvent(ctx.db, { ...fields, adder: wall.actor.user.id, via: 'wall', actor: wall.actor });
+    return json(answer.body, { status: answer.status });
+  }
+  if (write!.path === '/wall/family-events/:id') {
+    const answer = await removeFamilyEvent(ctx.db, params.id!, editor);
     return json(answer.body, { status: answer.status });
   }
   const answer = ctx.method === 'PATCH'
