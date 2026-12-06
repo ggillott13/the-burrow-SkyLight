@@ -251,10 +251,10 @@ describe('2. the shared screens, as the wall draws them', () => {
     const [, running] = screens[0]!;
     // Every girl is her mark (letter in a ring) and her name, on the pips and on her card.
     for (const g of GIRLS) expect(running.match(new RegExp(`data-person="${g.id}"`, 'g'))?.length).toBeGreaterThanOrEqual(2);
-    // The parents' doors read "Mommy" and "Daddy" (drawn and spoken); their ids stay mum and dad.
-    expect(running).toContain('<button class="zw-face" type="button" aria-label="Open with Mommy’s PIN"><span class="tasks-person-mark" data-person="mum" data-size="56" role="img" aria-label="Mommy"><i>M</i></span><span class="zw-face-name">Mommy</span></button>');
-    expect(running).toContain('<button class="zw-face" type="button" aria-label="Open with Daddy’s PIN"><span class="tasks-person-mark" data-person="dad" data-size="56" role="img" aria-label="Daddy"><i>D</i></span><span class="zw-face-name">Daddy</span></button>');
-    expect(running).not.toMatch(/>(Mum|Dad)</);
+    // The parents' doors read "Mom" and "Dad" (drawn and spoken); their ids stay mum and dad.
+    expect(running).toContain('<button class="zw-face" type="button" aria-label="Open with Mom’s PIN"><span class="tasks-person-mark" data-person="mum" data-size="56" role="img" aria-label="Mom"><i>M</i></span><span class="zw-face-name">Mom</span></button>');
+    expect(running).toContain('<button class="zw-face" type="button" aria-label="Open with Dad’s PIN"><span class="tasks-person-mark" data-person="dad" data-size="56" role="img" aria-label="Dad"><i>D</i></span><span class="zw-face-name">Dad</span></button>');
+    expect(running).not.toMatch(/>(Mum|Mommy|Daddy)</);
     expect(running).toContain('<span class="zw-star" aria-hidden="true"></span>Halftime · 15 minutes left<span class="zw-star" aria-hidden="true"></span>');
     // The house: a drawn tick and cross beside the words; the waiting and off states keep "…" and "–", which P052 draws.
     expect(running).toContain('<svg class="i zw-house-i"');

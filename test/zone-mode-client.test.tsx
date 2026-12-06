@@ -367,9 +367,9 @@ describe('C27 the wall scoreboard', () => {
     expect(html).toContain('Morning zones · started 7:10 by Sam, from the home page');
     expect(html).toContain('Next call: <b>halftime at 15 left</b>');
     expect(html).toContain('Tap your face, then your PIN, to tick a zone.');
-    expect(html.match(/aria-label="Open with (Mommy|Daddy)’s PIN"/g)).toHaveLength(2);
-    expect(html).toContain('<span class="zw-face-name">Mommy</span>');
-    expect(html).toContain('<span class="zw-face-name">Daddy</span>');
+    expect(html.match(/aria-label="Open with (Mom|Dad)’s PIN"/g)).toHaveLength(2);
+    expect(html).toContain('<span class="zw-face-name">Mom</span>');
+    expect(html).toContain('<span class="zw-face-name">Dad</span>');
     expect(html).not.toContain('+5');
   });
 

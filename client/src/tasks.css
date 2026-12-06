@@ -155,7 +155,7 @@
 /* One focus-contained overlay. A wall session is only ever held in memory. */
 .tasks-overlay { position: fixed; inset: 0; z-index: 100; background-color: var(--bg-2); display: flex; align-items: center; justify-content: center; padding: var(--sp-6); color: var(--on-bg); overflow-y: auto; touch-action: pan-y; }
 .tasks-pin { width: min(560px,100%); display: flex; flex-direction: column; align-items: center; gap: var(--sp-5); padding: var(--sp-6); max-height: calc(100dvh - 64px); overflow-y: auto; touch-action: pan-y; }
-.tasks-pin .page-title { font-size: 40px; margin: 0; }
+.tasks-pin .page-title { font-size: 32px; margin: 0; text-align: center; }
 .tasks-pin-glyph { font-size: 96px; line-height: 1; }
 .tasks-pin-dots { display: flex; gap: 18px; }
 .tasks-pin-dots i { width: 22px; height: 22px; border-radius: 50%; border: var(--border) solid var(--gold-ink); }

@@ -32,7 +32,7 @@ import { TaskPersonMark, TaskPictureMark } from './TaskMarks.tsx';
  */
 
 /** The parents' doors: the ids are what the PIN and the house see; the names are only drawn and read aloud (2026-11-23: "Mommy and Daddy"). */
-const PARENTS: TaskPerson[] = [{ id: 'mum', name: 'Mommy', glyph: 'M' }, { id: 'dad', name: 'Daddy', glyph: 'D' }];
+const PARENTS: TaskPerson[] = [{ id: 'mum', name: 'Mom', glyph: 'M' }, { id: 'dad', name: 'Dad', glyph: 'D' }];
 
 /** A house part's state as a drawn mark (the words beside it carry it too): a tick, a cross, "…" or "–". */
 function HouseMark({ state, symbol }: { state: string; symbol: string }) {
